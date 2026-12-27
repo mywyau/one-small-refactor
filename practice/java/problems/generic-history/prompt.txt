@@ -1,0 +1,7 @@
+Keep a typed history
+
+Implement History with one type parameter. Each instance stores values of its own type in the order they were added. Use add to append a value, get to read the value at a zero-based index, and size to return the current number of values.
+
+Start empty. All indexes passed to get are valid. Create separate histories for text and numbers without casting the values. In Go, use the supplied Add, Get, and Size methods and make the zero value of History usable.
+
+Add "opened" and "saved" to a text history. Its size is 2 and get(1) returns "saved".

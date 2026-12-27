@@ -1,34 +1,57 @@
 import { spawnSync } from "node:child_process";
-import { copyFile, mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
+import { constants } from "node:fs";
+import { access, copyFile, mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { runVariant } from "../support/variant-runner.mjs";
 
+const root = fileURLToPath(new URL(".", import.meta.url));
+const javaHome = process.env.SCALA_JAVA_HOME ? path.resolve(process.env.SCALA_JAVA_HOME) : null;
+const extension = process.platform === "win32" ? ".exe" : "";
+const java = javaHome ? path.join(javaHome, "bin", `java${extension}`) : "java";
+const javac = javaHome ? path.join(javaHome, "bin", `javac${extension}`) : "javac";
+
 function scalaCli(command, sources, args, options) {
+  const jvm = javaHome ? ["--java-home", javaHome] : ["--jvm", "system"];
   const result = spawnSync(process.env.SCALA_CLI || "scala-cli", [
-    command, ...sources, "--server=false", "--scala", "3.3.6", "--jvm", "system", "--color", "never", ...args,
-  ], options);
+    command, ...sources, "--server=false", "--scala", "3.3.6", ...jvm, "--color", "never", ...args,
+  ], { ...options, env: javaHome ? { ...process.env, JAVA_HOME: javaHome } : process.env });
   if (result.error?.code === "ENOENT") throw new Error("Install Scala CLI and put scala-cli on your PATH, or set SCALA_CLI to its executable path.");
   if (result.error) throw result.error;
   return result;
 }
 
-async function check({ source, problem, sharedRoot, sharedProblem }) {
+async function check({ command, source, problem, sharedRoot, sharedProblem }) {
+  if (javaHome) {
+    await Promise.all([access(java, constants.X_OK), access(javac, constants.X_OK)]).catch(() => {
+      throw new Error("SCALA_JAVA_HOME must point to a JDK installation with java and javac in its bin directory.");
+    });
+  }
   const scratch = await mkdtemp(path.join(os.tmpdir(), "onesmallrefactor-scala-"));
   try {
     const solutionFile = path.basename(source);
+    const benchmarking = command === "benchmark";
+    const timed = !benchmarking && Boolean(process.env.OSR_CHECK_TIMING_FILE);
+    const main = benchmarking ? "Benchmark" : timed ? "TimedChecks" : "Checks";
     if (!sharedProblem) {
+      if (benchmarking) throw new Error("This exercise does not have a benchmark.");
       await Promise.all([
         copyFile(source, path.join(scratch, solutionFile)),
         copyFile(path.join(problem, "Checks.scala"), path.join(scratch, "Checks.scala")),
       ]);
-      const result = scalaCli("run", [solutionFile, "Checks.scala"], ["--main-class", "Checks"], { cwd: scratch, stdio: "inherit" });
+      const sources = [solutionFile, "Checks.scala"];
+      if (timed) {
+        sources.push("TimedChecks.scala");
+        await copyFile(path.join(root, "support", "TimedChecks.scala"), path.join(scratch, "TimedChecks.scala"));
+      }
+      const result = scalaCli("run", sources, ["--main-class", main], { cwd: scratch, stdio: "inherit" });
       return result.status ?? 1;
     }
 
     const support = path.join(sharedRoot, "support");
-    const files = [source, path.join(sharedProblem, "Checks.java"), path.join(support, "PracticeChecks.java")];
+    const files = [source, path.join(sharedProblem, benchmarking ? "Benchmark.java" : "Checks.java"), path.join(support, "PracticeChecks.java")];
+    if (timed) files.push(path.join(support, "TimedChecks.java"));
     const model = await readFile(path.join(sharedProblem, "model.txt"), "utf8").catch((error) => {
       if (error.code === "ENOENT") return "";
       throw error;
@@ -55,13 +78,13 @@ async function check({ source, problem, sharedRoot, sharedProblem }) {
     const classes = path.join(scratch, "checks");
     await mkdir(classes);
     const javaFiles = files.filter((file) => file.endsWith(".java")).map((file) => path.basename(file));
-    const javac = spawnSync("javac", ["--release", "21", "-cp", classpath, "-d", classes, ...javaFiles], { cwd: scratch, stdio: "inherit" });
-    if (javac.error) throw javac.error;
-    if (javac.status !== 0) return javac.status ?? 1;
+    const compileChecks = spawnSync(javac, ["--release", "21", "-cp", classpath, "-d", classes, ...javaFiles], { cwd: scratch, stdio: "inherit" });
+    if (compileChecks.error) throw compileChecks.error;
+    if (compileChecks.status !== 0) return compileChecks.status ?? 1;
 
-    const result = spawnSync("java", ["-cp", `${classes}${path.delimiter}${classpath}`, "Checks"], { cwd: scratch, stdio: "inherit" });
+    const result = spawnSync(java, ["-cp", `${classes}${path.delimiter}${classpath}`, main], { cwd: scratch, stdio: "inherit" });
     if (result.error) throw result.error;
-    if (result.status === 0) console.log("All local Scala checks passed.");
+    if (result.status === 0 && !benchmarking) console.log("All local Scala checks passed.");
     return result.status ?? 1;
   } finally {
     await rm(scratch, { recursive: true, force: true });
@@ -69,7 +92,7 @@ async function check({ source, problem, sharedRoot, sharedProblem }) {
 }
 
 try {
-  process.exitCode = await runVariant({ root: fileURLToPath(new URL(".", import.meta.url)), sourceFile: "Solution.scala", check });
+  process.exitCode = await runVariant({ root, sourceFile: "Solution.scala", check });
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;

@@ -1,0 +1,1 @@
+Use one type parameter for each side. The swapped pair has its first type parameter taken from the original right side. Build a new pair from the two values in reverse order.

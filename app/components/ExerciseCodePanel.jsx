@@ -25,11 +25,17 @@ const panelText = {
     viewerLabel: "Test case code",
     copyLabel: "Copy test cases",
   },
+  treeNode: {
+    label: "TreeNode definition",
+    viewerLabel: "TreeNode definition code",
+    copyLabel: "Copy TreeNode definition",
+  },
 };
 
-export default function ExerciseCodePanel({ exerciseId, kind, failed = false }) {
+export default function ExerciseCodePanel({ exerciseId, kind, source: providedSource, failed = false }) {
   const text = panelText[kind];
-  const [source, setSource] = useState(null);
+  const [loadedSource, setLoadedSource] = useState(null);
+  const source = providedSource ?? loadedSource;
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -42,7 +48,7 @@ export default function ExerciseCodePanel({ exerciseId, kind, failed = false }) 
       const response = await fetch(`/api/exercises/${encodeURIComponent(exerciseId)}/${kind}`, { cache: "no-store" });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error);
-      setSource(data);
+      setLoadedSource(data);
     } catch (failure) {
       setError(failure.message || text.error);
     } finally {
@@ -66,6 +72,7 @@ export default function ExerciseCodePanel({ exerciseId, kind, failed = false }) 
               <CopyCodeButton code={source.code} label={text.copyLabel} />
             </div>
             {failed ? <p>When Check output reports a line in {source.fileName}, use that line below to find the failing check.</p> : null}
+            {kind === "treeNode" ? <p>This type is provided by the exercise.</p> : null}
             <ReadOnlyCode code={source.code} language={source.language} label={text.viewerLabel} />
           </>
         ) : null}

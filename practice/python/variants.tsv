@@ -177,6 +177,9 @@ python-java-row-totals	java-row-totals
 python-java-skip-and-stop	java-skip-and-stop
 python-java-halve-to-one	java-halve-to-one
 python-java-count-digits	java-count-digits
+python-countdown-by-step	countdown-by-step
+python-build-block-staircase	build-block-staircase
+python-count-shared-readings	count-shared-readings
 python-java-recursive-factorial	java-recursive-factorial
 python-java-recursive-array-sum	java-recursive-array-sum
 python-java-recursive-palindrome	java-recursive-palindrome

@@ -1,0 +1,1 @@
+Keep the same type parameter on both inputs and on the return value. The comparison result tells you which original value to return. The first value wins when the result is zero.

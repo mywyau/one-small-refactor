@@ -161,6 +161,9 @@ Java Syntax	Easy	format-order-labels	Format order labels
 Java Classes	Easy	java-name-badge	Introduce yourself with a name badge
 Java Classes	Easy	java-library-book	Borrow and return a library book
 Java Classes	Easy	java-rectangle-constructors	Create a rectangle two ways
+Generics	Easy	generic-history	Keep a typed history
+Generics	Easy	generic-pair	Pair values of different types
+Generics	Medium	generic-comparator	Pick a value using a comparator
 Java Primitives	Easy	java-total-ticket-sales	Total ticket sales
 Java Primitives	Easy	java-average-temperatures	Average temperature readings
 Java Primitives	Easy	java-check-seat	Check whether a seat is open
@@ -183,6 +186,9 @@ Java Loops	Easy	java-row-totals	Nest loops to total each row
 Java Loops	Easy	java-skip-and-stop	Skip an event or stop the loop
 Java Loops	Easy	java-halve-to-one	Repeat while a number is above one
 Java Loops	Easy	java-count-digits	Count decimal digits
+Java Loops	Easy	countdown-by-step	Count down in steps
+Java Loops	Easy	build-block-staircase	Build a staircase from blocks
+Java Loops	Medium	count-shared-readings	Count shared readings
 Java Recursion	Easy	java-recursive-factorial	Compute a factorial recursively
 Java Recursion	Easy	java-recursive-array-sum	Sum an array recursively
 Java Recursion	Easy	java-recursive-palindrome	Check a palindrome recursively

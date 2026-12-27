@@ -1,0 +1,7 @@
+Count shared readings
+
+Two sensors recorded lists of integer readings, each sorted in strictly increasing order. Count how many values occur in both lists. Either list may be empty and the readings can be negative. Leave both input lists as they are.
+
+Use one while loop and an index into each list. In Go, use a for loop with only a condition.
+
+For [1, 3, 7, 9] and [2, 3, 9, 10], return 2 because 3 and 9 occur in both.

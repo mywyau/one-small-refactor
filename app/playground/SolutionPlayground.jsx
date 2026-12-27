@@ -4,8 +4,8 @@ import {
   addEdge, Background, Controls, Handle, MarkerType, Position, ReactFlow, ReactFlowProvider,
   useEdgesState, useNodesState, useReactFlow,
 } from "@xyflow/react";
-import { Cpu, Database, Eraser, Globe, HardDrive, Layers, ListOrdered, Server, Smartphone, Trash2, Undo2, Zap } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { Cpu, Database, Eraser, Globe, HardDrive, Layers, ListOrdered, Server, Smartphone, Text, Trash2, Type, Undo2, Zap } from "lucide-react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import "@xyflow/react/dist/style.css";
 
 const components = {
@@ -18,6 +18,8 @@ const components = {
   cdn: { label: "CDN", Icon: Globe },
   index: { label: "Index", Icon: ListOrdered },
   cache: { label: "Cache", Icon: Zap },
+  label: { label: "Custom", Icon: Type, connectable: false },
+  text: { label: "Text box", Icon: Text, connectable: false },
 };
 
 const componentFormat = "application/x-onesmallrefactor-component";
@@ -33,22 +35,86 @@ const edgeOptions = {
 };
 
 function labelFor({ kind, label }) {
-  return label.trim() || components[kind].label;
+  const text = label.trim();
+  if (kind === "label") return text;
+  return text && kind === "text" ? label : text || components[kind].label;
 }
 
-function ComponentNode({ data }) {
-  const { Icon } = components[data.kind];
+function ComponentNode({ id, data, selected, width, height }) {
+  const { Icon, connectable = true } = components[data.kind];
+  const { updateNodeData } = useReactFlow();
+  const custom = data.kind === "label";
+  const [draft, setDraft] = useState(custom && selected && data.label === "" ? "" : null);
+  const field = useRef(null);
+  const editButton = useRef(null);
+  const restoreFocus = useRef(false);
+  const editing = draft !== null;
+  const measured = width > 0 && height > 0;
+  const multiline = data.kind === "text";
+  const label = labelFor(data);
+
+  useEffect(() => {
+    if (editing) {
+      if (!measured) return;
+      field.current?.focus({ preventScroll: true });
+      field.current?.select();
+    } else if (restoreFocus.current) {
+      restoreFocus.current = false;
+      editButton.current?.focus({ preventScroll: true });
+    }
+  }, [editing, measured]);
+
+  function finishEdit(save) {
+    if (save && draft !== data.label) updateNodeData(id, { label: draft });
+    setDraft(null);
+  }
+
+  function editKeyDown(event) {
+    event.stopPropagation();
+    if (event.nativeEvent.isComposing) return;
+    const cancel = event.key === "Escape";
+    const save = event.key === "Enter" && (!multiline || event.ctrlKey || event.metaKey);
+    if (!cancel && !save) return;
+    event.preventDefault();
+    restoreFocus.current = true;
+    finishEdit(save);
+  }
+
+  const editorProps = {
+    ref: field,
+    className: "playground-node-editor nodrag nopan nowheel",
+    "aria-label": multiline ? "Box text" : custom ? "Custom text" : "Component name",
+    value: draft ?? "",
+    onChange: (event) => setDraft(event.target.value),
+    onBlur: () => finishEdit(true),
+    onKeyDown: editKeyDown,
+  };
+
   return (
-    <div className="playground-node">
-      <Handle type="target" position={Position.Left} />
-      <Icon size={17} aria-hidden="true" />
-      <span>{labelFor(data)}</span>
-      <Handle type="source" position={Position.Right} />
+    <div className={multiline ? "playground-node playground-text-box" : "playground-node"}
+      onDoubleClick={(event) => {
+        event.stopPropagation();
+        if (!editing) setDraft(data.label);
+      }}>
+      {connectable ? <Handle type="target" position={Position.Left} /> : null}
+      {multiline || custom ? null : <Icon size={17} aria-hidden="true" />}
+      {editing ? (
+        multiline ? <textarea {...editorProps} rows={3} maxLength={500} />
+          : <input {...editorProps} maxLength={48} />
+      ) : (
+        <button className="playground-node-text" type="button" ref={editButton} aria-label={`Edit ${label || "custom text"}`}
+          onClick={() => setDraft(data.label)}>{label}</button>
+      )}
+      {connectable ? <Handle type="source" position={Position.Right} /> : null}
     </div>
   );
 }
 
 const nodeTypes = { component: ComponentNode };
+
+function diagramNode(id, data, position) {
+  return { ...nodeOptions, id, data, position, connectable: components[data.kind].connectable !== false };
+}
 
 function parseDiagram(raw) {
   let saved;
@@ -62,16 +128,12 @@ function parseDiagram(raw) {
   const nodes = saved.nodes.filter((node) =>
     typeof node?.id === "string" && Object.hasOwn(components, node.data?.kind)
     && typeof node.data.label === "string" && Number.isFinite(node.position?.x) && Number.isFinite(node.position.y),
-  ).map(({ id, data, position }) => ({ ...nodeOptions, id, data, position }));
-  const nodeIds = new Set(nodes.map(({ id }) => id));
+  ).map(({ id, data, position }) => diagramNode(id, data, position));
+  const nodeIds = new Set(nodes.filter((node) => node.connectable).map(({ id }) => id));
   const edges = saved.edges.filter((edge) =>
     typeof edge?.id === "string" && nodeIds.has(edge.source) && nodeIds.has(edge.target),
   ).map(({ id, source, target }) => ({ id, source, target }));
   return { nodes, edges };
-}
-
-function isValidConnection({ source, target }) {
-  return Boolean(source && target && source !== target);
 }
 
 function DiagramEditor() {
@@ -118,33 +180,50 @@ function DiagramEditor() {
     }
   }, [ready, dragging, storageAvailable, nodes, edges]);
 
-  const names = new Map(nodes.map(({ id, data }) => [id, labelFor(data)]));
-  const selectedNode = nodes.find((node) => node.selected);
-  const hasSelection = Boolean(selectedNode || edges.some((edge) => edge.selected));
+  const names = new Map(nodes.filter((node) => node.connectable).map(({ id, data }) => [id, labelFor(data)]));
+  const hasSelection = nodes.some((node) => node.selected) || edges.some((edge) => edge.selected);
   const fromId = names.has(from) ? from : "";
   const toId = names.has(to) ? to : "";
+
+  function isValidConnection({ source, target }) {
+    return source !== target && names.has(source) && names.has(target);
+  }
 
   function addComponent(kind, point) {
     if (!Object.hasOwn(components, kind) || !canvas.current) return;
     const { left, top, width } = canvas.current.getBoundingClientRect();
     const origin = flow.screenToFlowPosition(point ?? { x: left + 24, y: top + 24 });
-    const columns = Math.max(1, Math.floor((width / flow.getZoom() - 24) / 176));
+    const textBox = kind === "text";
+    const nodeWidth = textBox ? 220 : 148;
+    const nodeHeight = textBox ? 64 : 50;
+    const columnWidth = nodeWidth + 28;
+    const columns = Math.max(1, Math.floor((width / flow.getZoom() - 24) / columnWidth));
     const id = crypto.randomUUID();
+    const connectable = components[kind].connectable !== false;
     setNodes((current) => {
       let position = origin;
       if (!point) {
         let slot = 0;
-        while (current.some((node) => Math.abs(node.position.x - position.x) < 160 && Math.abs(node.position.y - position.y) < 64)) {
+        while (current.some((node) => {
+          const { x, y } = node.position;
+          const occupiedWidth = node.measured?.width ?? (node.data.kind === "text" ? 220 : 148);
+          const occupiedHeight = node.measured?.height ?? (node.data.kind === "text" ? 64 : 50);
+          return x < position.x + nodeWidth + 12 && x + occupiedWidth + 12 > position.x
+            && y < position.y + nodeHeight + 12 && y + occupiedHeight + 12 > position.y;
+        })) {
           slot++;
-          position = { x: origin.x + (slot % columns) * 176, y: origin.y + Math.floor(slot / columns) * 76 };
+          position = { x: origin.x + (slot % columns) * columnWidth, y: origin.y + Math.floor(slot / columns) * 76 };
         }
       }
-      const baseLabel = components[kind].label;
-      const existingLabels = new Set(current.map((node) => labelFor(node.data)));
+      const baseLabel = kind === "label" ? "" : components[kind].label;
+      const existingLabels = new Set(current.filter((node) => node.connectable === connectable).map((node) => labelFor(node.data)));
       let label = baseLabel;
-      for (let number = 2; existingLabels.has(label); number++) label = `${baseLabel} ${number}`;
-      return [...current, { ...nodeOptions, id, position, data: { kind, label } }];
+      for (let number = 2; baseLabel && existingLabels.has(label); number++) label = `${baseLabel} ${number}`;
+      const node = diagramNode(id, { kind, label }, position);
+      if (connectable) return [...current, node];
+      return [...current.map((item) => item.selected ? { ...item, selected: false } : item), { ...node, selected: true }];
     });
+    if (!connectable) setEdges((current) => current.map((edge) => edge.selected ? { ...edge, selected: false } : edge));
   }
 
   function connect(connection) {
@@ -161,6 +240,24 @@ function DiagramEditor() {
     setEdges(diagram.edges);
   }
 
+  const undoShortcut = useEffectEvent((event) => {
+    if (event.defaultPrevented || event.isComposing || event.altKey || event.shiftKey
+        || !(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== "z") return;
+    const target = event.target;
+    if (target instanceof HTMLElement && (target.isContentEditable || target.closest("input, textarea, select, [role='textbox']"))) return;
+    if (!history.length || dragging) return;
+    event.preventDefault();
+    undo();
+  });
+
+  useEffect(() => {
+    function onKeyDown(event) {
+      undoShortcut(event);
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
   function removeSelected() {
     const removed = new Set(nodes.filter((node) => node.selected).map((node) => node.id));
     setNodes((current) => current.filter((node) => !removed.has(node.id)));
@@ -173,13 +270,6 @@ function DiagramEditor() {
     if (!window.confirm("Clear all components and connections from this diagram?")) return;
     setNodes([]);
     setEdges([]);
-  }
-
-  function renameSelected(event) {
-    const label = event.target.value;
-    setNodes((current) => current.map((node) =>
-      node.id === selectedNode.id ? { ...node, data: { ...node.data, label } } : node,
-    ));
   }
 
   if (!ready) return <p role="status">Loading playground…</p>;
@@ -213,7 +303,8 @@ function DiagramEditor() {
         <div className="panel-toolbar">
           <h2 id="playground-canvas">Canvas</h2>
           <div className="playground-actions">
-            <button className="quiet-button" type="button" disabled={!history.length || dragging} onClick={undo}>
+            <button className="quiet-button" type="button" disabled={!history.length || dragging}
+              aria-keyshortcuts="Control+Z Meta+Z" title="Undo (Ctrl+Z or ⌘Z)" onClick={undo}>
               <Undo2 size={16} aria-hidden="true" /> Undo
             </button>
             <button className="quiet-button" type="button" disabled={!hasSelection} onClick={removeSelected}>
@@ -265,7 +356,7 @@ function DiagramEditor() {
           {!nodes.length ? <p className="playground-empty">Start by adding a client, an API, or a database.</p> : null}
         </div>
         <div className="playground-edit-tools">
-          <p>Drag from the right handle of one component to the left handle of another, or use From and To.</p>
+          <p>Connect components using their handles or the From and To fields. Click text on the canvas to edit it, then click away to save.</p>
           <div className="playground-fields">
             <label>
               From
@@ -285,12 +376,6 @@ function DiagramEditor() {
               onClick={() => connect({ source: fromId, target: toId })}>
               Connect
             </button>
-            {selectedNode ? (
-              <label className="playground-name">
-                Component name
-                <input value={selectedNode.data.label} onChange={renameSelected} maxLength={48} />
-              </label>
-            ) : null}
           </div>
           {!storageAvailable ? <p role="status">Browser storage is unavailable. This diagram may be lost when you leave.</p> : null}
         </div>

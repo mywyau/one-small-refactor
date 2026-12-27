@@ -158,6 +158,9 @@ go-java-counter-object	java-counter-object
 go-java-name-badge	java-name-badge
 go-java-library-book	java-library-book
 go-java-rectangle-constructors	java-rectangle-constructors
+go-generic-history	generic-history
+go-generic-pair	generic-pair
+go-generic-comparator	generic-comparator
 go-java-average-temperatures	java-average-temperatures
 go-java-store-color-channel	java-store-color-channel
 go-java-collect-positives	java-collect-positives
@@ -177,6 +180,9 @@ go-java-row-totals	java-row-totals
 go-java-skip-and-stop	java-skip-and-stop
 go-java-halve-to-one	java-halve-to-one
 go-java-count-digits	java-count-digits
+go-countdown-by-step	countdown-by-step
+go-build-block-staircase	build-block-staircase
+go-count-shared-readings	count-shared-readings
 go-java-recursive-factorial	java-recursive-factorial
 go-java-recursive-array-sum	java-recursive-array-sum
 go-java-recursive-palindrome	java-recursive-palindrome

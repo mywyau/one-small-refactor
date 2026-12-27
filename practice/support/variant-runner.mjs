@@ -44,9 +44,10 @@ async function createAttempt(root, starter, sourceFile) {
 
 export async function runVariant({ root, sourceFile, check, commandLine = process.argv.slice(2) }) {
   const [command, id, number, ...extra] = commandLine;
-  if (!["start", "retry", "check"].includes(command) || !id || !validId.test(id)
-      || extra.length || (number !== undefined && (command !== "check" || !validAttempt.test(number) || !Number.isSafeInteger(Number(number))))) {
-    throw new Error("Usage: practice start|retry|check <exercise> [attempt number for check]");
+  const runsSolution = command === "check" || command === "benchmark";
+  if (!["start", "retry", "check", "benchmark"].includes(command) || !id || !validId.test(id)
+      || extra.length || (number !== undefined && (!runsSolution || !validAttempt.test(number) || !Number.isSafeInteger(Number(number))))) {
+    throw new Error("Usage: practice start|retry|check|benchmark <exercise> [attempt number for check or benchmark]");
   }
 
   const problem = path.join(root, "problems", id);
@@ -71,9 +72,9 @@ export async function runVariant({ root, sourceFile, check, commandLine = proces
 
   const sharedRoot = path.resolve(process.env.JAVA_PRACTICE_ROOT ?? path.join(root, "..", "java"));
   const sharedProblem = sharedId === null ? null : path.join(sharedRoot, "problems", sharedId);
-  if (command === "check") {
+  if (runsSolution) {
     if (!attempt) throw new Error("Attempt not found. Start the exercise to create one.");
-    return check({ source: path.join(attempt, sourceFile), problem, sharedRoot, sharedProblem });
+    return check({ command, source: path.join(attempt, sourceFile), problem, sharedRoot, sharedProblem });
   }
 
   if (command === "retry" || !attempt) attempt = await createAttempt(attempts, starter, sourceFile);

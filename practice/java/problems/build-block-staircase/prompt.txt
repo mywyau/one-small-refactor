@@ -1,0 +1,7 @@
+Build a staircase from blocks
+
+You have a supply of blocks. The first row of a staircase uses one block, the second uses two, and each later row uses one more block than the row before it. Return how many complete rows you can build. Any blocks left over after the last complete row are unused.
+
+Use a while loop. In Go, use a for loop with only a condition. You have between 0 and 10,000 blocks.
+
+With 8 blocks you can complete 3 rows. They use 1, 2, and 3 blocks. The 2 remaining blocks are too few for row 4.

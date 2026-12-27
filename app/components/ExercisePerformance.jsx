@@ -1,0 +1,181 @@
+import Link from "next/link";
+import { useState } from "react";
+
+const benchmarkWorkloads = new Map([
+  ["contains-duplicate", "All values are distinct and shuffled, so the search cannot stop at an early duplicate."],
+  ["two-sum", "Only the last two entries sum to the target, so a pair-by-pair search reaches them late."],
+]);
+
+const inputSize = new Intl.NumberFormat("en-GB");
+
+export function formatDuration(milliseconds) {
+  if (!Number.isFinite(milliseconds) || milliseconds < 0) return null;
+  if (milliseconds < 0.01) return "<0.01 ms";
+  if (milliseconds < 10) return `${milliseconds.toFixed(2)} ms`;
+  if (milliseconds < 1000) return `${Math.round(milliseconds)} ms`;
+  return `${(milliseconds / 1000).toFixed(2)} s`;
+}
+
+function formatBenchmarkTime(milliseconds) {
+  return milliseconds < 1 ? `${(milliseconds * 1000).toFixed(1)} µs` : formatDuration(milliseconds);
+}
+
+function BenchmarkResults({ samples }) {
+  return (
+    <>
+      <table className="benchmark-results">
+        <caption className="sr-only">Median solution runtime by input size</caption>
+        <thead><tr><th scope="col">Input size</th><th scope="col">Median time</th><th scope="col">Growth</th></tr></thead>
+        <tbody>
+          {samples.map(({ size, medianMs }, index) => {
+            const previous = samples[index - 1]?.medianMs;
+            const growth = previous >= 0.001 && medianMs >= 0.001 ? medianMs / previous : null;
+            return (
+              <tr key={size}>
+                <th scope="row">{inputSize.format(size)} elements</th>
+                <td>{formatBenchmarkTime(medianMs)}</td>
+                <td>{growth === null ? "—" : `${growth.toFixed(1)}×`}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      <p>Growth compares each time with the previous row. Doubling the input roughly doubles linear work and quadruples quadratic work. Times near zero can vary between runs.</p>
+    </>
+  );
+}
+
+function AttemptChart({ exercise, disabled, onSelect }) {
+  const [metric, setMetric] = useState("executionMs");
+  const benchmarkSize = exercise.timings.reduce((size, { benchmark }) => Math.max(size, benchmark?.at(-1)?.size ?? 0), 0);
+  const times = new Map(exercise.timings.map((timing) => [timing.attempt, metric === "benchmark"
+    ? timing.benchmark?.find(({ size }) => size === benchmarkSize)?.medianMs
+    : timing[metric]]));
+  let maximum = 0;
+  for (const time of times.values()) maximum = Math.max(maximum, time ?? 0);
+  let description = "Test execution from each attempt’s latest passing run. Compilation and runner startup are outside the test timer.";
+  if (metric === "durationMs") description = "Total time from each attempt’s latest passing run, including compilation and runner startup.";
+  if (metric === "benchmark") {
+    description = benchmarkSize > 0
+      ? `Median solution-only time at ${inputSize.format(benchmarkSize)} elements.`
+      : "Run the benchmark on a passing attempt to measure solution-only time.";
+  }
+
+  return (
+    <figure className="attempt-chart" aria-labelledby="attempt-chart-title">
+      <figcaption>
+        <div className="attempt-chart-heading">
+          <h3 id="attempt-chart-title">Compare attempts</h3>
+          <select aria-label="Comparison metric" value={metric} onChange={(event) => setMetric(event.target.value)}>
+            <option value="executionMs">Test execution</option>
+            <option value="durationMs">Total check time</option>
+            {exercise.canBenchmark ? <option value="benchmark">Solution execution</option> : null}
+          </select>
+        </div>
+        <p>{description} Select an attempt to open it.</p>
+      </figcaption>
+      <ol>
+        {[...exercise.attempts].reverse().map((attempt) => {
+          const time = times.get(attempt);
+          const width = maximum > 0 && time !== undefined ? time / maximum * 100 : 0;
+          const formatted = metric === "benchmark" ? formatBenchmarkTime(time) : formatDuration(time);
+          return (
+            <li key={attempt}>
+              <button type="button" disabled={disabled} aria-current={attempt === exercise.attempt ? "true" : undefined}
+                onClick={() => onSelect(attempt)}>
+                <span>Attempt {attempt}</span>
+                <span className="attempt-chart-track" aria-hidden="true">
+                  <span style={{ width: `${width}%` }} />
+                </span>
+                <span className="attempt-chart-value">{formatted ?? "Unmeasured"}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+    </figure>
+  );
+}
+
+export function SolutionBenchmark({ problemId, hidden, samples, benchmark, pending, canRun, onRun }) {
+  const workload = benchmarkWorkloads.get(problemId);
+
+  return (
+    <section id="solution-execution" className="editor-benchmark-pane" aria-labelledby="solution-execution-title" hidden={hidden}>
+      <header className="panel-toolbar performance-benchmark-heading">
+        <h3 id="solution-execution-title">Solution execution</h3>
+        <button className="secondary-button" type="button" disabled={!canRun} onClick={onRun}>
+          {pending === "benchmark" ? "Benchmarking…" : "Run benchmark"}
+        </button>
+      </header>
+      <div className="performance-content">
+        {workload ? <p>{workload}</p> : null}
+        <p>Measures the solution call on fresh inputs, then reports the median of five runs. Startup, input setup, and answer checks happen outside the timer.</p>
+        {pending || canRun || samples ? null : <p>Pass the local checks to enable the benchmark.</p>}
+        <div role="status">
+          {pending === "benchmark" ? <p>Measuring the solution as the input doubles…</p> : null}
+          {samples ? <BenchmarkResults samples={samples} /> : null}
+        </div>
+        {benchmark?.error ? <p className="benchmark-error" role="alert">{benchmark.error}</p> : null}
+        {benchmark?.warning ? <p role="status">{benchmark.warning}</p> : null}
+      </div>
+    </section>
+  );
+}
+
+export default function ExercisePerformance({ exercise, localRunner, result, savedTiming, samples, pending, onShowBenchmark, onSelectAttempt }) {
+  const timing = localRunner && pending !== "run" ? (result ? result.passed && result : savedTiming) : null;
+  const executionTime = formatDuration(timing?.executionMs);
+  const checkTime = formatDuration(timing?.durationMs);
+  const overhead = executionTime && checkTime ? formatDuration(timing.durationMs - timing.executionMs) : null;
+  const largestSample = samples?.at(-1);
+  let status = "Pass the local checks to see timings for this solution.";
+  if (!localRunner) status = "Open this exercise in the local app to measure performance.";
+  else if (pending === "run") status = "Measuring the local check run…";
+  else if (result?.passed === false) status = "Fix the failing checks to see timings for this solution.";
+  else if (result?.passed) status = "This check run did not report timings.";
+
+  return (
+    <section className="panel performance-panel" aria-labelledby="performance-title">
+      <header className="panel-toolbar">
+        <h2 id="performance-title">Performance</h2>
+        <Link className="performance-link" href="/big-o">Practice Big O</Link>
+      </header>
+      <div className="performance-content">
+        <div role="status" className="performance-checks">
+          {executionTime || checkTime ? (
+            <>
+              <dl className="performance-metrics">
+                {checkTime ? <div><dt>Total check time</dt><dd>{checkTime}</dd></div> : null}
+                {executionTime ? <div><dt>Test execution</dt><dd>{executionTime}</dd></div> : null}
+                {overhead ? <div><dt>Runner overhead</dt><dd>{overhead}</dd></div> : null}
+                <div>
+                  <dt>Solution execution</dt>
+                  {largestSample ? (
+                    <>
+                      <dd>{formatBenchmarkTime(largestSample.medianMs)}</dd>
+                      <dd className="performance-metric-note">Median at {inputSize.format(largestSample.size)} elements</dd>
+                    </>
+                  ) : (
+                    <dd className="performance-metric-note">
+                      {pending === "benchmark" ? "Measuring…" : exercise.canBenchmark ? (
+                        <button className="performance-link" type="button" aria-controls="solution-execution" onClick={onShowBenchmark}>
+                          Go to benchmark
+                        </button>
+                      ) : "Benchmark unavailable"}
+                    </dd>
+                  )}
+                </div>
+              </dl>
+              {executionTime ? <p>Test execution starts at the test suite and includes your solution and assertions. Runner overhead includes compilation, startup, and cleanup.</p> : null}
+            </>
+          ) : <p>{status}</p>}
+        </div>
+        {localRunner && exercise.attempts.length > 0 ? (
+          <AttemptChart exercise={exercise} disabled={Boolean(pending)} onSelect={onSelectAttempt} />
+        ) : null}
+        {result?.timingWarning ? <p role="status">{result.timingWarning}</p> : null}
+      </div>
+    </section>
+  );
+}

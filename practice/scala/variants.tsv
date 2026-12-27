@@ -161,6 +161,9 @@ scala-format-order-labels	format-order-labels
 scala-java-name-badge	java-name-badge
 scala-java-library-book	java-library-book
 scala-java-rectangle-constructors	java-rectangle-constructors
+scala-generic-history	generic-history
+scala-generic-pair	generic-pair
+scala-generic-comparator	generic-comparator
 scala-java-total-ticket-sales	java-total-ticket-sales
 scala-java-average-temperatures	java-average-temperatures
 scala-java-check-seat	java-check-seat
@@ -183,6 +186,9 @@ scala-java-row-totals	java-row-totals
 scala-java-skip-and-stop	java-skip-and-stop
 scala-java-halve-to-one	java-halve-to-one
 scala-java-count-digits	java-count-digits
+scala-countdown-by-step	countdown-by-step
+scala-build-block-staircase	build-block-staircase
+scala-count-shared-readings	count-shared-readings
 scala-java-recursive-factorial	java-recursive-factorial
 scala-java-recursive-array-sum	java-recursive-array-sum
 scala-java-recursive-palindrome	java-recursive-palindrome

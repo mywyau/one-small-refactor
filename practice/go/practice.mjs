@@ -7,13 +7,20 @@ import { runVariant } from "../support/variant-runner.mjs";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
 
-async function check({ source, problem }) {
+async function check({ command, source, problem }) {
   const scratch = await mkdtemp(path.join(os.tmpdir(), "onesmallrefactor-go-"));
   try {
+    const benchmarking = command === "benchmark";
+    const support = ["go.mod", "models.go"];
+    if (!benchmarking) {
+      support.push("checks_test.go");
+      if (process.env.OSR_CHECK_TIMING_FILE) support.push("timed_checks_test.go");
+    }
+    const checkFile = benchmarking ? "benchmark_test.go" : "solution_test.go";
     await Promise.all([
       copyFile(source, path.join(scratch, "solution.go")),
-      copyFile(path.join(problem, "solution_test.go"), path.join(scratch, "solution_test.go")),
-      ...["go.mod", "models.go", "checks_test.go"].map((file) => copyFile(path.join(root, "support", file), path.join(scratch, file))),
+      copyFile(path.join(problem, checkFile), path.join(scratch, checkFile)),
+      ...support.map((file) => copyFile(path.join(root, "support", file), path.join(scratch, file))),
     ]);
 
     const result = spawnSync("go", ["test", "-count=1", "-v", "."], {

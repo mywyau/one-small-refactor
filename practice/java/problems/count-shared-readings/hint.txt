@@ -1,0 +1,1 @@
+Continue while both indexes are in bounds. If the current values differ, move the index with the smaller value. If they match, count the match and move both indexes.

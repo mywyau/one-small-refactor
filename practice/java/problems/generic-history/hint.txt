@@ -1,0 +1,1 @@
+Store entries in a collection whose element type is the history's type parameter. Each history needs its own collection. Reading an entry should return that same type.

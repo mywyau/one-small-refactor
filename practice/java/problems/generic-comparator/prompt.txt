@@ -1,0 +1,7 @@
+Pick a value using a comparator
+
+Implement the generic higher operation. It receives two values of the same type and a comparison function for that type. Call the comparison function with the first value followed by the second. A positive result ranks the first value higher, a negative result ranks the second higher, and zero means a tie.
+
+Return the higher-ranked value in its original type. Return the first value on ties. Use the supplied comparison function for the ordering.
+
+For "owl" and "lemur", a comparison by length picks "lemur". For "dog" and "cat", the same comparison picks "dog" because their lengths are equal.

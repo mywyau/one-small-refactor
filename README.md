@@ -6,7 +6,7 @@ OneSmallRefactor is a local app for practising programming and software developm
 
 Use Node.js 22 or newer. For Java checks, install Bash and JDK 21 or newer. For Python checks, make Python 3.10 or newer available as `python3`. TypeScript uses the compiler installed by `npm ci`. For Go checks, put Go 1.22 or newer on your `PATH`.
 
-Scala checks use JDK 21 or newer and Scala CLI. Put `scala-cli` on the dev server's `PATH` or add `SCALA_CLI=/absolute/path/to/scala-cli` to `.env.local` at the repository root. Restart the dev server after changing its environment. The terminal runner reads `SCALA_CLI` from the shell environment. The first Scala run may download compiler dependencies. [Scala CLI installation](https://scala-cli.virtuslab.org/install/)
+Scala checks use Scala CLI and a JDK. Put `scala-cli` on the dev server's `PATH` or set `SCALA_CLI=/absolute/path/to/scala-cli` in `.env.local`. Set `SCALA_JAVA_HOME=/absolute/path/to/jdk-21` in the same file to use JDK 21 for Scala checks and benchmarks. On macOS, `/usr/libexec/java_home -v 21` prints the path. Restart the dev server after changing these settings. The terminal runner reads both variables from the shell environment. The first Scala run may download compiler dependencies. [Scala CLI installation](https://scala-cli.virtuslab.org/install/)
 
 From the repository root, run the app.
 
@@ -48,8 +48,11 @@ In the Vercel project, open **Analytics**, select **Enable**, and redeploy to co
 ## Work on an exercise
 
 - Open **Practice** and pick a card. Each topic opens its exercise list, and the Scala practice card opens all Scala questions. Use **Change topic** in the sidebar to choose another. [Practice](http://127.0.0.1:3000/topics)
+- Open **FAANG 150** from **Practice** to find interview exercises by topic or difficulty. Select a question to open it in the editor. [FAANG interview practice](http://127.0.0.1:3000/topics/faang)
 - Use the **Language** picker above the editor to switch languages on a shared problem. A language-specific exercise shows its language above the editor. Each language keeps its own saved code and attempt history.
-- **Run checks** saves your code and shows errors or test results.
+- **Run checks** saves your code and shows errors or test results. The **Performance** section separates **Total check time**, **Test execution**, and **Runner overhead**. Test execution covers the solution and test code after the runner reaches the suite. Runner overhead is the difference between the two timings and includes compilation, startup, and cleanup.
+- Use **Compare attempts** to switch between total and test execution times for the selected language. Open an older attempt and select **Measure this attempt** to record its timings.
+- Use **Benchmarks** in the editor toolbar to open **Solution execution** for **Contains Duplicate** in Java, Python, Scala, TypeScript, and Go, or **Two Sum** in Python. Select **Run benchmark** after passing the local checks. It times the solution call on fresh inputs and reports the median of five runs for each size. Startup, input setup, and answer checking happen outside the timer. The **Performance** summary shows the median at the largest measured input size. Use **Solution execution** in the chart to compare measured attempts at the same input size.
 - **Show test cases** opens the checks with line numbers. Use the file and line in a failure message to find the corresponding assertion.
 - **Show solution** reveals a checked reference beside your attempt. It uses the selected language when a reference is available and otherwise shows the Python reference.
 - Type a dot after a Java variable or class to see member suggestions. The editor underlines compiler errors as you work.

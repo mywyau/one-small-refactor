@@ -114,7 +114,12 @@ export const graphQuestions = [
   {
     title: "Hold a whole tree level in a queue",
     context: "The input is a perfect binary tree with n nodes. Count the live node references in the queue at its largest point.",
-    code: `void visitByLevel(Node root) {
+    code: `class Node {
+    Node left;
+    Node right;
+}
+
+void visitByLevel(Node root) {
     ArrayDeque<Node> queue = new ArrayDeque<>();
     queue.addLast(root);
     while (!queue.isEmpty()) {
@@ -297,7 +302,13 @@ export const graphQuestions = [
   {
     title: "Prune a range search in a balanced tree",
     context: "A balanced binary search tree has n distinct keys. The range contains k keys, and visit takes constant time per key.",
-    code: `void visitRange(Node node, int low, int high) {
+    code: `class Node {
+    int key;
+    Node left;
+    Node right;
+}
+
+void visitRange(Node node, int low, int high) {
     if (node == null) return;
     if (node.key > low) visitRange(node.left, low, high);
     if (node.key >= low && node.key <= high) visit(node.key);

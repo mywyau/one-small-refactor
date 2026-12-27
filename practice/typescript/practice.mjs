@@ -15,19 +15,37 @@ function runNode(args, cwd) {
   return result.status ?? 1;
 }
 
-async function check({ source, problem }) {
+async function check({ command, source, problem }) {
   const scratch = await mkdtemp(path.join(os.tmpdir(), "onesmallrefactor-typescript-"));
   try {
+    const benchmarking = command === "benchmark";
     await Promise.all([
       copyFile(source, path.join(scratch, "solution.ts")),
       copyFile(path.join(root, "support", "models.ts"), path.join(scratch, "models.ts")),
-      copyFile(path.join(root, "support", "check-helpers.cjs"), path.join(scratch, "check-helpers.cjs")),
-      copyFile(path.join(problem, "checks.cjs"), path.join(scratch, "checks.cjs")),
+      benchmarking ? copyFile(path.join(problem, "benchmark.cjs"), path.join(scratch, "benchmark.cjs"))
+        : copyFile(path.join(problem, "checks.cjs"), path.join(scratch, "checks.cjs")),
+      benchmarking ? null : copyFile(path.join(root, "support", "check-helpers.cjs"), path.join(scratch, "check-helpers.cjs")),
     ]);
 
-    const compiled = runNode([require.resolve("typescript/lib/tsc.js"), "--target", "es2022", "--module", "commonjs", "--strict", "--noEmitOnError", "--pretty", "false", "solution.ts", "models.ts"], scratch);
+    const sources = ["solution.ts", "models.ts"];
+    if (!benchmarking) {
+      const typeChecks = "type-checks.ts";
+      try {
+        await copyFile(path.join(problem, typeChecks), path.join(scratch, typeChecks));
+        sources.push(typeChecks);
+      } catch (error) {
+        if (error.code !== "ENOENT") throw error;
+      }
+    }
+
+    const compiled = runNode([require.resolve("typescript/lib/tsc.js"), "--target", "es2022", "--module", "commonjs", "--strict", "--noEmitOnError", "--pretty", "false", ...sources], scratch);
     if (compiled !== 0) return compiled;
-    return runNode(["--test", "checks.cjs"], scratch);
+    if (benchmarking) return runNode(["benchmark.cjs"], scratch);
+    const checks = process.env.OSR_CHECK_TIMING_FILE ? "timed-checks.cjs" : "checks.cjs";
+    if (checks === "timed-checks.cjs") {
+      await copyFile(path.join(root, "support", checks), path.join(scratch, checks));
+    }
+    return runNode(["--test", checks], scratch);
   } finally {
     await rm(scratch, { recursive: true, force: true });
   }

@@ -1,8 +1,15 @@
+const nodeDefinition = `class Node {
+    Node left;
+    Node right;
+}`;
+
 export const recursionQuestions = [
   {
     title: "Count all tree nodes",
     context: "The binary tree has n nodes. Accessing either child takes constant time.",
-    code: `int size(Node node) {
+    code: `${nodeDefinition}
+
+int size(Node node) {
     if (node == null) return 0;
     return 1 + size(node.left) + size(node.right);
 }`,
@@ -14,7 +21,9 @@ export const recursionQuestions = [
   {
     title: "Measure stack depth in a balanced tree",
     context: "The balanced binary tree has n nodes and height proportional to log n.",
-    code: `int height(Node node) {
+    code: `${nodeDefinition}
+
+int height(Node node) {
     if (node == null) return 0;
     return 1 + Math.max(height(node.left), height(node.right));
 }`,
@@ -26,7 +35,9 @@ export const recursionQuestions = [
   {
     title: "Recurse down a skewed tree",
     context: "The tree contains n nodes in a chain, with only one child at each level.",
-    code: `int height(Node node) {
+    code: `${nodeDefinition}
+
+int height(Node node) {
     if (node == null) return 0;
     return 1 + Math.max(height(node.left), height(node.right));
 }`,

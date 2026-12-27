@@ -46,16 +46,19 @@ export default function TopicsCatalog({ catalog }) {
     <main className="practice-home topics-page">
       <header className="topics-header">
         <h1>Practice</h1>
-        <label className="search-field">
-          <span aria-hidden="true" className="search-icon" />
-          <span className="sr-only">Search topics or exercises</span>
-          <input
-            type="search"
-            placeholder="Search topics or exercises…"
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-          />
-        </label>
+        <div className="topics-actions">
+          <Link className="secondary-button topics-interview-link" href="/topics/faang">FAANG 150</Link>
+          <label className="search-field">
+            <span aria-hidden="true" className="search-icon" />
+            <span className="sr-only">Search topics or exercises</span>
+            <input
+              type="search"
+              placeholder="Search topics or exercises…"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+            />
+          </label>
+        </div>
       </header>
 
       {matchingGroups.length === 0 && exercises.length === 0 ? (

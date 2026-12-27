@@ -158,6 +158,9 @@ typescript-java-counter-object	java-counter-object
 typescript-java-name-badge	java-name-badge
 typescript-java-library-book	java-library-book
 typescript-java-rectangle-constructors	java-rectangle-constructors
+typescript-generic-history	generic-history
+typescript-generic-pair	generic-pair
+typescript-generic-comparator	generic-comparator
 typescript-java-average-temperatures	java-average-temperatures
 typescript-java-store-color-channel	java-store-color-channel
 typescript-java-collect-positives	java-collect-positives
@@ -177,6 +180,9 @@ typescript-java-row-totals	java-row-totals
 typescript-java-skip-and-stop	java-skip-and-stop
 typescript-java-halve-to-one	java-halve-to-one
 typescript-java-count-digits	java-count-digits
+typescript-countdown-by-step	countdown-by-step
+typescript-build-block-staircase	build-block-staircase
+typescript-count-shared-readings	count-shared-readings
 typescript-java-recursive-factorial	java-recursive-factorial
 typescript-java-recursive-array-sum	java-recursive-array-sum
 typescript-java-recursive-palindrome	java-recursive-palindrome

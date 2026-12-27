@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 import runpy
 import sys
+from time import perf_counter_ns
 import unittest
 
 
@@ -43,18 +44,63 @@ def create_attempt(directory, starter):
         return folder
 
 
-def run_checks(problem, attempt):
+def load_exercise_module(problem, attempt, filename):
     sys.dont_write_bytecode = True
     sys.path.insert(0, str(attempt))
     sys.path.insert(1, str(ROOT / "support"))
-    checks = runpy.run_path(str(problem / "checks.py"))["Checks"]
+    return runpy.run_path(str(problem / filename))
+
+
+def run_checks(problem, attempt):
+    checks = load_exercise_module(problem, attempt, "checks.py")["Checks"]
     suite = unittest.defaultTestLoader.loadTestsFromTestCase(checks)
-    return 0 if unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful() else 1
+    started_at = perf_counter_ns()
+    passed = unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful()
+    elapsed = perf_counter_ns() - started_at
+    timing_file = os.environ.get("OSR_CHECK_TIMING_FILE")
+    if passed and timing_file:
+        Path(timing_file).write_text(str(elapsed), encoding="ascii")
+    return 0 if passed else 1
+
+
+def run_benchmark(problem, attempt):
+    import json
+    from statistics import median
+
+    make_case = load_exercise_module(problem, attempt, "benchmark.py")["make_case"]
+
+    def measure(size):
+        solve, args, correct = make_case(size)
+        start = perf_counter_ns()
+        answer = solve(*args)
+        elapsed = perf_counter_ns() - start
+        if not correct(answer):
+            raise ValueError(f"The solution returned an incorrect result at input size {size:,}.")
+        return elapsed
+
+    try:
+        for _ in range(5):
+            measure(1024)
+        samples = [
+            {"size": size, "medianMs": median(measure(size) for _ in range(5)) / 1_000_000}
+            for size in (1024, 2048, 4096)
+        ]
+    except Exception as error:
+        print(f"Benchmark could not finish. {type(error).__name__}: {error}", file=sys.stderr)
+        return 1
+
+    results_file = os.environ.get("OSR_BENCHMARK_FILE")
+    if results_file:
+        Path(results_file).write_text(json.dumps(samples), encoding="ascii")
+    else:
+        for sample in samples:
+            print(f"{sample['size']:,} elements: {sample['medianMs']:.3f} ms median")
+    return 0
 
 
 def main():
     parser = argparse.ArgumentParser(description="Manage local Python exercise attempts.")
-    parser.add_argument("command", choices=["start", "retry", "check"])
+    parser.add_argument("command", choices=["start", "retry", "check", "benchmark"])
     parser.add_argument("id")
     parser.add_argument("attempt", nargs="?")
     args = parser.parse_args()
@@ -65,16 +111,20 @@ def main():
     starter = problem / SOURCE_FILE
     if not starter.is_file():
         parser.error("Exercise not found.")
-    if args.attempt and (args.command != "check" or not re.fullmatch(r"[1-9][0-9]*", args.attempt)):
-        parser.error("Only check accepts a positive attempt number.")
+    if args.attempt and (args.command not in ("check", "benchmark") or not re.fullmatch(r"[1-9][0-9]*", args.attempt)):
+        parser.error("The check and benchmark commands accept a positive attempt number.")
 
     directory = ROOT / "attempts" / args.id
     latest = next((folder for folder in attempt_folders(directory) if (folder / SOURCE_FILE).is_file()), None)
-    if args.command == "check":
+    if args.command in ("check", "benchmark"):
         attempt = directory / args.attempt if args.attempt else latest
         if attempt is None or not (attempt / SOURCE_FILE).is_file():
             parser.error("Attempt not found. Start the exercise to create one.")
-        return run_checks(problem, attempt)
+        if args.command == "check":
+            return run_checks(problem, attempt)
+        if not (problem / "benchmark.py").is_file():
+            parser.error("This exercise does not have a benchmark.")
+        return run_benchmark(problem, attempt)
 
     if args.command == "retry" or latest is None:
         latest = create_attempt(directory, starter)

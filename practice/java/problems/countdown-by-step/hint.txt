@@ -1,0 +1,1 @@
+Add the current number before subtracting the step. What condition includes zero and stops the loop as soon as the value becomes negative?
