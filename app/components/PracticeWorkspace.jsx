@@ -112,7 +112,12 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, lo
     setCode(next.code);
   }
 
-  async function openExercise(item, language = selectLanguage(item, exercise.language), attempt = "") {
+  function showBenchmark() {
+    setBenchmarkView(true);
+    benchmarkToggle.current?.focus();
+  }
+
+  async function openExercise(item, language = selectLanguage(item, exercise.language), attempt = "", { viewBenchmark = false } = {}) {
     if (pending) return;
     if (unsaved && !window.confirm("Leave this attempt and discard its unsaved edits?")) return;
     setPending("open");
@@ -135,6 +140,7 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, lo
         setHintVisible(false);
         if (prompt.current) prompt.current.scrollTop = 0;
       }
+      if (viewBenchmark && next.canBenchmark) showBenchmark();
       setSelected(item);
       setResult(null);
       setBenchmark(null);
@@ -450,7 +456,7 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, lo
                         </>
                       ) : null}
                       <button type="button" className="primary-button" disabled={busy} onClick={() => submit("run")}>
-                        <span aria-hidden="true">▶</span> {pending === "run" ? "Running…" : archived ? "Measure this attempt" : "Run checks"}
+                        <span aria-hidden="true">▶</span> {pending === "run" ? "Running…" : archived && !showingBenchmark ? "Measure this attempt" : "Run checks"}
                       </button>
                     </div>
                   ) : null}
@@ -480,12 +486,10 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, lo
                 savedTiming={savedTiming}
                 samples={benchmarkSamples}
                 pending={pending}
-                onShowBenchmark={() => {
-                  setBenchmarkView(true);
-                  benchmarkToggle.current?.focus();
-                }}
-                onSelectAttempt={(attempt) => {
-                  if (attempt !== exercise.attempt) void openExercise(selected, exercise.language, attempt);
+                onShowBenchmark={showBenchmark}
+                onSelectAttempt={(attempt, viewBenchmark) => {
+                  if (attempt !== exercise.attempt) void openExercise(selected, exercise.language, attempt, { viewBenchmark });
+                  else if (viewBenchmark) showBenchmark();
                 }}
               />
 

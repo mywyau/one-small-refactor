@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { useState } from "react";
 
 const benchmarkWorkloads = new Map([
@@ -46,16 +45,17 @@ function BenchmarkResults({ samples }) {
 }
 
 function AttemptChart({ exercise, disabled, onSelect }) {
-  const [metric, setMetric] = useState("executionMs");
+  const [metric, setMetric] = useState(exercise.canBenchmark ? "benchmark" : "executionMs");
+  const comparingBenchmarks = metric === "benchmark";
   const benchmarkSize = exercise.timings.reduce((size, { benchmark }) => Math.max(size, benchmark?.at(-1)?.size ?? 0), 0);
-  const times = new Map(exercise.timings.map((timing) => [timing.attempt, metric === "benchmark"
+  const times = new Map(exercise.timings.map((timing) => [timing.attempt, comparingBenchmarks
     ? timing.benchmark?.find(({ size }) => size === benchmarkSize)?.medianMs
     : timing[metric]]));
   let maximum = 0;
   for (const time of times.values()) maximum = Math.max(maximum, time ?? 0);
   let description = "Test execution from each attempt’s latest passing run. Compilation and runner startup are outside the test timer.";
   if (metric === "durationMs") description = "Total time from each attempt’s latest passing run, including compilation and runner startup.";
-  if (metric === "benchmark") {
+  if (comparingBenchmarks) {
     description = benchmarkSize > 0
       ? `Median solution-only time at ${inputSize.format(benchmarkSize)} elements.`
       : "Run the benchmark on a passing attempt to measure solution-only time.";
@@ -67,22 +67,22 @@ function AttemptChart({ exercise, disabled, onSelect }) {
         <div className="attempt-chart-heading">
           <h3 id="attempt-chart-title">Compare attempts</h3>
           <select aria-label="Comparison metric" value={metric} onChange={(event) => setMetric(event.target.value)}>
+            {exercise.canBenchmark ? <option value="benchmark">Solution execution</option> : null}
             <option value="executionMs">Test execution</option>
             <option value="durationMs">Total check time</option>
-            {exercise.canBenchmark ? <option value="benchmark">Solution execution</option> : null}
           </select>
         </div>
-        <p>{description} Select an attempt to open it.</p>
+        <p>{description} {comparingBenchmarks ? "Select an attempt to open its benchmark." : "Select an attempt to open it."}</p>
       </figcaption>
       <ol>
         {[...exercise.attempts].reverse().map((attempt) => {
           const time = times.get(attempt);
           const width = maximum > 0 && time !== undefined ? time / maximum * 100 : 0;
-          const formatted = metric === "benchmark" ? formatBenchmarkTime(time) : formatDuration(time);
+          const formatted = comparingBenchmarks ? formatBenchmarkTime(time) : formatDuration(time);
           return (
             <li key={attempt}>
               <button type="button" disabled={disabled} aria-current={attempt === exercise.attempt ? "true" : undefined}
-                onClick={() => onSelect(attempt)}>
+                onClick={() => onSelect(attempt, comparingBenchmarks)}>
                 <span>Attempt {attempt}</span>
                 <span className="attempt-chart-track" aria-hidden="true">
                   <span style={{ width: `${width}%` }} />
@@ -111,7 +111,7 @@ export function SolutionBenchmark({ problemId, hidden, samples, benchmark, pendi
       <div className="performance-content">
         {workload ? <p>{workload}</p> : null}
         <p>Measures the solution call on fresh inputs, then reports the median of five runs. Startup, input setup, and answer checks happen outside the timer.</p>
-        {pending || canRun || samples ? null : <p>Pass the local checks to enable the benchmark.</p>}
+        {pending || canRun || samples ? null : <p>Run checks for this attempt to enable the benchmark.</p>}
         <div role="status">
           {pending === "benchmark" ? <p>Measuring the solution as the input doubles…</p> : null}
           {samples ? <BenchmarkResults samples={samples} /> : null}
@@ -139,7 +139,6 @@ export default function ExercisePerformance({ exercise, localRunner, result, sav
     <section className="panel performance-panel" aria-labelledby="performance-title">
       <header className="panel-toolbar">
         <h2 id="performance-title">Performance</h2>
-        <Link className="performance-link" href="/big-o">Practice Big O</Link>
       </header>
       <div className="performance-content">
         <div role="status" className="performance-checks">
