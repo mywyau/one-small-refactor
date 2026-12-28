@@ -1,3 +1,4 @@
+import { after } from "next/server";
 import { runHostedPython } from "../../../../../lib/hosted-python.js";
 import { getPythonCheckFiles, hostedPracticeEnabled, PracticeError } from "../../../../../lib/practice.js";
 
@@ -67,16 +68,18 @@ export async function POST(request, { params }) {
     }
 
     activeRuns += 1;
-    try {
-      return Response.json({ result: await runHostedPython(id, files, request.signal) });
-    } finally {
+    const run = runHostedPython(id, files, request.signal).finally(() => {
       activeRuns -= 1;
-    }
+    });
+    // Give sandbox cleanup time to finish if the browser disconnects.
+    after(() => run.catch(() => {}));
+    return Response.json({ result: await run });
   } catch (error) {
     if (error instanceof PracticeError) {
       return Response.json({ error: error.message }, { status: error.status });
     }
-    if (!request.signal.aborted) console.error("Hosted Python checks failed", error.name);
+    if (request.signal.aborted) return new Response(null, { status: 499 });
+    console.error("Hosted Python checks failed", error.name);
     return Response.json({ error: "The hosted check runner is temporarily unavailable." }, { status: 503 });
   }
 }

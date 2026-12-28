@@ -1450,7 +1450,7 @@ a.home-topic:hover { border-color: var(--focus); background: var(--panel-heading
 
 .output-status.passed { color: var(--success); }
 .output-status.failed { color: var(--failure); }
-.output-status.running { color: var(--warning); }
+.output-status.running, .output-status.cancelling, .output-status.timed-out { color: var(--warning); }
 
 .check-output {
   margin: 0;
@@ -1466,8 +1466,7 @@ a.home-topic:hover { border-color: var(--focus); background: var(--panel-heading
 
 .check-output.has-output { color: var(--ink); }
 
-.performance-link { color: var(--accent-text); font-size: 12px; font-weight: 650; }
-button.performance-link { padding: 0; border: 0; background: transparent; text-decoration: underline; }
+.editor-performance-pane { min-height: clamp(300px, 44vh, 520px); }
 .performance-content { display: grid; gap: 14px; padding: 14px; color: var(--body-text); font-size: 13px; line-height: 1.55; }
 .performance-checks { display: grid; gap: 8px; }
 .performance-metrics { display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 0; }
@@ -1475,9 +1474,12 @@ button.performance-link { padding: 0; border: 0; background: transparent; text-d
 .performance-metrics dd { margin: 2px 0 0; color: var(--ink); font: 650 14px var(--mono); }
 .performance-metrics .performance-metric-note { color: var(--muted); font: inherit; font-size: 12px; }
 .attempt-chart { border-top: 1px solid var(--border); padding-top: 12px; }
-.editor-benchmark-pane { min-height: clamp(300px, 44vh, 520px); }
+.solution-benchmark { border-top: 1px solid var(--border); }
 .performance-benchmark-heading h3 { font-size: 13px; font-weight: 700; }
 .performance-benchmark-heading, .attempt-chart-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.performance-benchmark-intro { flex: 1 1 260px; }
+.performance-benchmark-intro p { margin-top: 4px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.run-benchmark-button { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding-inline: 14px; font-size: 13px; }
 .attempt-chart h3 { color: var(--ink); font-size: 13px; font-weight: 700; }
 .attempt-chart { margin: 0; }
 .attempt-chart figcaption p { margin-top: 4px; }

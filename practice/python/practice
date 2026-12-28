@@ -67,23 +67,62 @@ def run_benchmark(problem, attempt):
     import json
     from statistics import median
 
-    make_case = load_exercise_module(problem, attempt, "benchmark.py")["make_case"]
+    if (problem / "benchmark.py").is_file():
+        make_case = load_exercise_module(problem, attempt, "benchmark.py")["make_case"]
+        sizes = (1024, 2048, 4096)
 
-    def measure(size):
-        solve, args, correct = make_case(size)
-        start = perf_counter_ns()
-        answer = solve(*args)
-        elapsed = perf_counter_ns() - start
-        if not correct(answer):
-            raise ValueError(f"The solution returned an incorrect result at input size {size:,}.")
-        return elapsed
+        def measure(size):
+            solve, args, correct = make_case(size)
+            start = perf_counter_ns()
+            answer = solve(*args)
+            elapsed = perf_counter_ns() - start
+            if not correct(answer):
+                raise ValueError(f"The solution returned an incorrect result at input size {size:,}.")
+            return elapsed
+    else:
+        from io import StringIO
+
+        checks = load_exercise_module(problem, attempt, "checks.py")["Checks"]
+        solution_file = str(attempt / SOURCE_FILE)
+        sizes = (1, 2, 4)
+
+        def measure(size):
+            elapsed = depth = calls = start = 0
+
+            def profile(frame, event, _):
+                nonlocal elapsed, depth, calls, start
+                if frame.f_code.co_filename != solution_file:
+                    return
+                if event == "call":
+                    if depth == 0:
+                        calls += 1
+                        start = perf_counter_ns()
+                    depth += 1
+                elif event == "return":
+                    depth -= 1
+                    if depth == 0:
+                        elapsed += perf_counter_ns() - start
+
+            previous = sys.getprofile()
+            try:
+                sys.setprofile(profile)
+                for _ in range(size):
+                    output = StringIO()
+                    suite = unittest.defaultTestLoader.loadTestsFromTestCase(checks)
+                    if not unittest.TextTestRunner(stream=output).run(suite).wasSuccessful():
+                        raise ValueError(output.getvalue().strip())
+            finally:
+                sys.setprofile(previous)
+            if not calls or depth:
+                raise ValueError("The checks did not complete a measurable solution call.")
+            return elapsed
 
     try:
         for _ in range(5):
-            measure(1024)
+            measure(sizes[0])
         samples = [
             {"size": size, "medianMs": median(measure(size) for _ in range(5)) / 1_000_000}
-            for size in (1024, 2048, 4096)
+            for size in sizes
         ]
     except Exception as error:
         print(f"Benchmark could not finish. {type(error).__name__}: {error}", file=sys.stderr)
@@ -94,7 +133,8 @@ def run_benchmark(problem, attempt):
         Path(results_file).write_text(json.dumps(samples), encoding="ascii")
     else:
         for sample in samples:
-            print(f"{sample['size']:,} elements: {sample['medianMs']:.3f} ms median")
+            units = "elements" if sizes[0] > 1 else ("scenario run" if sample["size"] == 1 else "scenario runs")
+            print(f"{sample['size']:,} {units}: {sample['medianMs']:.3f} ms median")
     return 0
 
 
@@ -122,8 +162,6 @@ def main():
             parser.error("Attempt not found. Start the exercise to create one.")
         if args.command == "check":
             return run_checks(problem, attempt)
-        if not (problem / "benchmark.py").is_file():
-            parser.error("This exercise does not have a benchmark.")
         return run_benchmark(problem, attempt)
 
     if args.command == "retry" or latest is None:

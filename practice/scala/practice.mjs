@@ -1,6 +1,6 @@
 import { spawnSync } from "node:child_process";
 import { constants } from "node:fs";
-import { access, copyFile, mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
+import { access, copyFile, mkdir, mkdtemp, readFile, rm, stat } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -33,14 +33,18 @@ async function check({ command, source, problem, sharedRoot, sharedProblem }) {
     const solutionFile = path.basename(source);
     const benchmarking = command === "benchmark";
     const timed = !benchmarking && Boolean(process.env.OSR_CHECK_TIMING_FILE);
-    const main = benchmarking ? "Benchmark" : timed ? "TimedChecks" : "Checks";
     if (!sharedProblem) {
-      if (benchmarking) throw new Error("This exercise does not have a benchmark.");
+      const main = benchmarking ? "Benchmark" : timed ? "TimedChecks" : "Checks";
+      const entry = benchmarking ? "Benchmark.scala" : "Checks.scala";
       await Promise.all([
         copyFile(source, path.join(scratch, solutionFile)),
-        copyFile(path.join(problem, "Checks.scala"), path.join(scratch, "Checks.scala")),
+        copyFile(path.join(problem, entry), path.join(scratch, entry)),
       ]);
-      const sources = [solutionFile, "Checks.scala"];
+      const sources = [solutionFile, entry];
+      if (benchmarking) {
+        sources.push("BenchmarkSupport.scala");
+        await copyFile(path.join(root, "support", "BenchmarkSupport.scala"), path.join(scratch, "BenchmarkSupport.scala"));
+      }
       if (timed) {
         sources.push("TimedChecks.scala");
         await copyFile(path.join(root, "support", "TimedChecks.scala"), path.join(scratch, "TimedChecks.scala"));
@@ -50,7 +54,14 @@ async function check({ command, source, problem, sharedRoot, sharedProblem }) {
     }
 
     const support = path.join(sharedRoot, "support");
-    const files = [source, path.join(sharedProblem, benchmarking ? "Benchmark.java" : "Checks.java"), path.join(support, "PracticeChecks.java")];
+    const fixture = path.join(sharedProblem, "Benchmark.java");
+    const dedicated = benchmarking && await stat(fixture).then((file) => file.isFile(), (error) => {
+      if (error.code === "ENOENT") return false;
+      throw error;
+    });
+    const main = dedicated ? "Benchmark" : benchmarking ? "BenchmarkSupport" : timed ? "TimedChecks" : "Checks";
+    const files = [source, dedicated ? fixture : path.join(sharedProblem, "Checks.java"), path.join(support, "PracticeChecks.java")];
+    if (benchmarking) files.push(path.join(support, "BenchmarkSupport.java"));
     if (timed) files.push(path.join(support, "TimedChecks.java"));
     const model = await readFile(path.join(sharedProblem, "model.txt"), "utf8").catch((error) => {
       if (error.code === "ENOENT") return "";
@@ -78,6 +89,14 @@ async function check({ command, source, problem, sharedRoot, sharedProblem }) {
     const classes = path.join(scratch, "checks");
     await mkdir(classes);
     const javaFiles = files.filter((file) => file.endsWith(".java")).map((file) => path.basename(file));
+    if (benchmarking && !dedicated) {
+      const transformed = path.join(classes, "Checks.java");
+      const generated = spawnSync(java, [path.join(support, "BenchmarkChecks.java"), "Checks.java", transformed, classpath,
+        ...javaFiles.filter((file) => file !== "Checks.java" && file !== "BenchmarkSupport.java")], { cwd: scratch, stdio: "inherit" });
+      if (generated.error) throw generated.error;
+      if (generated.status !== 0) return generated.status ?? 1;
+      javaFiles[javaFiles.indexOf("Checks.java")] = transformed;
+    }
     const compileChecks = spawnSync(javac, ["--release", "21", "-cp", classpath, "-d", classes, ...javaFiles], { cwd: scratch, stdio: "inherit" });
     if (compileChecks.error) throw compileChecks.error;
     if (compileChecks.status !== 0) return compileChecks.status ?? 1;

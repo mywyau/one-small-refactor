@@ -23,6 +23,8 @@ Set `ENABLE_HOSTED_PRACTICE=true` in the Vercel project's Environment Variables 
 
 With the switch enabled, the hosted editor saves one draft per exercise and language in the current browser. **Run checks** is available for Python and runs the repository's test cases in a fresh Vercel Sandbox. The deployment uses Vercel OIDC to start each sandbox. [Vercel Sandbox authentication](https://vercel.com/docs/sandbox#authentication)
 
+Use **Cancel run** during a hosted check to stop the run. Hosted Python checks time out after 20 seconds.
+
 For a public deployment, apply a per-IP Vercel Firewall rate limit to `POST /api/exercises/*/run`. A starting limit is 10 requests per minute. [Vercel rate limiting](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting)
 
 ## Accounts with Supabase
@@ -50,9 +52,10 @@ In the Vercel project, open **Analytics**, select **Enable**, and redeploy to co
 - Open **Practice** and pick a card. Each topic opens its exercise list, and the Scala practice card opens all Scala questions. Use **Change topic** in the sidebar to choose another. [Practice](http://127.0.0.1:3000/topics)
 - Open **FAANG 150** from **Practice** to find interview exercises by topic or difficulty. Select a question to open it in the editor. [FAANG interview practice](http://127.0.0.1:3000/topics/faang)
 - Use the **Language** picker above the editor to switch languages on a shared problem. A language-specific exercise shows its language above the editor. Each language keeps its own saved code and attempt history.
-- **Run checks** saves your code and shows errors or test results. The **Performance** section separates **Total check time**, **Test execution**, and **Runner overhead**. Test execution covers the solution and test code after the runner reaches the suite. Runner overhead is the difference between the two timings and includes compilation, startup, and cleanup.
-- **Compare attempts** defaults to **Solution execution** for exercises that support benchmarking. Select an attempt in the chart to open its benchmark. You can also compare **Test execution** and **Total check time** for the selected language.
-- Use **Benchmarks** in the editor toolbar to open **Solution execution** for **Contains Duplicate** in Java, Python, Scala, TypeScript, and Go, or **Two Sum** in Python. Select **Run benchmark** after passing the local checks for the selected attempt. It times the solution call on fresh inputs and reports the median of five runs for each size. Startup, input setup, and answer checking happen outside the timer. The **Performance** summary shows the median at the largest measured input size, and the chart compares attempts at the same input size.
+- **Run checks** saves your code and shows errors or test results. Select **Performance** in the editor toolbar to view timings in the same pane. Select **Back to editor** to return to your code. **Test execution** covers the solution and test code after the runner reaches the suite. **Runner overhead** is the difference between test execution and **Total check time**, and includes compilation, startup, and cleanup.
+- Use **Cancel run** to stop a local check or benchmark. The local runner times out after 20 seconds for Java, Python, and TypeScript, 60 seconds for Go, and 90 seconds for Scala. These limits include runner startup and compilation.
+- **Compare attempts** defaults to **Solution execution** for exercises that support benchmarking. Select an attempt in the chart to view its timings. You can also compare **Test execution** and **Total check time** for the selected language.
+- **Performance** includes **Run benchmark** for every exercise in its supported languages. Pass the local checks for the selected attempt to enable it. The runner measures solution execution on repeated checked scenarios and reports the median of five samples. The scenarios use fixed inputs so you can compare attempts on the same workload. **Contains Duplicate**, **Two Sum**, and **Group Anagrams** also have workloads that increase the input size to show how runtime grows.
 - **Show test cases** opens the checks with line numbers. Use the file and line in a failure message to find the corresponding assertion.
 - **Show solution** reveals a checked reference beside your attempt. It uses the selected language when a reference is available and otherwise shows the Python reference.
 - Type a dot after a Java variable or class to see member suggestions. The editor underlines compiler errors as you work.

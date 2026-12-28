@@ -43,7 +43,7 @@ export async function POST(request, { params }) {
       throw new PracticeError("Invalid JSON request.");
     }
     const { id } = await params;
-    return Response.json(await updateExercise(id, body));
+    return Response.json(await updateExercise(id, body, request.signal));
   } catch (error) {
     return problemResponse(error);
   }

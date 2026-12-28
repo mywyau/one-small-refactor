@@ -10,7 +10,7 @@ import ThemePicker from "./components/ThemePicker.jsx";
 import "./globals.css";
 
 export const metadata = {
-  title: { default: appName, template: "%s | " + appName },
+  title: { default: "ORS", template: "%s | ORS" },
   description: "Practise programming in Java, Python, Scala, TypeScript, and Go in the browser.",
 };
 

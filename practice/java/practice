@@ -70,11 +70,6 @@ if [[ $command == hint ]]; then
     cat "$exercise/hint.txt"
     exit 0
 fi
-if [[ $command == benchmark && ! -f "$exercise/Benchmark.java" ]]; then
-    echo "This exercise does not have a benchmark." >&2
-    exit 2
-fi
-
 number=0
 highest=0
 if [[ $runs_solution == true && $# == 3 ]]; then
@@ -128,14 +123,22 @@ if [[ $runs_solution == true ]]; then
     trap 'rm -rf "$classes"' EXIT
     entry=Checks
     main=$entry
-    if [[ $command == benchmark ]]; then
+    entry_file="$exercise/$entry.java"
+    if [[ $command == benchmark && -f "$exercise/Benchmark.java" ]]; then
         entry=Benchmark
         main=$entry
+        entry_file="$exercise/$entry.java"
+        sources+=(support/BenchmarkSupport.java)
+    elif [[ $command == benchmark ]]; then
+        java support/BenchmarkChecks.java "$entry_file" "$classes/Checks.java" "$classes" "$solution" "${sources[@]}"
+        entry_file="$classes/Checks.java"
+        main=BenchmarkSupport
+        sources+=(support/BenchmarkSupport.java)
     elif [[ -n ${OSR_CHECK_TIMING_FILE:-} ]]; then
         sources+=(support/TimedChecks.java)
         main=TimedChecks
     fi
-    javac --release 21 -d "$classes" "$solution" "$exercise/$entry.java" "${sources[@]}"
+    javac --release 21 -d "$classes" "$solution" "$entry_file" "${sources[@]}"
     java -cp "$classes" "$main"
     if [[ $command == check ]]; then echo "All local checks passed for $problem (attempt $number)."; fi
 else
