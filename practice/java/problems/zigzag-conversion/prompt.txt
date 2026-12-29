@@ -1,0 +1,5 @@
+Zigzag Conversion (#6)
+
+Write the characters of s down successive rows, then diagonally back up, repeating this pattern over numRows rows. Return the characters read row by row from top to bottom.
+
+https://leetcode.com/problems/zigzag-conversion/

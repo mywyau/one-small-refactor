@@ -1,0 +1,5 @@
+Find Peak Element (#162)
+
+Return the index of any element that is greater than its neighbours. Each end has an imaginary neighbour smaller than any real element. The array is nonempty and adjacent values differ. Aim for logarithmic time.
+
+https://leetcode.com/problems/find-peak-element/

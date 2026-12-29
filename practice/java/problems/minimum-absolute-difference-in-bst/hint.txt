@@ -1,0 +1,1 @@
+Inorder visits the values in ascending order. You only need to compare consecutive values.

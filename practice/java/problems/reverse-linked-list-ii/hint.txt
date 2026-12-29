@@ -1,0 +1,1 @@
+Use a temporary node before the head so reversing the first segment has the same shape as reversing a later segment.

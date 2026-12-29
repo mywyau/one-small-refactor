@@ -1,0 +1,1 @@
+For each index in the first array, pairs using successive elements in the second array form a sorted row. Merge the rows with a min-heap.

@@ -1,0 +1,1 @@
+For each anchor point, group the remaining points by reduced slope. Normalize the signs so opposite directions count together.

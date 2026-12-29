@@ -1,0 +1,7 @@
+Binary Search Tree Iterator (#173)
+
+Create an iterator over a binary search tree. Construct it with the root. Each call to next returns the next value in ascending order, and hasNext reports whether there are any values left. Only call next when hasNext is true.
+
+Keep at most O(h) extra nodes at a time, where h is the height of the tree. Aim for amortized O(1) time per call to next. The supplied TreeNode holds a value and optional left and right children.
+
+https://leetcode.com/problems/binary-search-tree-iterator/

@@ -1,0 +1,5 @@
+Contains Duplicate II (#219)
+
+Return whether two equal values in nums occur at distinct indices no more than k positions apart.
+
+https://leetcode.com/problems/contains-duplicate-ii/

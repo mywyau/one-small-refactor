@@ -1,0 +1,1 @@
+Start with the admin case, followed by editor and viewer. Add one permission in each case and stop after viewer. Use adjacent cases without a break between admin and editor or between editor and viewer.

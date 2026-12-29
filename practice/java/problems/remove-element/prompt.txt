@@ -1,0 +1,5 @@
+Remove Element (#27)
+
+Keep every integer in nums except val. Move the retained values into the first k positions of nums and return k. The prefix may be in any order. Values after the prefix can be left as they are.
+
+https://leetcode.com/problems/remove-element/

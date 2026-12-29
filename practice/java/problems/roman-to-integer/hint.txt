@@ -1,0 +1,1 @@
+Scan from the right and remember the value of the previous symbol.

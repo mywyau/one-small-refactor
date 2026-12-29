@@ -1,0 +1,1 @@
+Work backward past trailing spaces, then count letters until the next space or the start.

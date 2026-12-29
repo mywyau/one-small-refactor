@@ -1,0 +1,1 @@
+Save the accumulated value and the sign before each opening parenthesis. Restore them when the group closes.

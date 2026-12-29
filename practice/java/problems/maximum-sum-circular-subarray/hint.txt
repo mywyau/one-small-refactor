@@ -1,0 +1,1 @@
+A wrapping segment includes everything except a contiguous gap. Compare the best ordinary segment with the total minus the smallest gap.

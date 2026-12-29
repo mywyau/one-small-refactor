@@ -1,0 +1,1 @@
+Scan one run at a time and close it when the next value is more than one away.

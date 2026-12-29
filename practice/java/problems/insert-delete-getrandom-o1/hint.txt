@@ -1,0 +1,1 @@
+Store values at consecutive indices so you can select a random index. Keep a map from each value to its index. When removing a value, move the last member into the open slot before shrinking the list.

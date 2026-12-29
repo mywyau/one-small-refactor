@@ -1,0 +1,1 @@
+Carry the prefix value as you descend. Each step multiplies the previous prefix by ten before adding the current digit.

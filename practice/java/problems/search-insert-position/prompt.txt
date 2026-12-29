@@ -1,0 +1,5 @@
+Search Insert Position (#35)
+
+Return the index of target in a sorted array of distinct integers, or the index where it would be inserted to keep the array ordered. Aim for logarithmic time.
+
+https://leetcode.com/problems/search-insert-position/

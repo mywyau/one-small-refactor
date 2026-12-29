@@ -1,0 +1,1 @@
+Track each bit's count modulo three. Two masks can represent the bits seen once and twice.

@@ -1,0 +1,1 @@
+Reduce k modulo the length. Three reversals can move the final k items to the front.

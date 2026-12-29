@@ -1,0 +1,1 @@
+The cheapest way to reach a cell comes from the cheaper of its upper and left neighbours.

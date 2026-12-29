@@ -1,0 +1,5 @@
+Summary Ranges (#228)
+
+Summarize a sorted array of distinct integers using the fewest consecutive ranges. Write each range as start->end, or as the value alone when it has one entry. Keep the ranges in ascending order.
+
+https://leetcode.com/problems/summary-ranges/

@@ -1,0 +1,1 @@
+Store the next state in a second bit so the original state remains available while you count neighbours.

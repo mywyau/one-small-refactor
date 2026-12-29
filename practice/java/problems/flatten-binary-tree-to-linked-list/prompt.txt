@@ -1,0 +1,5 @@
+Flatten Binary Tree to Linked List (#114)
+
+Modify the binary tree in place so its right pointers form a chain in preorder. Every left pointer must become null. Reuse the existing nodes.
+
+https://leetcode.com/problems/flatten-binary-tree-to-linked-list/

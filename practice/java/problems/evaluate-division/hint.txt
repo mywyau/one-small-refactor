@@ -1,0 +1,1 @@
+Represent each equation as a pair of directed edges with reciprocal weights. Multiply weights along a route.

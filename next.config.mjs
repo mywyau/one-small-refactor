@@ -14,6 +14,8 @@ export default {
     "/exercises": exerciseWorkspaceFiles,
     "/topics": exerciseFiles,
     "/topics/faang": exerciseFiles,
+    "/leetcode": exerciseFiles,
+    "/leetcode/exercises": exerciseWorkspaceFiles,
     "/topics/scala": exerciseWorkspaceFiles,
     "/api/exercises/\\[id\\]": exerciseWorkspaceFiles,
     "/api/exercises/\\[id\\]/checks": exerciseFiles,

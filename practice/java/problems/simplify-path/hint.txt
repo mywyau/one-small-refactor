@@ -1,0 +1,1 @@
+Store the directory names on a stack. A parent segment removes the last name when there is one.

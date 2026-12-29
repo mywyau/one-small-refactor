@@ -1,0 +1,1 @@
+Count factors of five. Multiples of 25 contribute an extra five, multiples of 125 another, and so on.

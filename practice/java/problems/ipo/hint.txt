@@ -1,0 +1,1 @@
+Sort by required capital. Keep affordable projects in a heap ordered by profit.

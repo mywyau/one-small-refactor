@@ -1,0 +1,7 @@
+Read traffic lights with switch cases
+
+Use a switch to return the action for a traffic light. Return "stop" for "red",
+"wait" for "yellow", and "go" for "green". Return "unknown" for any other
+input. Match the colour exactly, including its case.
+
+trafficAction("yellow") returns "wait". trafficAction("GREEN") returns "unknown".

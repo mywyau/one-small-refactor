@@ -1,0 +1,5 @@
+Unique Paths II (#63)
+
+Count the routes from the top-left to the bottom-right of the grid using right and down moves. Cells marked 1 are blocked and cells marked 0 are open. A blocked start or finish gives zero routes.
+
+https://leetcode.com/problems/unique-paths-ii/

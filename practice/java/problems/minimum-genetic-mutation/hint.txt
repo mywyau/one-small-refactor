@@ -1,0 +1,1 @@
+Visit candidate genes in order of distance using a queue. Two genes are adjacent when they differ in exactly one position.

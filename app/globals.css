@@ -871,10 +871,21 @@ textarea.playground-node-editor { display: block; resize: vertical; }
 .interview-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 410px), 1fr)); align-items: start; gap: 14px; }
 .interview-group h2 { padding: 11px 14px; border-bottom: 1px solid var(--border); background: var(--panel-heading); font-size: 15px; }
 .interview-group ol { margin: 0; padding: 0; list-style: none; }
+.interview-groups[data-scrollable] .interview-group {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  block-size: 17rem;
+}
+.interview-groups[data-scrollable] ol {
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  scrollbar-color: var(--scrollbar) var(--surface);
+  scrollbar-width: thin;
+}
 .interview-group li + li { border-top: 1px solid var(--border); }
 .interview-group a {
   display: grid;
-  grid-template-columns: 4ch minmax(0, 1fr) auto;
+  grid-template-columns: minmax(4ch, max-content) minmax(0, 1fr) auto;
   align-items: center;
   gap: 8px;
   padding: 10px 14px;

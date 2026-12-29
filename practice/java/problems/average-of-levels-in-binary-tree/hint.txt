@@ -1,0 +1,1 @@
+A queue lets you collect one level at a time. Record how many nodes belong to the current level before adding its children.

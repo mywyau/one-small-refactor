@@ -1,0 +1,1 @@
+For each bottom-right corner, combine the square sizes above, left and diagonally above-left.

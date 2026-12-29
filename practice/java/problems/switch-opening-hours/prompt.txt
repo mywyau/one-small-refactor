@@ -1,0 +1,7 @@
+Group switch cases for opening hours
+
+Return the opening hour for a given day. The shop opens at 9 on "mon", "tue",
+"wed", "thu", and "fri", and at 10 on "sat" and "sun". Return -1 for any other
+input. Use grouped switch cases so days that share an opening hour share a branch.
+
+openingHour("fri") returns 9. openingHour("sun") returns 10.

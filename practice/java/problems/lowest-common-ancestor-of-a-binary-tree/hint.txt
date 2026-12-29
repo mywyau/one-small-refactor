@@ -1,0 +1,1 @@
+Combine the search results from the left and right subtrees. If both found a target, the current node is the common ancestor.

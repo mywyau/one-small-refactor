@@ -1,0 +1,1 @@
+Keep shrinking a candidate prefix as you compare it with each word.

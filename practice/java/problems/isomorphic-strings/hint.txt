@@ -1,0 +1,1 @@
+Compare the previous positions at which the two characters appeared. Their appearance patterns must match.

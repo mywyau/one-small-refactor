@@ -1,0 +1,1 @@
+Account for rises from left to right, then scan backward to account for rises in the other direction.

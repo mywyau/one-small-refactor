@@ -1,0 +1,5 @@
+Construct Binary Tree from Inorder and Postorder Traversal (#106)
+
+Rebuild a binary tree from its inorder and postorder traversals. Values are distinct, both traversals describe the same tree, and you should return its root.
+
+https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/

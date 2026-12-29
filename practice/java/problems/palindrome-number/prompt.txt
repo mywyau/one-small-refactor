@@ -1,0 +1,5 @@
+Palindrome Number (#9)
+
+Return whether x reads the same forward and backward in decimal. Negative values do not count. Try solving it without converting the number to a string.
+
+https://leetcode.com/problems/palindrome-number/

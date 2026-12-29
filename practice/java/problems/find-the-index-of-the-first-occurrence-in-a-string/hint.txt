@@ -1,0 +1,1 @@
+When a candidate fails, a matching prefix of needle may also be a suffix of the characters already matched.

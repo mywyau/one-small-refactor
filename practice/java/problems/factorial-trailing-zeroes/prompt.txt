@@ -1,0 +1,5 @@
+Factorial Trailing Zeroes (#172)
+
+Return the number of zeros at the end of n factorial in decimal. n is nonnegative. Find the count without computing the factorial.
+
+https://leetcode.com/problems/factorial-trailing-zeroes/

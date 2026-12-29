@@ -1,0 +1,5 @@
+Longest Common Prefix (#14)
+
+Return the longest initial substring that every word in strs shares. Matching is case-sensitive. Return the empty string when there is no shared beginning.
+
+https://leetcode.com/problems/longest-common-prefix/

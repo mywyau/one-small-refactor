@@ -1,0 +1,1 @@
+Binary-search for the largest value whose square fits. Compare using division to avoid overflow.

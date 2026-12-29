@@ -1,0 +1,5 @@
+Snakes and Ladders (#909)
+
+Find the fewest rolls needed to go from square 1 to the final square on a square board. Each roll advances one to six squares. Number the bottom row left to right, alternating direction in each row above. A cell with -1 has no jump. Otherwise its value gives a destination you must take once after landing. Return -1 if the end is unreachable.
+
+https://leetcode.com/problems/snakes-and-ladders/

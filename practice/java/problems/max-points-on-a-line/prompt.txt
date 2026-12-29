@@ -1,0 +1,5 @@
+Max Points on a Line (#149)
+
+Given distinct integer-coordinate points, return the greatest number that lie on one straight line. Treat vertical and horizontal lines the same as other lines.
+
+https://leetcode.com/problems/max-points-on-a-line/

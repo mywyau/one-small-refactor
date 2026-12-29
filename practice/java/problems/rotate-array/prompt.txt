@@ -1,0 +1,5 @@
+Rotate Array (#189)
+
+Shift nums to the right by k positions in place, wrapping entries that pass the end back to the front. k is nonnegative and may exceed the length of the array.
+
+https://leetcode.com/problems/rotate-array/

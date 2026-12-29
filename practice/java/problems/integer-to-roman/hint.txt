@@ -1,0 +1,1 @@
+List the ordinary symbols and subtraction pairs by value, then take the largest one that fits each time.

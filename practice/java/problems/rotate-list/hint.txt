@@ -1,0 +1,1 @@
+Find the length and the final node first. A temporary ring lets you find the new place to break the list.

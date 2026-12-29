@@ -1,0 +1,5 @@
+Ransom Note (#383)
+
+Decide whether the letters in magazine can supply all the letters in ransomNote. Each magazine position may be used once. Both strings contain lowercase English letters.
+
+https://leetcode.com/problems/ransom-note/

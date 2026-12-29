@@ -1,0 +1,1 @@
+Give several case labels the same body. Use a default branch for an unrecognised day.

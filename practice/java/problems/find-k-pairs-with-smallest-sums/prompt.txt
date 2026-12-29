@@ -1,0 +1,5 @@
+Find K Pairs with Smallest Sums (#373)
+
+The two input arrays are sorted. Return k pairs with the smallest sums, choosing one element from each array per pair. Duplicate positions can produce duplicate pairs. Any order is accepted, and ties at the cutoff may be resolved arbitrarily.
+
+https://leetcode.com/problems/find-k-pairs-with-smallest-sums/

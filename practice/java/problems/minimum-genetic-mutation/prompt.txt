@@ -1,0 +1,5 @@
+Minimum Genetic Mutation (#433)
+
+Find the fewest single-character changes needed to transform startGene into endGene. Genes are length-eight strings of A, C, G and T. Each gene reached after a change must be in bank. Return -1 when there is no path.
+
+https://leetcode.com/problems/minimum-genetic-mutation/

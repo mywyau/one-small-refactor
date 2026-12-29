@@ -1,0 +1,5 @@
+Maximal Square (#221)
+
+Find the area of the largest square of 1s in a rectangular character matrix. Return 0 when there is no 1.
+
+https://leetcode.com/problems/maximal-square/

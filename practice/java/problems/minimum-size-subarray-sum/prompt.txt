@@ -1,0 +1,5 @@
+Minimum Size Subarray Sum (#209)
+
+Find the length of the shortest contiguous segment of positive integers in nums whose sum reaches target. Return 0 if no segment reaches it.
+
+https://leetcode.com/problems/minimum-size-subarray-sum/

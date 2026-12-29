@@ -1,0 +1,5 @@
+Path Sum (#112)
+
+Return whether a path from the root to a leaf adds up to targetSum. A leaf has no children. The path may contain negative values.
+
+https://leetcode.com/problems/path-sum/

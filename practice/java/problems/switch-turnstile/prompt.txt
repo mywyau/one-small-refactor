@@ -1,0 +1,12 @@
+Process turnstile events with switch cases
+
+A turnstile starts locked. Read the events in order and return the number
+of people who got through. Use a switch inside your loop.
+
+- "coin" unlocks the turnstile. Extra coins leave it unlocked.
+- "push" lets one person through if it is unlocked, then locks it again.
+  A push while locked lets nobody through.
+- "reset" locks the turnstile without letting anyone through.
+- Ignore other events.
+
+countEntries(["coin", "push", "push", "coin", "reset", "push"]) returns 1.

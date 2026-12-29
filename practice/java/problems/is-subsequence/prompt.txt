@@ -1,0 +1,5 @@
+Is Subsequence (#392)
+
+Decide whether you can obtain s from t by deleting characters while leaving the remaining characters in order. The empty string is a subsequence of any string.
+
+https://leetcode.com/problems/is-subsequence/

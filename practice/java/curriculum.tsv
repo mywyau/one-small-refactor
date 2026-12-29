@@ -10,6 +10,7 @@ Arrays & Hashing	Medium	encode-and-decode-strings	Encode and Decode Strings
 Arrays & Hashing	Medium	longest-consecutive-sequence	Longest Consecutive Sequence
 Two Pointers	Easy	valid-palindrome	Valid Palindrome
 Two Pointers	Easy	move-zeroes	Move Zeroes
+Two Pointers	Easy	merge-sorted-array	Merge Sorted Array
 Two Pointers	Medium	two-sum-ii-input-array-is-sorted	Two Sum II Input Array Is Sorted
 Two Pointers	Medium	3sum	3Sum
 Two Pointers	Medium	container-with-most-water	Container With Most Water
@@ -158,6 +159,10 @@ Java Syntax	Easy	java-sum-digits	Use a while loop
 Java Syntax	Easy	java-matching-words	Compare two strings
 Java Syntax	Easy	java-counter-object	Build a counter object
 Java Syntax	Easy	format-order-labels	Format order labels
+Java Syntax	Easy	switch-traffic-lights	Read traffic lights with switch cases
+Java Syntax	Easy	switch-opening-hours	Group switch cases for opening hours
+Java Syntax	Medium	switch-role-permissions	Use fallthrough in switch cases
+Java Syntax	Medium	switch-turnstile	Process turnstile events with switch cases
 Java Classes	Easy	java-name-badge	Introduce yourself with a name badge
 Java Classes	Easy	java-library-book	Borrow and return a library book
 Java Classes	Easy	java-rectangle-constructors	Create a rectangle two ways
@@ -226,3 +231,75 @@ Dynamic programming on DAGs	Medium	count-workflow-routes	Count routes through a 
 Meet in the middle	Medium	matching-parcel-weights	Count matching parcel weights
 Backtracking with pruning	Hard	blocked-board-queen-placements	Count queen placements with blocked squares
 Bitsets and subset enumeration	Medium	compatible-interest-profiles	Count compatible interest profiles
+Two Pointers	Easy	remove-element	Remove Element
+Two Pointers	Easy	remove-duplicates-from-sorted-array	Remove Duplicates from Sorted Array
+Two Pointers	Medium	remove-duplicates-from-sorted-array-ii	Remove Duplicates from Sorted Array II
+Arrays & Hashing	Easy	majority-element	Majority Element
+Two Pointers	Medium	rotate-array	Rotate Array
+Greedy	Medium	best-time-to-buy-and-sell-stock-ii	Best Time to Buy and Sell Stock II
+Sorting and quickselect	Medium	h-index	H-Index
+Greedy	Hard	candy	Candy
+Math & Geometry	Easy	roman-to-integer	Roman to Integer
+Math & Geometry	Medium	integer-to-roman	Integer to Roman
+Arrays & Hashing	Easy	length-of-last-word	Length of Last Word
+Arrays & Hashing	Easy	longest-common-prefix	Longest Common Prefix
+Two Pointers	Medium	reverse-words-in-a-string	Reverse Words in a String
+Arrays & Hashing	Medium	zigzag-conversion	Zigzag Conversion
+String matching	Easy	find-the-index-of-the-first-occurrence-in-a-string	Find the Index of the First Occurrence in a String
+Two Pointers	Easy	is-subsequence	Is Subsequence
+Sliding Window	Medium	minimum-size-subarray-sum	Minimum Size Subarray Sum
+Sliding Window	Hard	substring-with-concatenation-of-all-words	Substring with Concatenation of All Words
+Math & Geometry	Medium	game-of-life	Game of Life
+Arrays & Hashing	Easy	ransom-note	Ransom Note
+Arrays & Hashing	Easy	isomorphic-strings	Isomorphic Strings
+Arrays & Hashing	Easy	word-pattern	Word Pattern
+Arrays & Hashing	Easy	contains-duplicate-ii	Contains Duplicate II
+Intervals	Easy	summary-ranges	Summary Ranges
+Intervals	Medium	minimum-number-of-arrows-to-burst-balloons	Minimum Number of Arrows to Burst Balloons
+Stack	Medium	simplify-path	Simplify Path
+Stack	Hard	basic-calculator	Basic Calculator
+Arrays & Hashing	Hard	text-justification	Text Justification
+Linked List	Medium	reverse-linked-list-ii	Reverse Linked List II
+Linked List	Medium	remove-duplicates-from-sorted-list-ii	Remove Duplicates from Sorted List II
+Linked List	Medium	rotate-list	Rotate List
+Linked List	Medium	partition-list	Partition List
+Trees	Easy	symmetric-tree	Symmetric Tree
+Trees	Medium	populating-next-right-pointers-in-each-node-ii	Populating Next Right Pointers in Each Node II
+Trees	Medium	flatten-binary-tree-to-linked-list	Flatten Binary Tree to Linked List
+Trees	Easy	path-sum	Path Sum
+Trees	Medium	sum-root-to-leaf-numbers	Sum Root to Leaf Numbers
+Trees	Easy	count-complete-tree-nodes	Count Complete Tree Nodes
+Trees	Easy	average-of-levels-in-binary-tree	Average of Levels in Binary Tree
+Trees	Medium	binary-tree-zigzag-level-order-traversal	Binary Tree Zigzag Level Order Traversal
+Trees	Easy	minimum-absolute-difference-in-bst	Minimum Absolute Difference in BST
+Trees	Easy	convert-sorted-array-to-binary-search-tree	Convert Sorted Array to Binary Search Tree
+Linked List	Medium	sort-list	Sort List
+Trees	Medium	construct-quad-tree	Construct Quad Tree
+Graphs	Medium	evaluate-division	Evaluate Division
+Graphs	Medium	snakes-and-ladders	Snakes and Ladders
+Graphs	Medium	minimum-genetic-mutation	Minimum Genetic Mutation
+Trees	Medium	construct-binary-tree-from-inorder-and-postorder-traversal	Construct Binary Tree from Inorder and Postorder Traversal
+Backtracking	Medium	combinations	Combinations
+Backtracking	Hard	n-queens-ii	N-Queens II
+1-D Dynamic Programming	Medium	maximum-sum-circular-subarray	Maximum Sum Circular Subarray
+Binary Search	Easy	search-insert-position	Search Insert Position
+Binary Search	Medium	find-peak-element	Find Peak Element
+Binary Search	Medium	find-first-and-last-position-of-element-in-sorted-array	Find First and Last Position of Element in Sorted Array
+Heap / Priority Queue	Hard	ipo	IPO
+Heap / Priority Queue	Medium	find-k-pairs-with-smallest-sums	Find K Pairs with Smallest Sums
+Bit Manipulation	Easy	add-binary	Add Binary
+Bit Manipulation	Medium	single-number-ii	Single Number II
+Bit Manipulation	Medium	bitwise-and-of-numbers-range	Bitwise AND of Numbers Range
+Math & Geometry	Easy	palindrome-number	Palindrome Number
+Math & Geometry	Medium	factorial-trailing-zeroes	Factorial Trailing Zeroes
+Math & Geometry	Easy	sqrtx	Sqrt(x)
+Math & Geometry	Hard	max-points-on-a-line	Max Points on a Line
+2-D Dynamic Programming	Medium	triangle	Triangle
+2-D Dynamic Programming	Medium	minimum-path-sum	Minimum Path Sum
+2-D Dynamic Programming	Medium	unique-paths-ii	Unique Paths II
+2-D Dynamic Programming	Hard	best-time-to-buy-and-sell-stock-iii	Best Time to Buy and Sell Stock III
+2-D Dynamic Programming	Hard	best-time-to-buy-and-sell-stock-iv	Best Time to Buy and Sell Stock IV
+2-D Dynamic Programming	Medium	maximal-square	Maximal Square
+Trees	Medium	lowest-common-ancestor-of-a-binary-tree	Lowest Common Ancestor of a Binary Tree
+Arrays & Hashing	Medium	insert-delete-getrandom-o1	Insert Delete GetRandom O(1)
+Trees	Medium	binary-search-tree-iterator	Binary Search Tree Iterator

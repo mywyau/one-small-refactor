@@ -1,0 +1,5 @@
+Simplify Path (#71)
+
+Normalize an absolute Unix-style path. Collapse repeated slashes, ignore dot segments, and interpret two dots as moving to the parent without going above the root. Other names, including names with three dots, stay intact.
+
+https://leetcode.com/problems/simplify-path/

@@ -1,0 +1,1 @@
+Remember the most recent positions for letters and words. The positions should agree at every step.

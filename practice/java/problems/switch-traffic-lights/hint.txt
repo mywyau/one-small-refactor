@@ -1,0 +1,1 @@
+Give each known colour its own case. Put the fallback in the default branch.

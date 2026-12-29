@@ -1,0 +1,1 @@
+Keep buy and sell balances for each transaction count. When k is large enough, taking every positive day-to-day gain is optimal.

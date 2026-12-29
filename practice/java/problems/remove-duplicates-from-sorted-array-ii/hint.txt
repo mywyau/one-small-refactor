@@ -1,0 +1,1 @@
+Once you have kept two entries, compare the next item with the item two positions behind the write position.

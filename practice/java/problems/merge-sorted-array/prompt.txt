@@ -1,0 +1,14 @@
+Merge Sorted Array (#88)
+
+Fill nums1 with the values from two sorted arrays in ascending order.
+The first m positions of nums1 contain its sorted values. Its last n
+positions are reserved for the merge. nums2 contains n sorted values.
+Write the result into nums1 in place and preserve duplicates.
+
+For nums1 = [-3, 2, 2, 0, 0], m = 3, nums2 = [-1, 2], and n = 2,
+nums1 becomes [-3, -1, 2, 2, 2]. Use m and n to distinguish values from
+reserved slots, since zero can also be a real value.
+
+Aim for O(m + n) time and O(1) extra space.
+
+https://leetcode.com/problems/merge-sorted-array/

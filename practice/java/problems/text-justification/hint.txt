@@ -1,0 +1,1 @@
+First find the range of words for a line. Subtract their lengths from maxWidth before dividing its spaces among the gaps.

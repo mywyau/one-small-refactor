@@ -1,0 +1,5 @@
+Candy (#135)
+
+Children stand in a row with the given ratings. Give each child at least one candy. A child with a higher rating than either immediate neighbour must get more candies than that neighbour. Return the minimum total.
+
+https://leetcode.com/problems/candy/

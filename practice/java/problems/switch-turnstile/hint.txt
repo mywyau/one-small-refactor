@@ -1,0 +1,1 @@
+Keep a boolean for whether the turnstile is unlocked and a separate count. Only a push while unlocked increases the count.

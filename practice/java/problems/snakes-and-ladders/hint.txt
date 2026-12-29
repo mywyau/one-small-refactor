@@ -1,0 +1,1 @@
+Breadth-first search over square numbers. Convert each candidate landing square into a row and column before applying its jump.

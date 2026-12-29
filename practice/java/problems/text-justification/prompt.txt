@@ -1,0 +1,5 @@
+Text Justification (#68)
+
+Lay out words in their original order in lines of exactly maxWidth characters. Fit as many words as possible on each line. On interior lines distribute spaces evenly across gaps, putting any spare spaces in the leftmost gaps. Left-align the last line and any line with a single word, then pad it on the right. Each word fits on its own.
+
+https://leetcode.com/problems/text-justification/

@@ -1,0 +1,1 @@
+Push the root's left chain onto a stack. The top of the stack is the next value. After popping it, push the left chain of its right child.

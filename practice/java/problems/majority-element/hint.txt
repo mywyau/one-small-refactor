@@ -1,0 +1,1 @@
+Pairs of different values can cancel one another without removing the majority.

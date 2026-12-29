@@ -1,0 +1,1 @@
+Start with the admin case, followed by editor and viewer. Add one permission in each case and stop after viewer. In Go, use fallthrough explicitly as the last statement in a case that should continue.

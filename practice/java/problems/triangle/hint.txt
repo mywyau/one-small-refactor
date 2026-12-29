@@ -1,0 +1,1 @@
+Start with the last row. Replace each position with its own value plus the cheaper of its two destinations.

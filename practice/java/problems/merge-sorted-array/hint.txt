@@ -1,0 +1,3 @@
+Start writing at the last position in nums1. Compare the last unused value
+in each array and place the larger one there. Which values can stay where
+they are when nums2 runs out?

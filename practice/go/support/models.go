@@ -21,3 +21,19 @@ type RandomNode struct {
 	Next   *RandomNode
 	Random *RandomNode
 }
+
+type NextTreeNode struct {
+	Val   int
+	Left  *NextTreeNode
+	Right *NextTreeNode
+	Next  *NextTreeNode
+}
+
+type QuadNode struct {
+	Val         bool
+	IsLeaf      bool
+	TopLeft     *QuadNode
+	TopRight    *QuadNode
+	BottomLeft  *QuadNode
+	BottomRight *QuadNode
+}

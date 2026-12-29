@@ -22,3 +22,22 @@ class RandomNode:
         self.val = val
         self.next = next
         self.random = random
+
+
+class NextTreeNode:
+    def __init__(self, val: int = 0, left: "NextTreeNode | None" = None, right: "NextTreeNode | None" = None):
+        self.val = val
+        self.left = left
+        self.right = right
+        self.next: NextTreeNode | None = None
+
+
+class QuadNode:
+    def __init__(self, val: bool, isLeaf: bool, topLeft: "QuadNode | None" = None, topRight: "QuadNode | None" = None,
+                 bottomLeft: "QuadNode | None" = None, bottomRight: "QuadNode | None" = None):
+        self.val = val
+        self.isLeaf = isLeaf
+        self.topLeft = topLeft
+        self.topRight = topRight
+        self.bottomLeft = bottomLeft
+        self.bottomRight = bottomRight

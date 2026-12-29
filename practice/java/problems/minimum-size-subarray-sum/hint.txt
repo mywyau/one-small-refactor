@@ -1,0 +1,1 @@
+Expand the right edge until the window is large enough, then shrink from the left while it remains valid.

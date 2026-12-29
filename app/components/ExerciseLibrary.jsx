@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { matchesTerms, searchTerms } from "../../lib/topics.js";
 
-export default function ExerciseLibrary({ groups, activeId, title, disabled, collapsed, onToggle, onSelect }) {
+export default function ExerciseLibrary({ groups, activeId, title, disabled, collapsed, onToggle, onSelect, catalogLink = { href: "/topics", label: "Change topic" } }) {
   const [search, setSearch] = useState("");
   const list = useRef(null);
   const activeButton = useRef(null);
@@ -14,8 +14,8 @@ export default function ExerciseLibrary({ groups, activeId, title, disabled, col
     precedingCount += exercises.length;
     return {
       label,
-      exercises: numbered.filter(({ exercise: { title, id, topic, variants } }) =>
-        matchesTerms([title, id, topic, ...Object.values(variants)].join(" "), terms),
+      exercises: numbered.filter(({ exercise: { title, id, topic, variants, number } }) =>
+        matchesTerms([title, id, topic, ...Object.values(variants)].join(" "), terms, number),
       ),
     };
   }).filter(({ exercises }) => exercises.length > 0);
@@ -59,7 +59,7 @@ export default function ExerciseLibrary({ groups, activeId, title, disabled, col
             <span className="sr-only">Search exercises</span>
             <input type="search" placeholder="Search exercises…" value={search} onChange={(event) => setSearch(event.target.value)} />
           </label>
-          <a className="library-topics-link" href="/topics">Change topic <span aria-hidden="true">→</span></a>
+          <a className="library-topics-link" href={catalogLink.href}>{catalogLink.label} <span aria-hidden="true">→</span></a>
         </div>
 
         <nav className="exercise-list" aria-label="Exercises" ref={list}>
@@ -68,7 +68,7 @@ export default function ExerciseLibrary({ groups, activeId, title, disabled, col
               {label ? <h3 className="exercise-group-heading">{label}</h3> : null}
               <ol>
                 {exercises.map(({ exercise, number }) => (
-                  <li key={exercise.id} value={number}>
+                  <li key={exercise.id} value={exercise.number ?? number}>
                     <button
                       type="button"
                       className="exercise-link"
@@ -77,7 +77,7 @@ export default function ExerciseLibrary({ groups, activeId, title, disabled, col
                       disabled={disabled}
                       onClick={() => onSelect(exercise)}
                     >
-                      <span className="exercise-number" aria-hidden="true">{number}.</span>
+                      <span className="exercise-number" aria-hidden={exercise.number === undefined}>{exercise.number === undefined ? `${number}.` : `#${exercise.number}`}</span>
                       <span>{exercise.title}</span>
                     </button>
                   </li>

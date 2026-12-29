@@ -1,0 +1,5 @@
+Rotate List (#61)
+
+Rotate a linked list to the right by k positions. k may be zero or larger than the list. Preserve the nodes and return the new head.
+
+https://leetcode.com/problems/rotate-list/

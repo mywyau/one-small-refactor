@@ -1,0 +1,5 @@
+Find First and Last Position of Element in Sorted Array (#34)
+
+Return the first and last indices of target in a nondecreasing array. Return [-1, -1] when target is absent. Aim for logarithmic time.
+
+https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/

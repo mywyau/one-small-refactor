@@ -1,0 +1,1 @@
+Equal leftmost and rightmost depths indicate a perfect subtree, whose node count can be calculated directly.

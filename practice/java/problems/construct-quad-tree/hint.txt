@@ -1,0 +1,1 @@
+A two-dimensional prefix sum can tell you whether a rectangular region is uniform in constant time.

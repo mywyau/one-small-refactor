@@ -1,0 +1,1 @@
+Place one queen per row and pass masks for occupied columns and diagonals to the next row.

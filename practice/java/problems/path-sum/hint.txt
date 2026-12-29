@@ -1,0 +1,1 @@
+Subtract the current node's value from the remaining target. Compare with zero only when you reach a leaf.

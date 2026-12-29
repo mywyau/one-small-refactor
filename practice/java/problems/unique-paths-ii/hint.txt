@@ -1,0 +1,1 @@
+Carry one row of route counts. A blocked cell resets its count to zero.

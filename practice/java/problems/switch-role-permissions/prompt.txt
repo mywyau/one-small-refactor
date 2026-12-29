@@ -1,0 +1,9 @@
+Use fallthrough in switch cases
+
+Return a comma-separated list of permissions for a role. A "viewer" has
+"read". An "editor" has "write,read". An "admin" has "admin,write,read".
+Return an empty string for any unrecognised role.
+
+Use fallthrough in a switch. Add each role's own permission, then continue
+into the next case to add its inherited permissions. Return permissions
+in the order shown, with no spaces or trailing comma.

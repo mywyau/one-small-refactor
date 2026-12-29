@@ -1,0 +1,1 @@
+Count available letters, then spend one copy for every character requested.

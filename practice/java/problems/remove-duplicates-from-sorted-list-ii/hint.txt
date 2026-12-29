@@ -1,0 +1,1 @@
+Scan a run of equal nodes before deciding whether to keep any of them.

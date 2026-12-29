@@ -1,0 +1,5 @@
+Sqrt(x) (#69)
+
+Return the nonnegative integer square root of x rounded down. x is a nonnegative 32-bit signed integer. Avoid built-in square-root and exponentiation functions.
+
+https://leetcode.com/problems/sqrtx/

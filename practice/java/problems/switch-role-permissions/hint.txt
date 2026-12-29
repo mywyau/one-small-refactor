@@ -1,0 +1,2 @@
+Use colon-style cases. Start with admin, followed by editor and viewer.
+Add one permission in each case and put the break after viewer.

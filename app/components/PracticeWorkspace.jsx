@@ -52,7 +52,7 @@ function PromptText({ text }) {
   });
 }
 
-export default function PracticeWorkspace({ groups, initial, initialExercise, localRunner, hostedPractice, libraryTitle = initial.topic }) {
+export default function PracticeWorkspace({ groups, initial, initialExercise, localRunner, hostedPractice, libraryTitle = initial.topic, libraryLink }) {
   const [selected, setSelected] = useState(initial);
   const [exercise, setExercise] = useState(initialExercise);
   const [code, setCode] = useState(initialExercise.code);
@@ -331,6 +331,7 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, lo
           groups={groups}
           activeId={selected.id}
           title={libraryTitle}
+          catalogLink={libraryLink}
           disabled={Boolean(pending)}
           collapsed={libraryCollapsed}
           onToggle={() => setLibraryCollapsed((collapsed) => !collapsed)}
@@ -342,7 +343,7 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, lo
         <main className="main-area">
           <div className="exercise-header">
             <p className="exercise-category">{selected.topic}</p>
-            <h1>{selected.title}</h1>
+            <h1>{selected.number === undefined ? selected.title : `#${selected.number} ${selected.title}`}</h1>
           </div>
 
           {error ? <p className="error-message" role="alert">{error}</p> : null}

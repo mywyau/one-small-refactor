@@ -1,0 +1,7 @@
+Insert Delete GetRandom O(1) (#380)
+
+Build a set that supports inserting an integer, removing an integer, and returning a randomly selected member. Insertion or removal returns true when it changes the set. Each current member must be equally likely to be selected. Random selection is only called while the set contains a value.
+
+Aim for average O(1) time for each operation. For example, inserting 7 twice returns true and then false. If 7 is the only member, a random draw returns 7.
+
+https://leetcode.com/problems/insert-delete-getrandom-o1/

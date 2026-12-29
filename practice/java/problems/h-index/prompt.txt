@@ -1,0 +1,5 @@
+H-Index (#274)
+
+The array gives the nonnegative citation counts of a researcher's papers. Return the largest h for which at least h papers received h or more citations each.
+
+https://leetcode.com/problems/h-index/

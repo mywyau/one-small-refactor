@@ -1,0 +1,1 @@
+The final value in each postorder segment is the root. Its position in inorder gives the sizes of the two subtrees.

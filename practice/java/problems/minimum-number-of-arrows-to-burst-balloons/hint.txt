@@ -1,0 +1,1 @@
+Sort by the right endpoint and place an arrow as far right as possible for the earliest-ending uncovered balloon.

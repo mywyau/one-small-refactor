@@ -1,0 +1,5 @@
+IPO (#502)
+
+Start with w capital and choose up to k distinct projects. A project can start only when current capital meets its requirement. Completing it adds its nonnegative profit to capital. Return the largest possible final capital.
+
+https://leetcode.com/problems/ipo/

@@ -1,0 +1,1 @@
+Bits at and below the first differing position cycle through zero. Preserve the prefix the endpoints share.

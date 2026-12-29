@@ -1,0 +1,5 @@
+Word Pattern (#290)
+
+Decide whether the letters of pattern correspond one-to-one with the space-separated words in s. Each pattern letter must map consistently to a word, and distinct letters require distinct words.
+
+https://leetcode.com/problems/word-pattern/

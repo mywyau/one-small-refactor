@@ -1,0 +1,1 @@
+A value belongs in the prefix when it differs from the last one you kept.
