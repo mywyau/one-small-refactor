@@ -131,7 +131,7 @@ export function SolutionBenchmark({ problemId, kind, samples, benchmark, pending
             : "The same inputs are repeated so you can compare saved attempts on the same workload."}
           {" "}Results show the median of five measurements. Startup, input setup, and answer checks happen outside the timer.
         </p>
-        {pending || canRun || samples ? null : <p>Run checks for this attempt to enable the benchmark.</p>}
+        {pending || canRun || samples ? null : <p>Submit this attempt to enable the benchmark.</p>}
         <div role="status">
           {pending === "benchmark" ? <p>{scaledInputs ? "Measuring the solution as the input doubles…" : "Measuring the solution across repeated scenarios…"}</p> : null}
           {benchmark?.notice ? <p>{benchmark.notice}</p> : null}

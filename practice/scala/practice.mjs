@@ -28,22 +28,24 @@ async function check({ command, source, problem, sharedRoot, sharedProblem }) {
       throw new Error("SCALA_JAVA_HOME must point to a JDK installation with java and javac in its bin directory.");
     });
   }
-  const scratch = await mkdtemp(path.join(os.tmpdir(), "onesmallrefactor-scala-"));
+  const example = command === "example";
+  const scratch = await mkdtemp(path.join(example ? path.dirname(source) : os.tmpdir(), "onesmallrefactor-scala-"));
   try {
     const solutionFile = path.basename(source);
     const benchmarking = command === "benchmark";
-    const timed = !benchmarking && Boolean(process.env.OSR_CHECK_TIMING_FILE);
+    const timed = command === "check" && Boolean(process.env.OSR_CHECK_TIMING_FILE);
     if (!sharedProblem) {
-      const main = benchmarking ? "Benchmark" : timed ? "TimedChecks" : "Checks";
-      const entry = benchmarking ? "Benchmark.scala" : "Checks.scala";
+      const main = benchmarking || example ? "Benchmark" : timed ? "TimedChecks" : "Checks";
+      const entry = benchmarking || example ? "Benchmark.scala" : "Checks.scala";
       await Promise.all([
         copyFile(source, path.join(scratch, solutionFile)),
         copyFile(path.join(problem, entry), path.join(scratch, entry)),
       ]);
       const sources = [solutionFile, entry];
-      if (benchmarking) {
+      if (benchmarking || example) {
         sources.push("BenchmarkSupport.scala");
-        await copyFile(path.join(root, "support", "BenchmarkSupport.scala"), path.join(scratch, "BenchmarkSupport.scala"));
+        const supportFile = example ? "ExampleSupport.scala" : "BenchmarkSupport.scala";
+        await copyFile(path.join(root, "support", supportFile), path.join(scratch, "BenchmarkSupport.scala"));
       }
       if (timed) {
         sources.push("TimedChecks.scala");
@@ -59,9 +61,10 @@ async function check({ command, source, problem, sharedRoot, sharedProblem }) {
       if (error.code === "ENOENT") return false;
       throw error;
     });
-    const main = dedicated ? "Benchmark" : benchmarking ? "BenchmarkSupport" : timed ? "TimedChecks" : "Checks";
+    const main = example ? "ExampleSupport" : dedicated ? "Benchmark" : benchmarking ? "BenchmarkSupport" : timed ? "TimedChecks" : "Checks";
     const files = [source, dedicated ? fixture : path.join(sharedProblem, "Checks.java"), path.join(support, "PracticeChecks.java")];
     if (benchmarking) files.push(path.join(support, "BenchmarkSupport.java"));
+    if (example) files.push(path.join(support, "ExampleSupport.java"));
     if (timed) files.push(path.join(support, "TimedChecks.java"));
     const model = await readFile(path.join(sharedProblem, "model.txt"), "utf8").catch((error) => {
       if (error.code === "ENOENT") return "";
@@ -89,10 +92,11 @@ async function check({ command, source, problem, sharedRoot, sharedProblem }) {
     const classes = path.join(scratch, "checks");
     await mkdir(classes);
     const javaFiles = files.filter((file) => file.endsWith(".java")).map((file) => path.basename(file));
-    if (benchmarking && !dedicated) {
+    if (example || (benchmarking && !dedicated)) {
       const transformed = path.join(classes, "Checks.java");
-      const generated = spawnSync(java, [path.join(support, "BenchmarkChecks.java"), "Checks.java", transformed, classpath,
-        ...javaFiles.filter((file) => file !== "Checks.java" && file !== "BenchmarkSupport.java")], { cwd: scratch, stdio: "inherit" });
+      const generated = spawnSync(java, [path.join(support, "BenchmarkChecks.java"), ...(example ? ["--example"] : []),
+        "Checks.java", transformed, classpath,
+        ...javaFiles.filter((file) => !["Checks.java", "BenchmarkSupport.java", "ExampleSupport.java"].includes(file))], { cwd: scratch, stdio: "inherit" });
       if (generated.error) throw generated.error;
       if (generated.status !== 0) return generated.status ?? 1;
       javaFiles[javaFiles.indexOf("Checks.java")] = transformed;
@@ -103,7 +107,7 @@ async function check({ command, source, problem, sharedRoot, sharedProblem }) {
 
     const result = spawnSync(java, ["-cp", `${classes}${path.delimiter}${classpath}`, main], { cwd: scratch, stdio: "inherit" });
     if (result.error) throw result.error;
-    if (result.status === 0 && !benchmarking) console.log("All local Scala checks passed.");
+    if (result.status === 0 && command === "check") console.log("All local Scala checks passed.");
     return result.status ?? 1;
   } finally {
     await rm(scratch, { recursive: true, force: true });

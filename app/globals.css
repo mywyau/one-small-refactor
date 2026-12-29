@@ -896,6 +896,8 @@ textarea.playground-node-editor { display: block; resize: vertical; }
 .interview-group a:hover, .interview-group a:focus-visible { background: var(--hover-surface); }
 .interview-group a:focus-visible { outline-offset: -2px; }
 .interview-question-title { overflow-wrap: anywhere; }
+.interview-question-progress { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; }
+.interview-question-progress[data-completed] { color: var(--easy-text); }
 
 .home-topic-grid {
   display: grid;
@@ -1076,6 +1078,9 @@ a.home-topic:hover { border-color: var(--focus); background: var(--panel-heading
 }
 
 .exercise-number { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+
+.exercise-list[data-show-completion] .exercise-link { grid-template-columns: minmax(2em, max-content) minmax(0, 1fr) 15px; }
+.exercise-completed { display: flex; align-self: center; color: var(--success); }
 
 .exercise-link:hover { background: var(--hover-surface); }
 
@@ -1434,6 +1439,20 @@ a.home-topic:hover { border-color: var(--focus); background: var(--panel-heading
 
 .action-buttons { margin-left: auto; flex-wrap: wrap; }
 
+.debug-inputs { border-top: 1px solid var(--border); padding: 8px 12px; font-size: 12px; }
+.debug-inputs summary { color: var(--accent-text); font-weight: 650; cursor: pointer; }
+.debug-inputs label { display: grid; gap: 6px; margin-top: 8px; color: var(--muted); }
+.debug-inputs textarea {
+  min-height: 9em;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  resize: vertical;
+  background: var(--code);
+  color: var(--code-text);
+  font: 12px/1.5 var(--mono);
+}
 .primary-button, .secondary-button, .quiet-button {
   border: 1px solid transparent;
   border-radius: 7px;
@@ -1456,6 +1475,9 @@ a.home-topic:hover { border-color: var(--focus); background: var(--panel-heading
 .secondary-button:hover:enabled, .quiet-button:hover:enabled { background: var(--hover-surface); }
 
 .output-summary { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 4px 10px; }
+.output-switch { display: flex; flex-wrap: wrap; gap: 4px; margin-right: auto; }
+.output-switch button { min-height: 28px; padding: 3px 8px; }
+.output-switch button[aria-pressed="true"] { border-color: var(--border); background: var(--surface); color: var(--ink); }
 .output-check-time { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
 .output-status { font-size: 12px; color: var(--muted); font-weight: 670; }
 

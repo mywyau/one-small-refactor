@@ -47,7 +47,7 @@ case "${1:-help}" in
         if [[ $# -gt 2 ]]; then usage >&2; exit 2; fi
         list_problems "${2:-}"
         exit 0 ;;
-    start|retry|hint|check|benchmark) ;;
+    start|retry|hint|check|benchmark|example) ;;
     *) usage >&2; exit 2 ;;
 esac
 if [[ $# -lt 2 || ! $2 =~ ^[a-z0-9-]+$ || ! -d problems/$2 ]]; then
@@ -69,6 +69,22 @@ exercise="problems/$problem"
 if [[ $command == hint ]]; then
     cat "$exercise/hint.txt"
     exit 0
+fi
+if [[ $command == example ]]; then
+    solution="${OSR_EXAMPLE_SOURCE:?An example requires editor source code.}"
+    classes=$(mktemp -d "$(dirname "$solution")/java-classes.XXXXXX")
+    trap 'rm -rf "$classes"' EXIT
+    sources=(support/PracticeChecks.java)
+    if [[ -f "$exercise/model.txt" ]]; then
+        read -r model < "$exercise/model.txt"
+        sources+=("support/$model")
+        fixtures="support/${model%/*}/ModelChecks.java"
+        if [[ -f "$fixtures" ]]; then sources+=("$fixtures"); fi
+    fi
+    java support/BenchmarkChecks.java --example "$exercise/Checks.java" "$classes/Checks.java" "$classes" "$solution" "${sources[@]}"
+    javac --release 21 -d "$classes" "$solution" "$classes/Checks.java" support/ExampleSupport.java "${sources[@]}"
+    java -cp "$classes" ExampleSupport
+    exit
 fi
 number=0
 highest=0

@@ -38,14 +38,16 @@ class BenchmarkChecks {
     private final SourcePositions positions;
     private final Types types;
     private final String source;
+    private final String probeClass;
     private final List<Call> calls = new ArrayList<>();
     private int nextName;
 
-    private BenchmarkChecks(CompilationUnitTree unit, Trees trees, Types types, String source) {
+    private BenchmarkChecks(CompilationUnitTree unit, Trees trees, Types types, String source, boolean example) {
         this.unit = unit;
         this.positions = trees.getSourcePositions();
         this.types = types;
         this.source = source;
+        this.probeClass = example ? "ExampleSupport" : "BenchmarkSupport";
     }
 
     private int start(Tree tree) { return (int) positions.getStartPosition(unit, tree); }
@@ -90,7 +92,7 @@ class BenchmarkChecks {
             }
         }
 
-        return "BenchmarkSupport." + probe + "(new Object[]{" + String.join(", ", evaluated) + "}, "
+        return probeClass + "." + probe + "(new Object[]{" + String.join(", ", evaluated) + "}, "
                 + values + " -> " + qualifier + "(" + String.join(", ", arguments) + "))";
     }
 
@@ -105,10 +107,12 @@ class BenchmarkChecks {
 
     private String typedArgument(TypeMirror type, String value) {
         if (type.getKind().isPrimitive()) return "(" + type + ") (" + value + ")";
-        return "BenchmarkSupport.<" + sourceType(type) + ">argument(" + value + ")";
+        return probeClass + ".<" + sourceType(type) + ">argument(" + value + ")";
     }
 
     public static void main(String[] args) throws Exception {
+        boolean example = args[0].equals("--example");
+        if (example) args = Arrays.copyOfRange(args, 1, args.length);
         Path checks = Path.of(args[0]);
         Path output = Path.of(args[1]);
         String classpath = args[2];
@@ -128,7 +132,7 @@ class BenchmarkChecks {
             }
             Trees trees = Trees.instance(task);
             Types types = task.getTypes();
-            BenchmarkChecks rewriter = new BenchmarkChecks(unit, trees, types, Files.readString(checks));
+            BenchmarkChecks rewriter = new BenchmarkChecks(unit, trees, types, Files.readString(checks), example);
             boolean compiledSolution = files.stream().noneMatch(file -> file.getFileName().toString().equals("Solution.java"));
 
             new TreePathScanner<Void, Void>() {
@@ -188,9 +192,14 @@ class BenchmarkChecks {
                 }
             }.scan(unit, null);
 
+            if (example && rewriter.calls.stream().anyMatch(call -> call.tree() instanceof MethodInvocationTree)) {
+                rewriter.calls.removeIf(call -> call.tree() instanceof NewClassTree);
+            }
             rewriter.calls.sort(Comparator.comparingInt((Call call) -> rewriter.start(call.tree()))
                     .thenComparingInt(call -> -rewriter.end(call.tree())));
-            if (rewriter.calls.isEmpty()) throw new IllegalStateException("The checks did not call a measurable solution method.");
+            if (rewriter.calls.isEmpty()) throw new IllegalStateException(example
+                    ? "This exercise needs a custom call in Debug inputs."
+                    : "The checks did not call a measurable solution method.");
             Files.writeString(output, rewriter.rewrite(0, rewriter.source.length()));
         }
     }

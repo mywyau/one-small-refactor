@@ -1,6 +1,6 @@
 import { headers } from "next/headers";
 import { selectLanguage } from "../../../lib/languages.js";
-import { canUseLocalRunner, getExercise, getLeetCodeQuestions, hostedPracticeEnabled } from "../../../lib/practice.js";
+import { canUseLocalRunner, getExercise, getLeetCodeQuestions, getQuestionProgress, hostedPracticeEnabled } from "../../../lib/practice.js";
 import PracticeWorkspace from "../../components/PracticeWorkspace.jsx";
 
 export const dynamic = "force-dynamic";
@@ -20,16 +20,21 @@ export default async function LeetCodeExercises({ searchParams }) {
   const linkedLanguage = Object.keys(initial.variants).find((language) => initial.variants[language] === query.exercise);
   const language = selectLanguage(initial, query.language ?? linkedLanguage);
   const localRunner = canUseLocalRunner(requestHeaders.get("host"));
+  const [initialExercise, progress] = await Promise.all([
+    getExercise(initial.variants[language], null, { includeAttempts: localRunner }),
+    localRunner ? getQuestionProgress(questions) : null,
+  ]);
 
   return (
     <PracticeWorkspace
       groups={[...byTopic].map(([label, exercises]) => ({ label, exercises }))}
       initial={initial}
-      initialExercise={await getExercise(initial.variants[language], null, { includeAttempts: localRunner })}
+      initialExercise={initialExercise}
       localRunner={localRunner}
       hostedPractice={!localRunner && hostedPracticeEnabled()}
       libraryTitle="LeetCode"
       libraryLink={{ href: "/leetcode", label: "All LeetCode problems" }}
+      initialCompletedVariants={progress && Object.values(progress).flatMap(({ completedVariants }) => completedVariants)}
     />
   );
 }

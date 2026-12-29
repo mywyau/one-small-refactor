@@ -45,7 +45,7 @@ async function createAttempt(root, starter, sourceFile) {
 export async function runVariant({ root, sourceFile, check, commandLine = process.argv.slice(2) }) {
   const [command, id, number, ...extra] = commandLine;
   const runsSolution = command === "check" || command === "benchmark";
-  if (!["start", "retry", "check", "benchmark"].includes(command) || !id || !validId.test(id)
+  if (!["start", "retry", "check", "benchmark", "example"].includes(command) || !id || !validId.test(id)
       || extra.length || (number !== undefined && (!runsSolution || !validAttempt.test(number) || !Number.isSafeInteger(Number(number))))) {
     throw new Error("Usage: practice start|retry|check|benchmark <exercise> [attempt number for check or benchmark]");
   }
@@ -59,6 +59,14 @@ export async function runVariant({ root, sourceFile, check, commandLine = proces
   const sharedId = row?.length === 2 ? row[1] : null;
   if (!row || (sharedId !== null && !validId.test(sharedId)) || !(await isFile(starter))) throw new Error("Exercise not found.");
 
+  const sharedRoot = path.resolve(process.env.JAVA_PRACTICE_ROOT ?? path.join(root, "..", "java"));
+  const sharedProblem = sharedId === null ? null : path.join(sharedRoot, "problems", sharedId);
+  if (command === "example") {
+    const source = process.env.OSR_EXAMPLE_SOURCE;
+    if (!source || !(await isFile(source))) throw new Error("An example requires editor source code.");
+    return check({ command, source, problem, sharedRoot, sharedProblem });
+  }
+
   const attempts = path.join(root, "attempts", id);
   const candidates = number === undefined ? await attemptFolders(attempts) : [number];
   let attempt;
@@ -70,8 +78,6 @@ export async function runVariant({ root, sourceFile, check, commandLine = proces
     }
   }
 
-  const sharedRoot = path.resolve(process.env.JAVA_PRACTICE_ROOT ?? path.join(root, "..", "java"));
-  const sharedProblem = sharedId === null ? null : path.join(sharedRoot, "problems", sharedId);
   if (runsSolution) {
     if (!attempt) throw new Error("Attempt not found. Start the exercise to create one.");
     return check({ command, source: path.join(attempt, sourceFile), problem, sharedRoot, sharedProblem });

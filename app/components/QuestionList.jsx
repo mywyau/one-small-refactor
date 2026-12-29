@@ -1,20 +1,46 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import { matchesTerms, searchTerms } from "../../lib/topics.js";
 
 const difficulties = ["Easy", "Medium", "Hard"];
 
-export default function QuestionList({ title, questions, problemNumbers = false, exercisePath = "/exercises", scrollableTopics = false }) {
+function progressStatus(progress) {
+  if (progress?.completed) return "completed";
+  if (progress?.attempts) return "in-progress";
+  return "not-started";
+}
+
+export default function QuestionList({
+  title, questions, problemNumbers = false, exercisePath = "/exercises", scrollableTopics = false, progress = null,
+}) {
+  const router = useRouter();
   const [search, setSearch] = useState("");
   const [topic, setTopic] = useState("");
   const [difficulty, setDifficulty] = useState("");
+  const [status, setStatus] = useState("");
+  const tracksProgress = progress !== null;
+
+  useEffect(() => {
+    if (!tracksProgress) return;
+    // Returning through browser history can restore an older question list.
+    router.refresh();
+    function refreshRestoredPage(event) {
+      if (event.persisted) router.refresh();
+    }
+    window.addEventListener("pageshow", refreshRestoredPage);
+    return () => window.removeEventListener("pageshow", refreshRestoredPage);
+  }, [router, tracksProgress]);
+
   const topics = [...new Set(questions.map((question) => question.topic))];
   const terms = searchTerms(search);
+  const completedCount = progress && Object.values(progress).filter(({ completed }) => completed).length;
   const matching = questions.filter((question) =>
     (!topic || question.topic === topic)
     && (!difficulty || question.difficulty === difficulty)
+    && (!status || progressStatus(progress?.[question.id]) === status)
     && matchesTerms(`${question.title} ${question.topic} ${question.id}`, terms, problemNumbers ? question.number : undefined),
   );
   const groups = new Map();
@@ -44,10 +70,19 @@ export default function QuestionList({ title, questions, problemNumbers = false,
           <option value="">All difficulties</option>
           {difficulties.map((name) => <option key={name}>{name}</option>)}
         </select>
+        {progress && (
+          <select aria-label="Progress" value={status} onChange={(event) => setStatus(event.target.value)}>
+            <option value="">All progress</option>
+            <option value="completed">Completed</option>
+            <option value="in-progress">In progress</option>
+            <option value="not-started">Not started</option>
+          </select>
+        )}
       </div>
 
       <p className="interview-question-count" role="status">
         {matching.length === questions.length ? `${questions.length} questions` : `${matching.length} of ${questions.length} questions`}
+        {progress && ` · ${completedCount} completed`}
       </p>
 
       {matching.length === 0 ? <p className="topics-empty">No questions match your filters.</p> : null}
@@ -57,15 +92,26 @@ export default function QuestionList({ title, questions, problemNumbers = false,
           <section className="panel interview-group" key={name}>
             <h2>{name}</h2>
             <ol>
-              {group.map(({ id, title, topic, difficulty: level, number }) => (
-                <li key={id} value={number}>
-                  <Link href={{ pathname: exercisePath, query: { exercise: id, topic } }} prefetch={false}>
-                    <span className="exercise-number" aria-hidden={!problemNumbers}>{problemNumbers ? `#${number}` : `${number}.`}</span>
-                    <span className="interview-question-title">{title}</span>
-                    <span className="difficulty" data-difficulty={level.toLowerCase()}>{level}</span>
-                  </Link>
-                </li>
-              ))}
+              {group.map(({ id, title, topic, difficulty: level, number }) => {
+                const attemptProgress = progress?.[id];
+                return (
+                  <li key={id} value={number}>
+                    <Link href={{ pathname: exercisePath, query: { exercise: id, topic } }} prefetch={false}>
+                      <span className="exercise-number" aria-hidden={!problemNumbers}>{problemNumbers ? `#${number}` : `${number}.`}</span>
+                      <span className="interview-question-title">
+                        {title}
+                        {attemptProgress?.attempts > 0 && (
+                          <span className="interview-question-progress" data-completed={attemptProgress.completed || undefined}>
+                            {attemptProgress.completed ? "Completed" : "In progress"}
+                            {" · "}{attemptProgress.attempts}{attemptProgress.attempts === 1 ? " attempt" : " attempts"}
+                          </span>
+                        )}
+                      </span>
+                      <span className="difficulty" data-difficulty={level.toLowerCase()}>{level}</span>
+                    </Link>
+                  </li>
+                );
+              })}
             </ol>
           </section>
         ))}

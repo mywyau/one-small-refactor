@@ -3,6 +3,7 @@
 import { Eye, EyeOff, Trash2 } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
+import { debugDriver } from "../../lib/debug-program.js";
 import { languageNames, selectLanguage } from "../../lib/languages.js";
 import CopyCodeButton from "./CopyCodeButton.jsx";
 import ExerciseCodePanel from "./ExerciseCodePanel.jsx";
@@ -52,7 +53,10 @@ function PromptText({ text }) {
   });
 }
 
-export default function PracticeWorkspace({ groups, initial, initialExercise, localRunner, hostedPractice, libraryTitle = initial.topic, libraryLink }) {
+export default function PracticeWorkspace({
+  groups, initial, initialExercise, localRunner, hostedPractice, libraryTitle = initial.topic, libraryLink,
+  initialCompletedVariants = null,
+}) {
   const [selected, setSelected] = useState(initial);
   const [exercise, setExercise] = useState(initialExercise);
   const [code, setCode] = useState(initialExercise.code);
@@ -60,6 +64,9 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, lo
   const [pending, setPending] = useState(null);
   const [cancelling, setCancelling] = useState(false);
   const [result, setResult] = useState(null);
+  const [debugResult, setDebugResult] = useState(null);
+  const [outputView, setOutputView] = useState("checks");
+  const [drivers, setDrivers] = useState({});
   const [benchmark, setBenchmark] = useState(null);
   const [showingPerformance, setShowingPerformance] = useState(false);
   const [error, setError] = useState("");
@@ -68,6 +75,7 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, lo
   const [hintVisible, setHintVisible] = useState(false);
   const [libraryCollapsed, setLibraryCollapsed] = useState(false);
   const [instructionsCollapsed, setInstructionsCollapsed] = useState(false);
+  const [completedVariants, setCompletedVariants] = useState(() => initialCompletedVariants && new Set(initialCompletedVariants));
   const prompt = useRef(null);
   const attemptActions = useRef(null);
   const activeRun = useRef(null);
@@ -84,6 +92,10 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, lo
   const previousAttempts = Math.max(0, exercise.attempts.length - 1);
   const languages = Object.keys(selected.variants);
   const exerciseId = selected.variants[exercise.language];
+  const savedDriver = drivers[exerciseId];
+  const defaultDriver = debugDriver(selected.id, exercise.language);
+  const driver = savedDriver ?? defaultDriver.code;
+  const useExerciseExample = savedDriver === undefined && !defaultDriver.example;
   const initialExerciseId = initial.variants[initialExercise.language];
   const initialCode = initialExercise.code;
   const canRun = localRunner || (hostedPractice && exercise.language === "python");
@@ -109,9 +121,21 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, lo
     return () => window.removeEventListener("beforeunload", warnBeforeLeaving);
   }, [unsaved]);
 
-  function applyExercise(next) {
+  function updateCompletion(id, completed) {
+    if (!completedVariants) return;
+    setCompletedVariants((current) => {
+      if (current.has(id) === completed) return current;
+      const next = new Set(current);
+      if (completed) next.add(id);
+      else next.delete(id);
+      return next;
+    });
+  }
+
+  function applyExercise(next, id = exerciseId) {
     setExercise(next);
     setCode(next.code);
+    updateCompletion(id, next.completed);
   }
 
   async function openExercise(item, language = selectLanguage(item, exercise.language), attempt = "") {
@@ -130,7 +154,7 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, lo
         setCode(draft.code);
         setDraftStatus(draft.status);
       } else {
-        applyExercise(next);
+        applyExercise(next, id);
       }
       if (selected.id !== item.id || exercise.language !== language) {
         setShowingPerformance(false);
@@ -139,6 +163,8 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, lo
       }
       setSelected(item);
       setResult(null);
+      setDebugResult(null);
+      setOutputView("checks");
       setBenchmark(null);
       setEditorRevision((revision) => revision + 1);
 
@@ -155,10 +181,13 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, lo
   }
 
   async function submit(action) {
-    if (busy || (archived && action !== "run" && action !== "benchmark") || (!localRunner && (action !== "run" || !canRun))) return;
+    const debugging = action === "debug";
     const benchmarking = action === "benchmark";
+    const checking = action === "run";
+    if (busy || (archived && !debugging && !checking && !benchmarking) || (!localRunner && (!checking || !canRun))) return;
+    if (debugging && !useExerciseExample && !driver.trim()) return;
     if (benchmarking && !canRunBenchmark) return;
-    const run = action === "run" || benchmarking ? {
+    const run = checking || benchmarking || debugging ? {
       controller: new AbortController(),
       id: localRunner ? crypto.randomUUID() : undefined,
       cancelling: false,
@@ -166,10 +195,16 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, lo
     if (run) activeRun.current = run;
     setPending(action);
     setError("");
-    setAttemptNotice("");
-    if (action !== "save") {
-      setBenchmark(null);
-      if (!benchmarking) setResult(null);
+    if (debugging) {
+      setDebugResult(null);
+      setOutputView("code");
+    } else {
+      setAttemptNotice("");
+      if (action !== "save") {
+        setBenchmark(null);
+        if (!benchmarking) setResult(null);
+      }
+      if (checking) setOutputView("checks");
     }
 
     try {
@@ -178,9 +213,16 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, lo
       const next = await exerciseRequest(exerciseId, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(hostedCheck ? { code } : { action, code, version: exercise.version, attempt, runId: run?.id }),
+        body: JSON.stringify(hostedCheck ? { code } : {
+          action, code, version: exercise.version, attempt, runId: run?.id,
+          ...(debugging && { driver: useExerciseExample ? null : driver, showResult: true }),
+        }),
         signal: run?.controller.signal,
       }, { hostedCheck });
+      if (debugging) {
+        setDebugResult(next.debug);
+        return;
+      }
       if (benchmarking) {
         applyExercise(next.exercise);
         if (next.result?.status === "cancelled") setBenchmark({ notice: "Benchmark cancelled." });
@@ -192,7 +234,10 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, lo
       if (next.result) setResult(next.result);
       if (action === "reset") setEditorRevision((revision) => revision + 1);
     } catch (failure) {
-      if (run?.controller.signal.aborted) setResult({ passed: false, status: "cancelled", output: "Run cancelled." });
+      const cancelled = run?.controller.signal.aborted;
+      if (debugging) {
+        setDebugResult({ passed: false, status: cancelled ? "cancelled" : undefined, output: cancelled ? "Run cancelled." : failure.message });
+      } else if (cancelled) setResult({ passed: false, status: "cancelled", output: "Run cancelled." });
       else if (benchmarking) setBenchmark({ error: failure.message });
       else setError(failure.message);
     } finally {
@@ -280,11 +325,13 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, lo
         setResult(null);
         setBenchmark(null);
       } else {
+        updateCompletion(exerciseId, next.exercise.completed);
         setExercise((current) => ({
           ...current,
           attempts: next.exercise.attempts,
           timings: next.exercise.timings,
           latest: next.exercise.latest,
+          completed: next.exercise.completed,
         }));
       }
       if (next.warning) setError(next.warning);
@@ -297,15 +344,23 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, lo
     }
   }
 
+  const showingCodeOutput = localRunner && outputView === "code";
+  const shownResult = showingCodeOutput ? debugResult : result;
+  const outputRunning = pending === (showingCodeOutput ? "debug" : "run");
   let outputState = "Ready";
-  let outputText = "Run checks to see your results.";
+  let outputText = showingCodeOutput ? "Run code to see the returned value." : "Submit your solution to see the check results.";
   const hostedCheckTime = !localRunner && result?.passed ? formatDuration(result.durationMs) : null;
-  if (pending === "run") {
+  if (outputRunning) {
     outputState = cancelling ? "Cancelling" : "Running";
-    outputText = cancelling ? "Cancelling checks…" : "Running checks…";
-  } else if (result) {
-    outputState = result.status === "cancelled" ? "Cancelled" : result.status === "timed-out" ? "Timed out" : result.passed ? "Passed" : "Failed";
-    outputText = result.output || (result.passed ? "All checks passed." : "Checks failed.");
+    outputText = cancelling ? "Cancelling run…" : showingCodeOutput ? "Running code…" : "Running checks…";
+  } else if (shownResult) {
+    if (shownResult.status === "cancelled") outputState = "Cancelled";
+    else if (shownResult.status === "timed-out") outputState = "Timed out";
+    else if (shownResult.passed) outputState = showingCodeOutput ? "Finished" : "Passed";
+    else outputState = "Failed";
+    outputText = shownResult.output || (showingCodeOutput
+      ? shownResult.passed ? "The program produced no output." : "The program exited with an error."
+      : shownResult.passed ? "All checks passed." : "Checks failed.");
   }
 
   const cancelButton = (
@@ -321,7 +376,7 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, lo
     else saveStatus = "Drafts save in this browser.";
     if (!canRun) saveStatus += " Online checks are available for Python.";
   } else if (!localRunner) {
-    saveStatus = "Copy your draft before leaving. Run checks and save attempts in the local app.";
+    saveStatus = "Copy your draft before leaving. Submit and save attempts in the local app.";
   }
 
   return (
@@ -332,6 +387,7 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, lo
           activeId={selected.id}
           title={libraryTitle}
           catalogLink={libraryLink}
+          completedVariants={completedVariants}
           disabled={Boolean(pending)}
           collapsed={libraryCollapsed}
           onToggle={() => setLibraryCollapsed((collapsed) => !collapsed)}
@@ -468,6 +524,31 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, lo
                     onSave={localRunner ? () => submit("save") : undefined}
                     onRun={canRun ? () => submit("run") : undefined}
                   />
+                  {localRunner && (
+                    <details className="debug-inputs" key={exerciseId}>
+                      <summary>Debug inputs</summary>
+                      <label>
+                        <span>{useExerciseExample
+                          ? "Run code uses an exercise example. Edit this driver to try your own inputs."
+                          : "Call your solution with your inputs and return the value you want to see."}</span>
+                        <textarea
+                          aria-label="Debug driver"
+                          value={driver}
+                          onChange={(event) => {
+                            const value = event.target.value;
+                            setDrivers((current) => ({ ...current, [exerciseId]: value === defaultDriver.code ? undefined : value }));
+                          }}
+                          disabled={busy}
+                          spellCheck={false}
+                        />
+                      </label>
+                      {savedDriver !== undefined && (
+                        <button type="button" className="quiet-button" disabled={busy} onClick={() =>
+                          setDrivers((current) => ({ ...current, [exerciseId]: undefined }))
+                        }>Use exercise example</button>
+                      )}
+                    </details>
+                  )}
                 </div>
                 <ExercisePerformance
                   key={exerciseId}
@@ -510,10 +591,17 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, lo
                           </button>
                         </>
                       ) : null}
-                      {pending === "run" || (pending === "benchmark" && !showingPerformance) ? cancelButton : (
-                        <button type="button" className="primary-button" disabled={busy} onClick={() => submit("run")}>
-                          <span aria-hidden="true">▶</span> {archived && !showingPerformance ? "Measure this attempt" : "Run checks"}
-                        </button>
+                      {pending === "run" || pending === "debug" || (pending === "benchmark" && !showingPerformance) ? cancelButton : (
+                        <>
+                          {localRunner && !showingPerformance && (
+                            <button type="button" className="secondary-button" disabled={busy || (!useExerciseExample && !driver.trim())} onClick={() => submit("debug")}>
+                              Run code
+                            </button>
+                          )}
+                          <button type="button" className="primary-button" disabled={busy} onClick={() => submit("run")}>
+                            {archived && !showingPerformance ? "Measure this attempt" : "Submit"}
+                          </button>
+                        </>
                       )}
                     </div>
                   ) : null}
@@ -525,13 +613,25 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, lo
               {canRun ? (
                 <section className="panel output-panel" aria-labelledby="output-title">
                   <div className="panel-toolbar">
-                    <h2 id="output-title">Check output</h2>
+                    <h2 id="output-title">{localRunner ? "Output" : "Check output"}</h2>
+                    {localRunner && (
+                      <div className="output-switch" role="group" aria-label="Output type">
+                        <button type="button" className="quiet-button" aria-pressed={showingCodeOutput} onClick={() => setOutputView("code")}>Code output</button>
+                        <button type="button" className="quiet-button" aria-pressed={!showingCodeOutput} onClick={() => setOutputView("checks")}>Check output</button>
+                      </div>
+                    )}
                     <div className="output-summary" role="status">
                       <span className={"output-status " + outputState.toLowerCase().replace(" ", "-")}>{outputState}</span>
                       {hostedCheckTime ? <span className="output-check-time">Check time {hostedCheckTime}</span> : null}
                     </div>
                   </div>
-                  <pre className={"check-output " + (result || pending === "run" ? "has-output" : "")}>{outputText}</pre>
+                  <pre className={"check-output " + (shownResult || outputRunning ? "has-output" : "")}>{outputText}</pre>
+                  {showingCodeOutput && debugResult?.diagnostics && (
+                    <details className="debug-inputs" open={!debugResult.passed}>
+                      <summary>Diagnostics</summary>
+                      <pre className="check-output has-output">{debugResult.diagnostics}</pre>
+                    </details>
+                  )}
                 </section>
               ) : null}
 

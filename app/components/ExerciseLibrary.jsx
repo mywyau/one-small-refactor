@@ -1,9 +1,13 @@
 "use client";
 
+import { Check } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { matchesTerms, searchTerms } from "../../lib/topics.js";
 
-export default function ExerciseLibrary({ groups, activeId, title, disabled, collapsed, onToggle, onSelect, catalogLink = { href: "/topics", label: "Change topic" } }) {
+export default function ExerciseLibrary({
+  groups, activeId, title, disabled, collapsed, onToggle, onSelect, completedVariants = null,
+  catalogLink = { href: "/topics", label: "Change topic" },
+}) {
   const [search, setSearch] = useState("");
   const list = useRef(null);
   const activeButton = useRef(null);
@@ -62,7 +66,7 @@ export default function ExerciseLibrary({ groups, activeId, title, disabled, col
           <a className="library-topics-link" href={catalogLink.href}>{catalogLink.label} <span aria-hidden="true">→</span></a>
         </div>
 
-        <nav className="exercise-list" aria-label="Exercises" ref={list}>
+        <nav className="exercise-list" aria-label="Exercises" ref={list} data-show-completion={completedVariants ? true : undefined}>
           {count === 0 ? <p className="no-results">No exercises match your search.</p> : filteredGroups.map(({ label, exercises }) => (
             <div key={label ?? title}>
               {label ? <h3 className="exercise-group-heading">{label}</h3> : null}
@@ -79,6 +83,12 @@ export default function ExerciseLibrary({ groups, activeId, title, disabled, col
                     >
                       <span className="exercise-number" aria-hidden={exercise.number === undefined}>{exercise.number === undefined ? `${number}.` : `#${exercise.number}`}</span>
                       <span>{exercise.title}</span>
+                      {completedVariants && Object.values(exercise.variants).some((id) => completedVariants.has(id)) && (
+                        <span className="exercise-completed" title="Completed">
+                          <Check size={15} strokeWidth={2.5} aria-hidden="true" />
+                          <span className="sr-only">Completed</span>
+                        </span>
+                      )}
                     </button>
                   </li>
                 ))}

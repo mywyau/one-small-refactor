@@ -9,14 +9,15 @@ import { runVariant } from "../support/variant-runner.mjs";
 const root = fileURLToPath(new URL(".", import.meta.url));
 const require = createRequire(import.meta.url);
 
-function runNode(args, cwd) {
-  const result = spawnSync(process.execPath, args, { cwd, stdio: "inherit" });
+function runNode(args, cwd, env = process.env) {
+  const result = spawnSync(process.execPath, args, { cwd, env, stdio: "inherit" });
   if (result.error) throw result.error;
   return result.status ?? 1;
 }
 
 async function check({ command, source, problem }) {
-  const scratch = await mkdtemp(path.join(os.tmpdir(), "onesmallrefactor-typescript-"));
+  const example = command === "example";
+  const scratch = await mkdtemp(path.join(example ? path.dirname(source) : os.tmpdir(), "onesmallrefactor-typescript-"));
   try {
     const benchmarking = command === "benchmark";
     const fixture = path.join(problem, "benchmark.cjs");
@@ -29,10 +30,10 @@ async function check({ command, source, problem }) {
       copyFile(path.join(root, "support", "models.ts"), path.join(scratch, "models.ts")),
       dedicated ? copyFile(fixture, path.join(scratch, "benchmark.cjs"))
         : copyFile(path.join(problem, "checks.cjs"), path.join(scratch, "checks.cjs")),
-      benchmarking ? copyFile(path.join(root, "support", "benchmark-support.cjs"), path.join(scratch, "benchmark-support.cjs"))
+      benchmarking || example ? copyFile(path.join(root, "support", "benchmark-support.cjs"), path.join(scratch, "benchmark-support.cjs"))
         : copyFile(path.join(root, "support", "check-helpers.cjs"), path.join(scratch, "check-helpers.cjs")),
     ]);
-    if (benchmarking && !dedicated) {
+    if (example || (benchmarking && !dedicated)) {
       const checkFile = path.join(scratch, "checks.cjs");
       const checks = await readFile(checkFile, "utf8");
       const linked = checks.replace('require("node:test")', 'require("./benchmark-checks.cjs")');
@@ -45,7 +46,7 @@ async function check({ command, source, problem }) {
     }
 
     const sources = ["solution.ts", "models.ts"];
-    if (!benchmarking) {
+    if (command === "check") {
       const typeChecks = "type-checks.ts";
       try {
         await copyFile(path.join(problem, typeChecks), path.join(scratch, typeChecks));
@@ -57,6 +58,7 @@ async function check({ command, source, problem }) {
 
     const compiled = runNode([require.resolve("typescript/lib/tsc.js"), "--target", "es2022", "--module", "commonjs", "--strict", "--noEmitOnError", "--pretty", "false", ...sources], scratch);
     if (compiled !== 0) return compiled;
+    if (example) return runNode(["benchmark-checks.cjs"], scratch, { ...process.env, OSR_DEBUG_EXAMPLE: "1" });
     if (benchmarking) return runNode([dedicated ? "benchmark.cjs" : "benchmark-checks.cjs"], scratch);
     const checks = process.env.OSR_CHECK_TIMING_FILE ? "timed-checks.cjs" : "checks.cjs";
     if (checks === "timed-checks.cjs") {

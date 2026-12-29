@@ -63,6 +63,45 @@ def run_checks(problem, attempt):
     return 0 if passed else 1
 
 
+def run_example(problem, source):
+    import dis
+
+    checks = load_exercise_module(problem, source.parent, "checks.py")["Checks"]
+    target = None
+    filename = str(source)
+
+    def trace(frame, event, value):
+        nonlocal target
+        if event == "call" and target is None and frame.f_code.co_filename == filename:
+            target = frame
+            frame.f_trace_lines = False
+            return trace
+        if event == "return" and frame is target:
+            target = None
+            instruction = dis.opname[frame.f_code.co_code[frame.f_lasti]]
+            if instruction in {"RETURN_VALUE", "RETURN_CONST"} and frame.f_code.co_name not in {"__init__", "__new__"}:
+                # Print outside the check helpers, which may capture stdout.
+                captured = sys.stdout.getvalue() if hasattr(sys.stdout, "getvalue") else ""
+                if captured:
+                    print(captured, end="", file=sys.__stdout__, flush=True)
+                if value is None:
+                    size = frame.f_code.co_argcount + frame.f_code.co_kwonlyargcount
+                    value = next((frame.f_locals[name] for name in frame.f_code.co_varnames[:size]
+                                  if isinstance(frame.f_locals.get(name), list)), None)
+                if value is not None or not captured:
+                    print(value, file=sys.__stdout__, flush=True)
+                os._exit(0)
+        return None
+
+    try:
+        sys.settrace(trace)
+        for check in unittest.defaultTestLoader.loadTestsFromTestCase(checks):
+            check.debug()
+    finally:
+        sys.settrace(None)
+    raise ValueError("The exercise example did not call a solution function. Try a custom call in Debug inputs.")
+
+
 def run_benchmark(problem, attempt):
     import json
     from statistics import median
@@ -140,7 +179,7 @@ def run_benchmark(problem, attempt):
 
 def main():
     parser = argparse.ArgumentParser(description="Manage local Python exercise attempts.")
-    parser.add_argument("command", choices=["start", "retry", "check", "benchmark"])
+    parser.add_argument("command", choices=["start", "retry", "check", "benchmark", "example"])
     parser.add_argument("id")
     parser.add_argument("attempt", nargs="?")
     args = parser.parse_args()
@@ -153,6 +192,11 @@ def main():
         parser.error("Exercise not found.")
     if args.attempt and (args.command not in ("check", "benchmark") or not re.fullmatch(r"[1-9][0-9]*", args.attempt)):
         parser.error("The check and benchmark commands accept a positive attempt number.")
+    if args.command == "example":
+        source = os.environ.get("OSR_EXAMPLE_SOURCE")
+        if not source or not Path(source).is_file():
+            parser.error("An example requires editor source code.")
+        return run_example(problem, Path(source).resolve())
 
     directory = ROOT / "attempts" / args.id
     latest = next((folder for folder in attempt_folders(directory) if (folder / SOURCE_FILE).is_file()), None)
