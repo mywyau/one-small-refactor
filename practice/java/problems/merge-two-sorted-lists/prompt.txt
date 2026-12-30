@@ -2,4 +2,9 @@ Merge Two Sorted Lists (#21)
 
 Splice the nodes of two sorted linked lists into one sorted list.
 
+Example 1
+Input: list1 = 1 → 4, list2 = 1 → 3 → 6
+Output: 1 → 1 → 3 → 4 → 6
+Both nodes with value 1 remain in the merged list.
+
 https://leetcode.com/problems/merge-two-sorted-lists/

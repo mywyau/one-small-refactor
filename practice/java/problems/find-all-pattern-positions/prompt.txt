@@ -7,3 +7,8 @@ has no occurrences for this exercise.
 
 For text "ababa" and pattern "aba", return [0, 2]. After a basic solution,
 try a linear-time string matching algorithm such as KMP.
+
+Example 1
+Input: text = "aaaa", pattern = "aa"
+Output: [0, 1, 2]
+Each pair of adjacent a characters matches. The matches can overlap.

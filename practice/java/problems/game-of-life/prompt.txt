@@ -2,4 +2,9 @@ Game of Life (#289)
 
 Update a rectangular board of 0s and 1s to the next generation in place. Count live neighbours in the eight surrounding positions. A live cell survives with two or three live neighbours. A dead cell becomes live with exactly three. Make every decision from the original generation.
 
+Example 1
+Input: board = [[0, 1, 0], [0, 1, 0], [0, 1, 0]]
+Output: board after the call = [[0, 0, 0], [1, 1, 1], [0, 0, 0]]
+The middle cell survives and its left and right neighbours become live. The two original end cells die.
+
 https://leetcode.com/problems/game-of-life/

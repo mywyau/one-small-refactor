@@ -2,4 +2,9 @@ Implement Trie Prefix Tree (#208)
 
 Store lowercase words and support both whole-word and prefix membership.
 
+Example 1
+Input: insert("car"), search("ca"), startsWith("ca"), search("car")
+Output: false, true, true
+The inserted word begins with ca, but ca itself has not been inserted.
+
 https://leetcode.com/problems/implement-trie-prefix-tree/

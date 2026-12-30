@@ -2,4 +2,14 @@ Path Sum (#112)
 
 Return whether a path from the root to a leaf adds up to targetSum. A leaf has no children. The path may contain negative values.
 
+Example 1
+Input: root = [5, 2, 9, 1], targetSum = 7
+Output: false
+The partial path 5 → 2 sums to 7, but node 2 is not a leaf. The path must end at a leaf.
+
+Example 2
+Input: root = [5, 2, 9, 1], targetSum = 8
+Output: true
+The path 5 → 2 → 1 ends at a leaf and adds up to 8.
+
 https://leetcode.com/problems/path-sum/

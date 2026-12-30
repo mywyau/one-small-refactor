@@ -3,4 +3,9 @@ Reverse Nodes In K Group (#25)
 Reverse nodes in complete groups of k. Leave a shorter trailing group in its
 original order and preserve node values.
 
+Example 1
+Input: list = 1 → 2 → 3 → 4 → 5, k = 2
+Output: 2 → 1 → 4 → 3 → 5
+Reverse the first two pairs of nodes. The final one-node group stays in its original order.
+
 https://leetcode.com/problems/reverse-nodes-in-k-group/

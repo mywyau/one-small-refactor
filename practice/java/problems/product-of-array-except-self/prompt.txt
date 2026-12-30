@@ -1,6 +1,10 @@
 Product of Array Except Self (#238)
 
-For every position return the product of the other entries, in linear time
-without division.
+Return an array the same length as nums. At index i, put the product of every value except nums[i]. Compute the whole result in linear time without division.
+
+Example 1
+Input: nums = [2, 0, 3, 5]
+Output: [0, 30, 0, 0]
+Only the position of the zero skips the zero when computing its product.
 
 https://leetcode.com/problems/product-of-array-except-self/

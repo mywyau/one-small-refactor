@@ -3,4 +3,9 @@ Reorder List (#143)
 Reorder a list in place by alternating nodes from the front and back. Preserve
 each node and its value.
 
+Example 1
+Input: list = 1 → 2 → 3 → 4 → 5
+Output: 1 → 5 → 2 → 4 → 3
+Take the first node, then the last, and continue alternating until the middle node remains.
+
 https://leetcode.com/problems/reorder-list/

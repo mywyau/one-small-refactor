@@ -7,3 +7,8 @@ zeroes are ignored. A limit of 0 returns 0, and limit is at most
 
 For limit = 20, return 19. Only 11 fails among the numbers 1 through 20.
 Aim to count by building digits instead of visiting every integer.
+
+Example 1
+Input: limit = 12
+Output: 11
+Only 11 has two equal neighbouring digits among the positive integers through 12.

@@ -10,3 +10,8 @@ of people who got through. Use a switch inside your loop.
 - Ignore other events.
 
 countEntries(["coin", "push", "push", "coin", "reset", "push"]) returns 1.
+
+Example 1
+Input: events = ["push", "coin", "coin", "push", "push"]
+Output: 1
+Both coins leave the turnstile unlocked. The first push after them admits one person and locks it.

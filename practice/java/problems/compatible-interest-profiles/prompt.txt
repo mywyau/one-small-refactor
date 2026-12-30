@@ -8,3 +8,8 @@ in 16 bits, and a mask of 0 has no required interests.
 
 For profiles [0, 1, 3, 3, 4], available masks [1, 3] produce [2, 4].
 Try storing counts by mask and enumerating each query's submasks.
+
+Example 1
+Input: profiles = [0, 2, 3, 3, 4], available = [2, 7]
+Output: [2, 5]
+Mask 2 satisfies profiles 0 and 2. Mask 7 has every required bit and satisfies all five profiles.

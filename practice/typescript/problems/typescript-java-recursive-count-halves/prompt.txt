@@ -1,3 +1,8 @@
 Count matches by splitting an array
 
 Implement count(numbers, target) by splitting each range with two or more values in half, recursively counting both halves, and adding their counts. An empty range contributes zero. Leave the input unchanged.
+
+Example 1
+Input: numbers = [9, 2, 2, 4, 2, 7], target = 2
+Output: 3
+The first half has two matches and the second half has one. Add those counts.

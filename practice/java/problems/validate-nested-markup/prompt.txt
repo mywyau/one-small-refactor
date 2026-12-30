@@ -8,3 +8,8 @@ closes in the correct order, otherwise return false. An empty array is valid.
 Valid: ["<note>", "<title>", "</title>", "</note>"]
 
 Invalid: ["<note>", "<title>", "</note>", "</title>"]
+
+Example 1
+Input: tokens = ["<note>", "<title>", "</note>", "</title>"]
+Output: false
+When </note> appears, title is still the innermost open tag.

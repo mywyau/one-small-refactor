@@ -2,4 +2,9 @@ House Robber (#198)
 
 Choose nonadjacent houses in a row to maximize the total money collected.
 
+Example 1
+Input: nums = [4, 1, 7, 3]
+Output: 11
+Rob houses at indices 0 and 2. Their total is 11, and neither is adjacent to the other.
+
 https://leetcode.com/problems/house-robber/

@@ -3,4 +3,9 @@ Search In Rotated Sorted Array (#33)
 Return the target index in a rotated strictly ascending array, or -1. Use
 logarithmic time.
 
+Example 1
+Input: nums = [8, 11, 1, 4, 6], target = 4
+Output: 3
+Return the zero-based index in the array as supplied, including its rotation.
+
 https://leetcode.com/problems/search-in-rotated-sorted-array/

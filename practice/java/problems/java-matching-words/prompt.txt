@@ -5,3 +5,8 @@ Case and whitespace matter. Practise calling an instance method on a String.
 
 sameWord("map", "Map") returns false. Two separately constructed strings
 containing "map" should return true.
+
+Example 1
+Input: first = "map", second = "map "
+Output: false
+The trailing space makes the contents different.

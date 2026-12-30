@@ -2,4 +2,9 @@ Count Complete Tree Nodes (#222)
 
 Count the nodes in a complete binary tree. Every level before the last is full, and the last level is filled from left to right. Aim to skip entire filled subtrees.
 
+Example 1
+Input: root = [1, 2, 3, 4, 5, 6]
+Output: 6
+The first two levels are full. The last level has three nodes in its leftmost positions.
+
 https://leetcode.com/problems/count-complete-tree-nodes/

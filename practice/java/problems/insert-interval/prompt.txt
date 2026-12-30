@@ -3,4 +3,9 @@ Insert Interval (#57)
 Insert an interval into sorted, nonoverlapping closed intervals and merge
 overlaps. Return intervals ordered by start.
 
+Example 1
+Input: intervals = [[1, 2], [4, 6], [8, 9]], newInterval = [2, 5]
+Output: [[1, 6], [8, 9]]
+The new interval touches [1, 2] and overlaps [4, 6]. All three form one closed interval.
+
 https://leetcode.com/problems/insert-interval/

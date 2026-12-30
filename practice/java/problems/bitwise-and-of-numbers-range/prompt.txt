@@ -2,4 +2,9 @@ Bitwise AND of Numbers Range (#201)
 
 Return the bitwise AND of all integers from left through right inclusive. Both endpoints are nonnegative 32-bit signed integers. Avoid iterating over the full range.
 
+Example 1
+Input: left = 5, right = 7
+Output: 4
+The binary values 101, 110, and 111 share only the 100 bit.
+
 https://leetcode.com/problems/bitwise-and-of-numbers-range/

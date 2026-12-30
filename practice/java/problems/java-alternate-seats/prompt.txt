@@ -4,3 +4,8 @@ Add the points at indices 0, 2, 4 and so on. Use a for loop that moves
 forward two positions at a time. Return zero for an empty array.
 
 sumAlternateSeats([3, 9, 4, 8, 5]) returns 12 because 3 + 4 + 5 is 12.
+
+Example 1
+Input: points = [10, 20, 30, 40]
+Output: 40
+Only indices 0 and 2 are included, so add 10 and 30.

@@ -3,4 +3,9 @@ Copy List With Random Pointer (#138)
 Deep-copy a list whose nodes have next and random links. Random links may
 point anywhere in the list or be null.
 
+Example 1
+Input: values = [7, 9], next = 7 → 9, random targets = [9, 7]
+Output: new nodes with the same next and random links
+The copied 7 node must point to the copied 9 node. None of the copied links may lead back into the original list.
+
 https://leetcode.com/problems/copy-list-with-random-pointer/

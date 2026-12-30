@@ -7,3 +7,8 @@ Bookmark.open calls go_to_page. Every page from 1 through the page count must be
 ChapterProgress adds go_to_chapter. Chapter numbers start at 1. In a book with chapters starting on pages 1, 11, and 21, chapter 2 starts on page 11.
 
 Fix ChapterProgress so the bookmark on page 16 works without changing Bookmark.open or breaking chapter navigation.
+
+Example 1
+Input: 30-page book, chapter starts [1, 11, 21], open bookmark at page 16 using ChapterProgress
+Output: current page = 16
+Page 16 is valid even though it is in the middle of a chapter.

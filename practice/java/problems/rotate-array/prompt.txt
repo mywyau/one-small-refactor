@@ -2,4 +2,9 @@ Rotate Array (#189)
 
 Shift nums to the right by k positions in place, wrapping entries that pass the end back to the front. k is nonnegative and may exceed the length of the array.
 
+Example 1
+Input: nums = [1, 2, 3, 4], k = 6
+Output: nums after the call = [3, 4, 1, 2]
+Four moves return the array to its starting order. The remaining two moves wrap 3 and 4 to the front.
+
 https://leetcode.com/problems/rotate-array/

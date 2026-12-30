@@ -2,4 +2,9 @@ Find the Index of the First Occurrence in a String (#28)
 
 Find where needle first appears as a contiguous part of haystack. Return its zero-based starting index, or -1 when it never appears. An empty needle starts at index 0.
 
+Example 1
+Input: haystack = "aababa", needle = "aba"
+Output: 1
+The substring starts at indices 1 and 3. Return the first zero-based index.
+
 https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/

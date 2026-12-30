@@ -2,4 +2,9 @@ Sort List (#148)
 
 Sort a singly linked list by node value and return the new head. Preserve duplicates and aim for O(n log n) time.
 
+Example 1
+Input: list = 4 → 1 → 3 → 1
+Output: 1 → 1 → 3 → 4
+Keep both copies of 1 and return the head of the reordered list.
+
 https://leetcode.com/problems/sort-list/

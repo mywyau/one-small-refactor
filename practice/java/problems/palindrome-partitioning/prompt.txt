@@ -3,4 +3,9 @@ Palindrome Partitioning (#131)
 Partition the entire string into palindromic pieces in every possible way.
 Preserve piece order within each partition.
 
+Example 1
+Input: s = "aab"
+Output: [["a", "a", "b"], ["aa", "b"]]
+The first two letters can be split or kept as one palindrome. The final b stays on its own.
+
 https://leetcode.com/problems/palindrome-partitioning/

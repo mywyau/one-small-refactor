@@ -2,4 +2,9 @@ Distinct Subsequences (#115)
 
 Count distinct ways to choose indices from s in increasing order to spell t.
 
+Example 1
+Input: s = "aaaa", t = "aa"
+Output: 6
+Pick any two of the four positions. Identical letters can still produce different index selections.
+
 https://leetcode.com/problems/distinct-subsequences/

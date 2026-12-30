@@ -3,4 +3,9 @@ Edit Distance (#72)
 Find the fewest single-character insertions, deletions, and replacements
 needed to transform word1 into word2.
 
+Example 1
+Input: word1 = "cat", word2 = "cut"
+Output: 1
+Replace the middle a with u. The other two characters already match.
+
 https://leetcode.com/problems/edit-distance/

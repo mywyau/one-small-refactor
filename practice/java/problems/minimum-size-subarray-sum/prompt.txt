@@ -2,4 +2,9 @@ Minimum Size Subarray Sum (#209)
 
 Find the length of the shortest contiguous segment of positive integers in nums whose sum reaches target. Return 0 if no segment reaches it.
 
+Example 1
+Input: target = 7, nums = [2, 3, 1, 2, 4, 3]
+Output: 2
+The last two numbers [4, 3] reach 7. No single entry is large enough.
+
 https://leetcode.com/problems/minimum-size-subarray-sum/

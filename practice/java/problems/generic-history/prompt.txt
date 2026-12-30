@@ -5,3 +5,8 @@ Implement History with one type parameter. Each instance stores values of its ow
 Start empty. All indexes passed to get are valid. Create separate histories for text and numbers without casting the values. In Go, use the supplied Add, Get, and Size methods and make the zero value of History usable.
 
 Add "opened" and "saved" to a text history. Its size is 2 and get(1) returns "saved".
+
+Example 1
+Input: add "opened" and "saved" to a text history, then read size and index 0
+Output: size = 2, value = "opened"
+The first item remains at index 0. A separate numeric history can store numbers independently.

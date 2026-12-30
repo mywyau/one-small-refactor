@@ -3,3 +3,13 @@ Valid Parentheses
 Given a string made of parentheses, square brackets, and curly brackets, return True if each opening bracket is closed by the same kind of bracket in the correct order. Otherwise return False.
 
 "([]){}" returns True. "([)]" returns False.
+
+Example 1
+Input: s = "([)]"
+Output: False
+The round bracket closes while the square bracket is still open. The most recently opened bracket must close first.
+
+Example 2
+Input: s = "([]){}"
+Output: True
+The inner square brackets close before the outer parentheses, and the curly brackets form a separate pair.

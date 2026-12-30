@@ -2,4 +2,9 @@ Construct Binary Tree From Preorder And Inorder Traversal (#105)
 
 Reconstruct a tree from its preorder and inorder sequences. Values are unique.
 
+Example 1
+Input: preorder = [4, 2, 1, 6], inorder = [1, 2, 4, 6]
+Output: [4, 2, 6, 1]
+The output shows the tree in level order. The first preorder value is the root, and inorder places 1 and 2 to its left and 6 to its right.
+
 https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/

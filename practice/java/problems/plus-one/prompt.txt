@@ -3,4 +3,9 @@ Plus One (#66)
 Increment a nonnegative integer represented by most-significant-first decimal
 digits. Return the resulting digits.
 
+Example 1
+Input: digits = [9, 9]
+Output: [1, 0, 0]
+Adding one carries through both original digits and creates a new leading digit.
+
 https://leetcode.com/problems/plus-one/

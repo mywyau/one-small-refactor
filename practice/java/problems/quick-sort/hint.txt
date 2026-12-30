@@ -1,0 +1,4 @@
+Keep boundaries for the smaller and larger values and scan the
+uncategorised region between them. After swapping in a value from
+the right boundary, inspect that new value before advancing the
+scan. The interval between the boundaries ends up equal to the pivot.

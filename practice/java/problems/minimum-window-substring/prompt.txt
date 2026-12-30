@@ -1,7 +1,16 @@
 Minimum Window Substring (#76)
 
-Find the shortest substring of s covering every character in t with
-multiplicity. Return an empty string if none exists. The shortest answer is
+Return the shortest contiguous substring of s containing every character in t, with at least the number of copies required by t. Return an empty string if none exists. The shortest answer is
 unique.
+
+Example 1
+Input: s = "XAQABZ", t = "AAB"
+Output: "AQAB"
+The window needs two A characters and one B. "AB" is shorter but has only one A.
+
+Example 2
+Input: s = "ABC", t = "AA"
+Output: ""
+The source has only one A, so no window can cover the target.
 
 https://leetcode.com/problems/minimum-window-substring/

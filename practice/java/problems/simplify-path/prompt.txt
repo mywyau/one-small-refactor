@@ -2,4 +2,9 @@ Simplify Path (#71)
 
 Normalize an absolute Unix-style path. Collapse repeated slashes, ignore dot segments, and interpret two dots as moving to the parent without going above the root. Other names, including names with three dots, stay intact.
 
+Example 1
+Input: path = "/a//b/../..././c/"
+Output: "/a/.../c"
+The parent segment removes b, and the single dot is ignored. The directory named ... is kept.
+
 https://leetcode.com/problems/simplify-path/

@@ -5,3 +5,8 @@ Use a switch to return the action for a traffic light. Return "stop" for "red",
 input. Match the colour exactly, including its case.
 
 trafficAction("yellow") returns "wait". trafficAction("GREEN") returns "unknown".
+
+Example 1
+Input: colour = "GREEN"
+Output: "unknown"
+The recognised name "green" is lowercase. Match the input exactly.

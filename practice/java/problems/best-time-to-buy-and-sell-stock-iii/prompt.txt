@@ -2,4 +2,9 @@ Best Time to Buy and Sell Stock III (#123)
 
 Find the maximum profit from at most two buy-and-sell transactions. Each day has a price. You can hold one share at a time and must sell before buying again.
 
+Example 1
+Input: prices = [1, 5, 2, 6, 1, 4]
+Output: 8
+Use two trades that earn 4 each, from 1 to 5 and from 2 to 6. There is no third transaction available.
+
 https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/

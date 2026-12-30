@@ -6,3 +6,8 @@ you first see a bus with strictly more seats. Return 0 when there is no
 such bus. An equal count does not qualify.
 
 For [3, 1, 4, 4, 2, 5], return [2, 1, 3, 2, 1, 0]. Aim for linear time.
+
+Example 1
+Input: seats = [2, 2, 5, 3]
+Output: [2, 1, 0, 0]
+The first bus waits two arrivals for a bus with more seats. The equal count on the next bus does not qualify.

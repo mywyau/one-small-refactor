@@ -2,4 +2,9 @@ Zigzag Conversion (#6)
 
 Write the characters of s down successive rows, then diagonally back up, repeating this pattern over numRows rows. Return the characters read row by row from top to bottom.
 
+Example 1
+Input: s = "ABCDE", numRows = 3
+Output: "AEBDC"
+The top row holds A and E, the middle holds B and D, and the bottom holds C.
+
 https://leetcode.com/problems/zigzag-conversion/

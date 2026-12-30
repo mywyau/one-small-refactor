@@ -5,3 +5,8 @@ its zero-based index. Return -1 if every value is nonnegative or the array is
 empty.
 
 firstNegative([8, 0, -5, -2]) returns 2.
+
+Example 1
+Input: values = [0, 3, 7]
+Output: -1
+Every value is nonnegative. There is no index to return.

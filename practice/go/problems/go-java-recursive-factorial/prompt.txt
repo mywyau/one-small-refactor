@@ -3,3 +3,8 @@ Compute a factorial recursively
 Implement factorial(n) using recursion. The input is an integer from 0 through 20. Return an int64 and use 0! = 1.
 
 factorial(4) returns 24.
+
+Example 1
+Input: n = 0
+Output: 1
+Zero factorial is the base case, so it returns directly.

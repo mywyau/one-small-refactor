@@ -3,3 +3,8 @@ Copy a sequence of integers
 Implement toArray(numbers). Return a new slice containing the same values in the same order. Keep duplicates and leave the input intact.
 
 For [4, -2, 4], return [4, -2, 4].
+
+Example 1
+Input: numbers = [8, -1, 8]
+Output: [8, -1, 8]
+The result is a new array with the same entries. Leave the input list intact.

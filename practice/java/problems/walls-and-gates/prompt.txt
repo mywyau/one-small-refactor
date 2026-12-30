@@ -3,4 +3,9 @@ Walls And Gates (#286)
 Fill each empty room (Integer.MAX_VALUE) with its shortest four-direction
 distance to a gate (0). Walls are -1 and unreachable rooms stay empty.
 
+Example 1
+Input: rooms = [[0, 2147483647, -1], [2147483647, 2147483647, 2147483647]]
+Output: rooms after the call = [[0, 1, -1], [1, 2, 3]]
+The value 2147483647 marks an empty room. The bottom-right room is three steps from the gate.
+
 https://leetcode.com/problems/walls-and-gates/

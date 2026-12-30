@@ -3,3 +3,8 @@ Count decimal digits
 Implement countDigits(number). Use a loop and integer division to count the decimal digits of a nonnegative integer. Zero has one digit.
 
 countDigits(4027) returns 4.
+
+Example 1
+Input: number = 0
+Output: 1
+Zero has one decimal digit. A do-while loop runs its body at least once.

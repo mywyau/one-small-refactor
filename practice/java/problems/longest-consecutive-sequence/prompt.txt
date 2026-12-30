@@ -1,6 +1,10 @@
 Longest Consecutive Sequence (#128)
 
-Find the longest run of consecutive integer values in an unsorted array in
-expected linear time.
+Return the length of the longest consecutive range of integers present in nums. The values may appear anywhere in the array, and repeated values count only once. Aim for expected linear time.
+
+Example 1
+Input: nums = [8, 3, 1, 4, 2, 2]
+Output: 4
+The longest consecutive range is 1 through 4. Input order and duplicate values do not change its length.
 
 https://leetcode.com/problems/longest-consecutive-sequence/

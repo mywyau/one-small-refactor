@@ -3,4 +3,9 @@ Clone Graph (#133)
 Deep-copy the connected undirected graph reachable from the given node,
 including all neighbor links. Empty input yields null.
 
+Example 1
+Input: graph = 1—2—3, starting node = 2
+Output: a new node 2 connected to new nodes 1 and 3
+Because the graph is undirected, the cloned endpoints also link back to the cloned node 2.
+
 https://leetcode.com/problems/clone-graph/

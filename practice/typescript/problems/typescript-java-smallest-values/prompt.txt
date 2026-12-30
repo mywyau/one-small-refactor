@@ -1,3 +1,8 @@
 Find the smallest values with a priority queue
 
 Return the k smallest values in ascending order and keep duplicates. If k exceeds the array length, return every value in ascending order. Practise using a min-heap, where the smallest entry can be removed first.
+
+Example 1
+Input: values = [7, 2, 2], k = 5
+Output: [2, 2, 7]
+There are fewer than five entries, so return all of them in order and keep the duplicates.

@@ -3,4 +3,9 @@ Best Time to Buy And Sell Stock With Cooldown (#309)
 Maximize trading profit while holding at most one share. After selling, wait
 one full day before buying again.
 
+Example 1
+Input: prices = [1, 2, 3, 0, 2]
+Output: 3
+Buy on day 1 and sell on day 2. Rest on day 3, then buy on day 4 and sell on day 5.
+
 https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/

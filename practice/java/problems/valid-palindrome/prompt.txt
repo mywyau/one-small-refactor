@@ -3,4 +3,9 @@ Valid Palindrome (#125)
 Ignore nonalphanumeric characters and letter case. Decide whether the
 remaining ASCII text reads the same backwards.
 
+Example 1
+Input: s = "Red? Der!"
+Output: true
+Ignoring spaces, punctuation, and case leaves redder, which reads the same in both directions.
+
 https://leetcode.com/problems/valid-palindrome/

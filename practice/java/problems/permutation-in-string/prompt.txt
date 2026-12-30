@@ -3,4 +3,9 @@ Permutation In String (#567)
 Determine whether s2 contains a contiguous rearrangement of lowercase string
 s1.
 
+Example 1
+Input: s1 = "ab", s2 = "zzbaq"
+Output: true
+The adjacent characters "ba" in s2 use exactly the letters of s1.
+
 https://leetcode.com/problems/permutation-in-string/

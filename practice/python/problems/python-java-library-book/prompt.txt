@@ -1,3 +1,8 @@
 Borrow and return a library book
 
 Each new LibraryBook starts available. is_available() reports its current state. borrow() returns True and marks an available book as borrowed. Calling borrow() on an unavailable book returns False. give_back() makes the book available, even if it was already available.
+
+Example 1
+Input: new book, borrow(), borrow(), giveBack(), isAvailable()
+Output: true, false, true
+Only the first borrow succeeds. Returning the book makes it available again.

@@ -2,4 +2,9 @@ Maximum Product Subarray (#152)
 
 Find the largest product of a nonempty contiguous subarray.
 
+Example 1
+Input: nums = [-2, 3, -4]
+Output: 24
+Taking all three entries multiplies two negatives to get a positive product of 24.
+
 https://leetcode.com/problems/maximum-product-subarray/

@@ -4,3 +4,8 @@ Return the sum of the decimal digits of a nonnegative int. Use a while loop
 and integer arithmetic. For zero, return zero.
 
 sumDigits(4027) returns 13 because 4 + 0 + 2 + 7 is 13.
+
+Example 1
+Input: number = 907
+Output: 16
+The digits are 9, 0, and 7. Include zero as a digit with contribution 0.

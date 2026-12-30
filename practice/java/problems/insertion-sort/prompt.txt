@@ -1,0 +1,23 @@
+Insertion Sort
+
+Sort nums in ascending order in place using insertion sort.
+
+Treat the first value as a sorted prefix. For each following value, save
+it, slide larger values in the prefix one position to the right, then
+place the saved value in the gap. Use constant extra space and keep the
+relative order of equal values by shifting only strictly larger values.
+
+Implement the shifts yourself. The input may be empty and can contain
+negative values and duplicates. In the worst case, insertion sort takes
+O(n²) time.
+
+Example 1
+Input: nums = [4, 2, 5, 1]
+Output: nums after the call = [1, 2, 4, 5]
+Start with [4] as the sorted prefix. Insert 2 before 4, leave 5 at the
+end of that prefix, then move 1 past all three values to the front.
+
+Example 2
+Input: nums = [3, -1, 3, 0, -1]
+Output: nums after the call = [-1, -1, 0, 3, 3]
+Keep every occurrence of a value while rearranging the same input.

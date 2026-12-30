@@ -3,3 +3,8 @@ Find the first threshold crossing
 Implement firstAtLeast(deltas, threshold). Start a running total at zero. After adding each entry, return Some of that entry's zero-based index if the total is at least threshold. Return None if no entry reaches it. An empty list always returns None. Entries may be negative.
 
 Use tail recursion and a Long running total.
+
+Example 1
+Input: deltas = List(4, -2, 5), threshold = 6
+Output: Some(2)
+The running totals are 4, 2, and 7. Index 2 is the first to meet the threshold.

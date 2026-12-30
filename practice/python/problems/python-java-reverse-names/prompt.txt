@@ -3,3 +3,8 @@ Read names backwards
 Use a backwards for loop to collect names from last to first in a new list. Keep all occurrences, including repeats.
 
 reverse_names(["Jo", "Li", "Sam"]) returns ["Sam", "Li", "Jo"].
+
+Example 1
+Input: names = ["Jo", "Li", "Jo", "Sam"]
+Output: ["Sam", "Jo", "Li", "Jo"]
+Read from the final index back to zero and keep every occurrence.

@@ -2,4 +2,9 @@ Symmetric Tree (#101)
 
 Determine whether a binary tree is a mirror image of itself. Across the mirror, both node values and missing children must match.
 
+Example 1
+Input: root = [1, 2, 2, 3, null, null, 3]
+Output: true
+The leftmost and rightmost grandchildren mirror each other. The two inner child positions are both empty.
+
 https://leetcode.com/problems/symmetric-tree/

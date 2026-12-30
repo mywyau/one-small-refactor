@@ -3,4 +3,9 @@ Largest Rectangle In Histogram (#84)
 Find the greatest rectangular area lying under adjacent unit-width histogram
 bars.
 
+Example 1
+Input: heights = [2, 1, 4, 4]
+Output: 8
+The two height-4 bars form a rectangle of width 2 and height 4.
+
 https://leetcode.com/problems/largest-rectangle-in-histogram/

@@ -1,0 +1,4 @@
+Build the heap by sifting down each parent from the last parent
+back to the root. When sifting, compare the current value with the
+larger child. During sorting, use the active heap size to keep the
+already sorted suffix out of the heap.

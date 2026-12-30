@@ -2,4 +2,9 @@ Best Time to Buy and Sell Stock II (#122)
 
 Each price is the stock price on one day. Return the maximum profit across any number of trades. You can hold at most one share at a time, and selling on the same day you buy is allowed.
 
+Example 1
+Input: prices = [2, 5, 1, 6]
+Output: 8
+Buy at 2 and sell at 5 for 3. Then buy at 1 and sell at 6 for 5.
+
 https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/

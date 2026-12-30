@@ -4,4 +4,9 @@ Return all letter combinations for a string of digits from 2 through 9.
 The digit groups are 2=abc, 3=def, 4=ghi, 5=jkl, 6=mno, 7=pqrs, 8=tuv,
 and 9=wxyz. Choose one letter per digit and return the strings in any order.
 
+Example 1
+Input: digits = "24"
+Output: ["ag", "ah", "ai", "bg", "bh", "bi", "cg", "ch", "ci"]
+Choose one letter from abc for 2 and one from ghi for 4.
+
 https://leetcode.com/problems/letter-combinations-of-a-phone-number/

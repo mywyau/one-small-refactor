@@ -3,4 +3,9 @@ Partition Labels (#763)
 Split s into as many contiguous pieces as possible so each letter belongs to
 only one piece. Return piece lengths.
 
+Example 1
+Input: s = "abaccd"
+Output: [3, 2, 1]
+Split the string into "aba", "cc", and "d". Splitting "aba" any further would separate copies of a.
+
 https://leetcode.com/problems/partition-labels/

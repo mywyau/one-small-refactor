@@ -1,6 +1,25 @@
 Best Time to Buy And Sell Stock (#121)
 
-Find the largest profit from one buy followed by a later sale. You may skip
-trading.
+Each entry in prices is the stock price on one day, in chronological order.
+You can make at most one trade by buying one share and selling it on a later day.
+
+Return the largest profit you can make. Profit is the selling price minus the
+buying price. If every possible trade loses money or breaks even, return 0.
+
+Example 1
+Input: prices = [8, 2, 4, 1, 7]
+Output: 6
+Buy for 1 on day 4 and sell for 7 on day 5. The profit is 7 - 1 = 6.
+
+Example 2
+Input: prices = [9, 4, 6, 1]
+Output: 2
+Buy for 4 on day 2 and sell for 6 on day 3. The lowest price, 1, comes on
+the last day, so buying at that price leaves no later day to sell.
+
+Example 3
+Input: prices = [4, 3, 1]
+Output: 0
+The price falls every day, so the best choice is to skip trading.
 
 https://leetcode.com/problems/best-time-to-buy-and-sell-stock/

@@ -3,4 +3,14 @@ Jump Game (#55)
 Each value limits how far you may jump forward from its position. Decide
 whether the final index is reachable from index zero.
 
+Example 1
+Input: nums = [2, 0, 0, 1]
+Output: false
+The first jump can reach index 1 or 2. Both positions have a maximum jump length of zero.
+
+Example 2
+Input: nums = [0]
+Output: true
+The starting index is already the final index.
+
 https://leetcode.com/problems/jump-game/

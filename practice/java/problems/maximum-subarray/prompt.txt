@@ -1,5 +1,10 @@
 Maximum Subarray (#53)
 
-Return the greatest sum of a nonempty contiguous subarray.
+Choose one nonempty consecutive segment of nums and return its maximum possible sum. Include every entry between the chosen start and end indices.
+
+Example 1
+Input: nums = [-4, 3, -1, 5, -6]
+Output: 7
+The consecutive segment [3, -1, 5] sums to 7.
 
 https://leetcode.com/problems/maximum-subarray/

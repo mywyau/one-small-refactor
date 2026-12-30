@@ -10,3 +10,8 @@ goes right then down. A 1-by-1 grid has one path with zero moves.
 
 Find a base case, then add the results of two smaller recursive calls.
 Trace the calls for a 2-by-3 grid.
+
+Example 1
+Input: rows = 2, columns = 3
+Output: 3
+Each path has two right moves and one down move. There are three positions for the down move.

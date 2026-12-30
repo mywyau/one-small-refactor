@@ -3,4 +3,9 @@ Network Delay Time (#743)
 From node k, send a signal along directed edges [from,to,time] with
 nonnegative weights. Return the time all n nodes are reached, or -1.
 
+Example 1
+Input: n = 3, k = 1, times = [[1, 2, 2], [2, 3, 3], [1, 3, 9]]
+Output: 5
+Node 2 receives the signal at time 2. The fastest route to node 3 goes through node 2 and arrives at time 5.
+
 https://leetcode.com/problems/network-delay-time/

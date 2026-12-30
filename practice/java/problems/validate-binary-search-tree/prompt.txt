@@ -3,4 +3,14 @@ Validate Binary Search Tree (#98)
 Decide whether every node lies strictly within the value range imposed by all
 its ancestors.
 
+Example 1
+Input: root = [5, 3, 8, null, null, 4, 9]
+Output: false
+The node 4 is in 5's right subtree, so it must be greater than 5 regardless of its parent.
+
+Example 2
+Input: root = [2, 1, 2]
+Output: false
+A right-subtree value must be strictly greater than its ancestor. The repeated 2 fails that rule.
+
 https://leetcode.com/problems/validate-binary-search-tree/

@@ -2,4 +2,9 @@ Binary Tree Zigzag Level Order Traversal (#103)
 
 Return a list of binary tree levels, top to bottom. Read the root level from left to right and reverse the reading direction on every subsequent level.
 
+Example 1
+Input: root = [1, 2, 3, 4, 5, 6, 7]
+Output: [[1], [3, 2], [4, 5, 6, 7]]
+Read the second level right to left, then switch back for the third level.
+
 https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/

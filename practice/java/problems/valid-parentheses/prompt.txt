@@ -7,4 +7,14 @@ Examples: "([]){}" → true, "([)]" → false
 Before coding, explain what makes the second string invalid even though
 the counts of opening and closing brackets match.
 
+Example 1
+Input: s = "([)]"
+Output: false
+The round bracket closes while the square bracket is still open. The most recently opened bracket must close first.
+
+Example 2
+Input: s = "([]){}"
+Output: true
+The inner square brackets close before the outer parentheses, and the curly brackets form a separate pair.
+
 https://leetcode.com/problems/valid-parentheses/

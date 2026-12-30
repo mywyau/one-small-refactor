@@ -3,4 +3,9 @@ Time Based Key Value Store (#981)
 Store timestamped values and retrieve the last value at or before a query
 time, defaulting to an empty string. Set timestamps increase.
 
+Example 1
+Input: set("mode", "on", 2), set("mode", "off", 7), get("mode", 6), get("mode", 1)
+Output: "on", ""
+The lookup at time 6 can use the value at time 2. There was no value at or before time 1.
+
 https://leetcode.com/problems/time-based-key-value-store/

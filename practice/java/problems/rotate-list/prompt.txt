@@ -2,4 +2,9 @@ Rotate List (#61)
 
 Rotate a linked list to the right by k positions. k may be zero or larger than the list. Preserve the nodes and return the new head.
 
+Example 1
+Input: list = 1 → 2 → 3 → 4, k = 5
+Output: 4 → 1 → 2 → 3
+One full rotation uses four moves and restores the list. One more move brings 4 to the front.
+
 https://leetcode.com/problems/rotate-list/

@@ -8,3 +8,8 @@ finish, return 0.
 
 For links [[0, 1], [0, 2], [1, 2], [1, 3], [2, 3]], there are
 3 routes from 0 to 3. A route counts by its sequence of tasks.
+
+Example 1
+Input: tasks = 4, links = [[0, 1], [0, 2], [1, 3], [2, 3]], start = 0, finish = 3
+Output: 2
+The routes go through task 1 or task 2 on the way to task 3.

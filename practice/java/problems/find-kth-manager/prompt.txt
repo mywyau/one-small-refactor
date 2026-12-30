@@ -8,3 +8,8 @@ k is between 0 and 1,000,000,000. Employee IDs are zero-based.
 
 With parents [2, 0, -1, 1], query [3, 2] returns 0 because the chain
 from employee 3 starts 3 → 1 → 0.
+
+Example 1
+Input: parents = [2, 0, -1, 1], queries = [[3, 0], [3, 2], [3, 4]]
+Output: [3, 0, -1]
+The chain is 3 → 1 → 0 → 2. Zero levels keeps employee 3, and four levels goes beyond the root.

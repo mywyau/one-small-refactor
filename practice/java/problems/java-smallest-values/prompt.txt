@@ -5,3 +5,8 @@ order. Keep repeated values. If k exceeds the array length, return every entry
 in ascending order. k is nonnegative.
 
 smallest([5, -1, 3, -1], 3) returns [-1, -1, 3].
+
+Example 1
+Input: values = [7, 2, 2], k = 5
+Output: [2, 2, 7]
+There are fewer than five entries, so return all of them in order and keep the duplicates.

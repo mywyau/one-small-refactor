@@ -3,4 +3,9 @@ Surrounded Regions (#130)
 Flip each region of O cells fully surrounded by X to X in place. Edge-
 connected O cells survive.
 
+Example 1
+Input: board = [["X", "X", "X"], ["X", "O", "X"], ["X", "X", "O"]]
+Output: board after the call = [["X", "X", "X"], ["X", "X", "X"], ["X", "X", "O"]]
+Flip the enclosed center O. The bottom-right O touches an edge and survives.
+
 https://leetcode.com/problems/surrounded-regions/

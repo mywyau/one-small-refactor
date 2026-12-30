@@ -3,4 +3,9 @@ Design Twitter (#355)
 Implement posting, following and unfollowing. Return up to ten most recent
 tweet IDs from the user and their current followees, newest first.
 
+Example 1
+Input: postTweet(1, 11), postTweet(2, 22), follow(1, 2), getNewsFeed(1), unfollow(1, 2), getNewsFeed(1)
+Output: [22, 11], then [11]
+The first feed includes user 2's newer tweet. After unfollowing 2, user 1 sees only their own tweet.
+
 https://leetcode.com/problems/design-twitter/

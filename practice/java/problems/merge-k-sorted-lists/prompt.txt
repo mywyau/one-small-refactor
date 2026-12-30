@@ -2,4 +2,9 @@ Merge K Sorted Lists (#23)
 
 Combine k sorted linked lists into a single sorted list.
 
+Example 1
+Input: lists = [1 → 4, 2 → 3, empty]
+Output: 1 → 2 → 3 → 4
+Empty lists contribute no nodes. Keep the combined result in ascending order.
+
 https://leetcode.com/problems/merge-k-sorted-lists/

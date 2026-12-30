@@ -2,4 +2,9 @@ Minimum Absolute Difference in BST (#530)
 
 Find the smallest absolute difference between the values of any two distinct nodes in a binary search tree. The tree contains at least two nodes.
 
+Example 1
+Input: root = [8, 3, 10, 1, 6, null, 14]
+Output: 2
+The pair 8 and 10 differs by 2, as does 1 and 3. No two values differ by less.
+
 https://leetcode.com/problems/minimum-absolute-difference-in-bst/

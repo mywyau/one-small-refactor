@@ -4,3 +4,8 @@ Use an indexed for loop to return the zero-based positions of all "serve"
 events in arrival order. Return an empty list if there are none.
 
 servePositions(["Jo", "serve", "serve", "Li"]) returns [1, 2].
+
+Example 1
+Input: events = ["Jo", "serve", "Li", "serve"]
+Output: [1, 3]
+Return the zero-based positions of the events in order.

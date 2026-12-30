@@ -1,3 +1,8 @@
 Clone Graph
 
 Return a deep copy of a connected graph including all neighbor links, or nil for empty input. The supplied GraphNode type has Val and Neighbors fields.
+
+Example 1
+Input: graph = 1—2—3, starting node = 2
+Output: a new node 2 connected to new nodes 1 and 3
+Because the graph is undirected, the cloned endpoints also link back to the cloned node 2.

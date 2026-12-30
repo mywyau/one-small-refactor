@@ -2,4 +2,9 @@ Isomorphic Strings (#205)
 
 Decide whether s can be changed into t by consistently replacing characters. Two different source characters cannot become the same target character. Inputs contain ASCII characters.
 
+Example 1
+Input: s = "ab", t = "cc"
+Output: false
+Mapping both a and b to c would violate the one-to-one rule.
+
 https://leetcode.com/problems/isomorphic-strings/

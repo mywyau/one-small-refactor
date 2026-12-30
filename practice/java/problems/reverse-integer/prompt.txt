@@ -3,4 +3,9 @@ Reverse Integer (#7)
 Reverse the decimal digits of a signed 32-bit integer and return zero on
 overflow. Work within signed 32-bit arithmetic.
 
+Example 1
+Input: x = -120
+Output: -21
+Reverse the digits of 120 to get 021, then keep the negative sign.
+
 https://leetcode.com/problems/reverse-integer/

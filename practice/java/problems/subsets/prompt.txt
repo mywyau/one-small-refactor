@@ -2,4 +2,9 @@ Subsets (#78)
 
 Return the power set of distinct integers, including the empty subset.
 
+Example 1
+Input: nums = [2, 5]
+Output: [[], [2], [5], [2, 5]]
+Every value can be left out or included, so there are four subsets.
+
 https://leetcode.com/problems/subsets/

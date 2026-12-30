@@ -3,4 +3,9 @@ Longest Repeating Character Replacement (#424)
 In an uppercase string, find the longest substring that can become one
 repeated letter with at most k replacements.
 
+Example 1
+Input: s = "AABBC", k = 2
+Output: 4
+Change both B characters in "AABB" to A. Turning the full string into one letter would require at least three replacements.
+
 https://leetcode.com/problems/longest-repeating-character-replacement/

@@ -7,3 +7,8 @@ a taken seat or a position outside the chart.
 Indices start at 0. Rows can have different lengths or be empty. Each row
 is a char array. With rows ['O', 'X'] and ['O'], position (1, 0) is open,
 position (0, 1) is taken, and position (1, 1) is outside the chart.
+
+Example 1
+Input: seats = [["O", "X"], ["O"]], row = 1, column = 1
+Output: false
+Row 1 exists, but it has only one seat at column 0.

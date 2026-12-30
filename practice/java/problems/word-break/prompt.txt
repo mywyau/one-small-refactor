@@ -1,5 +1,10 @@
 Word Break (#139)
 
-Decide whether s can be split into dictionary words. Words may be reused.
+Return true if you can split the whole string s into consecutive dictionary words. You may reuse a dictionary word in different positions.
+
+Example 1
+Input: s = "catcatnap", wordDict = ["cat", "nap"]
+Output: true
+Split the string into "cat", "cat", and "nap". A dictionary word can be used more than once.
 
 https://leetcode.com/problems/word-break/

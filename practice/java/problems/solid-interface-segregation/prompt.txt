@@ -14,3 +14,8 @@ usable at both desks, along with any device that implements the one
 interface a desk needs. Keep the current receipt and scan text.
 
 What would a new scan-only device need to implement to work at ArchiveDesk?
+
+Example 1
+Input: archive receives a scan-only device whose scan method returns "Scanned invoice"
+Output: "Scanned invoice"
+The archive can use a device that implements its scan operation alone.

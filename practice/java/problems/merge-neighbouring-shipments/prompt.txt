@@ -8,3 +8,8 @@ shipments. There are at most 150 shipments, each weighing 1 to 1,000.
 
 For [4, 3, 2, 6], merge 3 and 2, then 4 and 5, then 9 and 6. The
 costs 5, 9, and 15 total 29, which is optimal.
+
+Example 1
+Input: weights = [5, 2, 3]
+Output: 15
+Merge the last two shipments for 5, then merge the two weights of 5 for 10 more.

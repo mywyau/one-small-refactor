@@ -3,4 +3,9 @@ Palindromic Substrings (#647)
 Count palindromic substrings. Equal text at different positions counts
 separately.
 
+Example 1
+Input: s = "aba"
+Output: 4
+The three individual characters and the full string "aba" are palindromes.
+
 https://leetcode.com/problems/palindromic-substrings/

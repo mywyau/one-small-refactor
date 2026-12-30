@@ -1,5 +1,10 @@
 Rotate Image (#48)
 
-Rotate a square matrix 90 degrees clockwise in place.
+Rotate the square matrix one quarter turn clockwise. Modify the original matrix in place.
+
+Example 1
+Input: matrix = [[1, 2], [3, 4]]
+Output: matrix after the call = [[3, 1], [4, 2]]
+The top-left 1 moves to the top-right corner after a clockwise quarter turn.
 
 https://leetcode.com/problems/rotate-image/

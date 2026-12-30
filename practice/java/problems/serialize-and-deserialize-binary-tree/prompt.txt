@@ -3,4 +3,9 @@ Serialize And Deserialize Binary Tree (#297)
 Design a reversible string representation for arbitrary binary trees,
 including missing children.
 
+Example 1
+Input: root = [2, null, 5, 4]
+Output: deserialize(serialize(root)) = [2, null, 5, 4]
+The encoded string is up to you. Decoding must put 5 on the right and 4 on its left.
+
 https://leetcode.com/problems/serialize-and-deserialize-binary-tree/

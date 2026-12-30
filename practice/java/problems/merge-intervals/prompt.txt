@@ -3,4 +3,9 @@ Merge Intervals (#56)
 Merge overlapping closed intervals. Return all resulting ranges; touching
 endpoints overlap.
 
+Example 1
+Input: intervals = [[5, 7], [1, 3], [3, 4]]
+Output: [[1, 4], [5, 7]]
+The closed intervals ending and starting at 3 merge. The interval beginning at 5 stays separate.
+
 https://leetcode.com/problems/merge-intervals/

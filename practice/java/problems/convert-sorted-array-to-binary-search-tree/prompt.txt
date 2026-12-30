@@ -2,4 +2,9 @@ Convert Sorted Array to Binary Search Tree (#108)
 
 Build a height-balanced binary search tree from an ascending array of distinct integers. Each node's two subtree heights may differ by at most one. Several valid shapes can exist.
 
+Example 1
+Input: nums = [1, 2, 3, 4, 5]
+Output: one valid tree in level order = [3, 2, 5, 1, null, 4]
+Its inorder traversal gives the input order, and the subtree heights differ by at most one at every node.
+
 https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/

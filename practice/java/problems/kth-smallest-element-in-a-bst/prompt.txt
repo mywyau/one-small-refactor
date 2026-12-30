@@ -3,4 +3,9 @@ Kth Smallest Element In a Bst (#230)
 Return the kth smallest value in a binary search tree with distinct keys,
 counting from one.
 
+Example 1
+Input: root = [5, 3, 7, 1, 4], k = 3
+Output: 4
+The values in ascending order are 1, 3, 4, 5, and 7.
+
 https://leetcode.com/problems/kth-smallest-element-in-a-bst/

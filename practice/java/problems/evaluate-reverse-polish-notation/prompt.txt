@@ -3,4 +3,9 @@ Evaluate Reverse Polish Notation (#150)
 Evaluate a valid postfix integer expression using +, -, *, and /. Integer
 division truncates toward zero.
 
+Example 1
+Input: tokens = ["8", "3", "-", "2", "*"]
+Output: 10
+Subtract 3 from 8, then multiply the result by 2. In postfix notation, an operator acts on the preceding operands.
+
 https://leetcode.com/problems/evaluate-reverse-polish-notation/

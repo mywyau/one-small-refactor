@@ -2,4 +2,9 @@ Same Tree (#100)
 
 Check whether two trees have identical values and structure.
 
+Example 1
+Input: first = [2, 1, null], second = [2, null, 1]
+Output: false
+Both trees have values 2 and 1, but the child is on a different side.
+
 https://leetcode.com/problems/same-tree/

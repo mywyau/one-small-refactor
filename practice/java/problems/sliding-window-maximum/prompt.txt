@@ -1,5 +1,10 @@
 Sliding Window Maximum (#239)
 
-Report the maximum for each consecutive window of k entries.
+Move a window of k consecutive entries across nums one position at a time, starting at index 0. Return the maximum value in each window, in that order.
+
+Example 1
+Input: nums = [4, 1, 3, 2, 5], k = 3
+Output: [4, 3, 5]
+The consecutive windows are [4, 1, 3], [1, 3, 2], and [3, 2, 5].
 
 https://leetcode.com/problems/sliding-window-maximum/

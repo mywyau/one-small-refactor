@@ -1,5 +1,10 @@
 Linked List Cycle (#141)
 
-Decide whether following next pointers eventually revisits a node.
+Return true if following next from head reaches the same node twice. If the chain reaches an empty next pointer, return false.
+
+Example 1
+Input: next links = 4 → 8 → 1 → the node containing 8
+Output: true
+Following next pointers visits the same 8 node again. Equal values alone do not indicate a cycle.
 
 https://leetcode.com/problems/linked-list-cycle/

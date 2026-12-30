@@ -7,3 +7,8 @@ in its group. A location on its own counts as a group.
 
 For roads [[0, 1], [1, 0], [1, 2]] and 3 locations, return 2.
 Locations 0 and 1 can reach each other, while location 2 cannot return.
+
+Example 1
+Input: locations = 4, roads = [[0, 1], [1, 0], [1, 2], [2, 3]]
+Output: 3
+Locations 0 and 1 reach each other. Locations 2 and 3 are each in their own group.

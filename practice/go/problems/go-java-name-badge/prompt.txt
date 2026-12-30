@@ -3,3 +3,8 @@ Introduce yourself with a name badge
 Implement NewNameBadge(name) to store the name and Greeting() to return "Hi, I'm " followed by that name. Creating another badge leaves the first one unchanged.
 
 NewNameBadge("Jo").Greeting() returns "Hi, I'm Jo".
+
+Example 1
+Input: create badges for "Jo" and "Li", then read both greetings
+Output: "Hi, I'm Jo", "Hi, I'm Li"
+Each badge reads the name stored on its own instance.

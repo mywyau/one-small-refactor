@@ -1,6 +1,10 @@
 Valid Anagram (#242)
 
-Decide whether two lowercase strings contain the same letters with the same
-multiplicities.
+Given two lowercase strings, return true if you can rearrange the letters of the first to get the second. Each letter must appear the same number of times in both strings.
+
+Example 1
+Input: s = "pool", t = "loop"
+Output: true
+Both strings use two o characters, one p, and one l.
 
 https://leetcode.com/problems/valid-anagram/

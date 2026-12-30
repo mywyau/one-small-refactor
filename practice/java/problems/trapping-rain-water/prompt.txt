@@ -1,5 +1,10 @@
 Trapping Rain Water (#42)
 
-Return the total rainwater trapped above unit-width columns after rainfall.
+Each entry is the height of a column one unit wide. After rainfall, water above a column is limited by the shorter retaining wall on either side. Return the total number of units of water trapped.
+
+Example 1
+Input: heights = [3, 0, 2, 0, 4]
+Output: 7
+The interior columns hold 3, 1, and 3 units of water respectively.
 
 https://leetcode.com/problems/trapping-rain-water/

@@ -3,3 +3,8 @@ Recover from a specific Future failure
 Implement displayName(profile, fallback). Return the profile name unchanged when profile succeeds. If profile fails with MissingProfile, invoke the asynchronous fallback exactly once and return its result. Let other failures propagate unchanged.
 
 The fallback also returns a Future. If it fails, propagate its original failure.
+
+Example 1
+Input: profile fails with MissingProfile, fallback succeeds with "Guest"
+Output: Future succeeds with "Guest"
+Call the fallback once for this specific failure and use the fallback's result.

@@ -3,4 +3,9 @@ Interleaving String (#97)
 Check whether s3 merges all characters of s1 and s2 while preserving order
 within each source string.
 
+Example 1
+Input: s1 = "ab", s2 = "cd", s3 = "acbd"
+Output: true
+The a and b appear in their original order, as do c and d.
+
 https://leetcode.com/problems/interleaving-string/

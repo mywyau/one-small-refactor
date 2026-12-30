@@ -3,3 +3,8 @@ Look up a price with Option
 Implement Solution.priceFor(orderId, productsByOrder, pricesByProduct). First look up the order's product ID, then look up the product's price in cents. Return Some(price) when both lookups succeed, or None when either is missing.
 
 A price of zero is valid. Use Option to carry missing values through the two lookups.
+
+Example 1
+Input: orderId = "A", productsByOrder = {"A": "sample"}, pricesByProduct = {"sample": 0}
+Output: Some(0)
+Both lookups succeed. A price of zero is a present value.

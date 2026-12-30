@@ -3,4 +3,9 @@ House Robber II (#213)
 Maximize money from nonadjacent houses arranged in a circle. The first and
 last houses are neighbors if there is more than one house.
 
+Example 1
+Input: nums = [6, 2, 6]
+Output: 6
+The first and last houses are adjacent in a circle. Either can be chosen by itself.
+
 https://leetcode.com/problems/house-robber-ii/

@@ -3,4 +3,9 @@ Multiply Strings (#43)
 Multiply two nonnegative decimal strings and return the product in decimal.
 Use digit arithmetic without parsing the entire strings into numeric types.
 
+Example 1
+Input: num1 = "123", num2 = "4"
+Output: "492"
+The result is returned as decimal text.
+
 https://leetcode.com/problems/multiply-strings/

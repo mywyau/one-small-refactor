@@ -2,4 +2,9 @@ Find Median From Data Stream (#295)
 
 Support adding integers and querying the median of the nonempty stream.
 
+Example 1
+Input: addNum(1), addNum(7), findMedian(), addNum(4), findMedian()
+Output: 4.0, 4.0
+With two values, average 1 and 7. With three values, use the middle value of [1, 4, 7].
+
 https://leetcode.com/problems/find-median-from-data-stream/

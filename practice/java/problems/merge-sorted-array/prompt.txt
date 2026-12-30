@@ -11,4 +11,9 @@ reserved slots, since zero can also be a real value.
 
 Aim for O(m + n) time and O(1) extra space.
 
+Example 1
+Input: nums1 = [0, 3, 0, 0], m = 2, nums2 = [-2, 4], n = 2
+Output: nums1 after the call = [-2, 0, 3, 4]
+The leading zero is a real value because it is in the first m positions. The two trailing slots are reserved.
+
 https://leetcode.com/problems/merge-sorted-array/

@@ -2,4 +2,9 @@ Combinations (#77)
 
 Return every group of k distinct integers drawn from 1 through n. The order of the groups does not matter. Each group should list its values in increasing order.
 
+Example 1
+Input: n = 3, k = 2
+Output: [[1, 2], [1, 3], [2, 3]]
+Choose any two distinct values. Values are increasing within each group.
+
 https://leetcode.com/problems/combinations/

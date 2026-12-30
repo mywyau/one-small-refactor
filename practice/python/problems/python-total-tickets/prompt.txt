@@ -5,3 +5,8 @@ Implement total_tickets(daily_sales). The list contains the number of tickets so
 Example: [2, 0, 5] → 7
 
 Try keeping a running total with a for loop.
+
+Example 1
+Input: dailySales = [1800000000, 1700000000]
+Output: 3500000000
+Each entry fits in a signed 32-bit integer, but the total needs a wider type.

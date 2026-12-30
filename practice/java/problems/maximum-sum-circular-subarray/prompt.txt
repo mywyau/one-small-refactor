@@ -2,4 +2,9 @@ Maximum Sum Circular Subarray (#918)
 
 Find the largest sum of a nonempty contiguous segment in a circular array. The segment may wrap from the last entry to the first, using each position at most once.
 
+Example 1
+Input: nums = [5, -4, 6]
+Output: 11
+Start at the last position and wrap to the first, taking [6, 5].
+
 https://leetcode.com/problems/maximum-sum-circular-subarray/

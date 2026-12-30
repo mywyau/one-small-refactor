@@ -3,4 +3,9 @@ Daily Temperatures (#739)
 For each day return how many days pass before a strictly warmer day, or zero
 if none follows.
 
+Example 1
+Input: temperatures = [70, 70, 72, 69]
+Output: [2, 1, 0, 0]
+An equal temperature does not count. The first two days both wait for the 72-degree day.
+
 https://leetcode.com/problems/daily-temperatures/

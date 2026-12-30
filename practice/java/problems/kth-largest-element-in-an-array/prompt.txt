@@ -2,4 +2,9 @@ Kth Largest Element In An Array (#215)
 
 Find the kth largest entry counting repeated values separately.
 
+Example 1
+Input: nums = [8, 4, 8, 2], k = 2
+Output: 8
+The two largest positions both contain 8. Count duplicate values separately.
+
 https://leetcode.com/problems/kth-largest-element-in-an-array/

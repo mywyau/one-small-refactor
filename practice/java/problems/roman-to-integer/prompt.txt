@@ -2,4 +2,9 @@ Roman to Integer (#13)
 
 Convert a valid Roman numeral into an integer. A symbol before a larger one is subtracted, as in IV and XC. All other symbols are added.
 
+Example 1
+Input: s = "XLII"
+Output: 42
+XL contributes 40 and the two I symbols contribute 2.
+
 https://leetcode.com/problems/roman-to-integer/

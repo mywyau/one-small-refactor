@@ -3,4 +3,9 @@ Longest Substring Without Repeating Characters (#3)
 Return the length of the longest contiguous substring with no repeated
 character.
 
+Example 1
+Input: s = "abba"
+Output: 2
+Both "ab" and "ba" have length 2 and contain no repeated character. The full string repeats b.
+
 https://leetcode.com/problems/longest-substring-without-repeating-characters/

@@ -3,3 +3,8 @@ Model delivery states with an enum
 Implement nextStep(state). Each DeliveryState is one of four cases. AwaitingDispatch returns "Pack order". InTransit carries a tracking code and returns "Track " followed by the code. Delivered returns "No action". Returned carries a reason and returns "Review " followed by the reason.
 
 Use an exhaustive match over the enum.
+
+Example 1
+Input: state = InTransit("GB42")
+Output: "Track GB42"
+Use the tracking code carried by the InTransit case.

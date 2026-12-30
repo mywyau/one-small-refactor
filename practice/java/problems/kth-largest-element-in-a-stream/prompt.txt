@@ -3,4 +3,9 @@ Kth Largest Element In a Stream (#703)
 Track the kth largest value including duplicates after each insertion. Each
 query has at least k values available.
 
+Example 1
+Input: k = 2, initial = [4, 1], add(5), add(5)
+Output: 4, 5
+After the first insertion the two largest are 5 and 4. After the second insertion both largest values are 5.
+
 https://leetcode.com/problems/kth-largest-element-in-a-stream/

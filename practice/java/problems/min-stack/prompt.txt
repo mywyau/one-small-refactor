@@ -3,4 +3,9 @@ Min Stack (#155)
 Build a stack with push, pop, top, and minimum lookup, each in constant time.
 Queries and pops use a nonempty stack.
 
+Example 1
+Input: push(5), push(2), push(2), pop(), getMin(), top()
+Output: getMin() = 2, top() = 2
+Popping one copy of the minimum leaves the other copy on the stack.
+
 https://leetcode.com/problems/min-stack/

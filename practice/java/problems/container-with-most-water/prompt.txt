@@ -3,4 +3,9 @@ Container With Most Water (#11)
 Choose two vertical lines to hold the most water. Capacity is their index
 distance times the shorter height.
 
+Example 1
+Input: heights = [3, 1, 4, 2]
+Output: 6
+The lines at indices 0 and 2 are two units apart, and the shorter line is height 3.
+
 https://leetcode.com/problems/container-with-most-water/

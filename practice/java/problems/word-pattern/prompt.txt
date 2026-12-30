@@ -2,4 +2,9 @@ Word Pattern (#290)
 
 Decide whether the letters of pattern correspond one-to-one with the space-separated words in s. Each pattern letter must map consistently to a word, and distinct letters require distinct words.
 
+Example 1
+Input: pattern = "abba", s = "dog cat cat dog"
+Output: true
+Map a to dog and b to cat. Each occurrence agrees with that mapping.
+
 https://leetcode.com/problems/word-pattern/

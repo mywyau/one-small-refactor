@@ -9,3 +9,8 @@ are between -1,000,000 and 1,000,000.
 For readings [-4, -2, -9], operations [[1, 0, 2], [0, 1, -11],
 [1, 0, 2]] return [-2, -4]. Build a segment tree to handle updates and
 queries in logarithmic time each.
+
+Example 1
+Input: readings = [-3, -7, 2], operations = [[1, 1, 2], [0, 2, -9], [1, 1, 2]]
+Output: [2, -7]
+After replacing the reading at index 2, the query over indices 1 and 2 finds -7 as its new maximum.

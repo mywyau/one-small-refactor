@@ -5,3 +5,8 @@ skip each "serve" event and break when you see "close". All other strings
 are customer names. Keep repeated names in arrival order.
 
 arrivingNames(["Jo", "serve", "Li", "close", "Sam"]) returns ["Jo", "Li"].
+
+Example 1
+Input: events = ["serve", "Jo", "close", "Li"]
+Output: ["Jo"]
+Skip "serve" and stop at the first "close". Li arrives after it.

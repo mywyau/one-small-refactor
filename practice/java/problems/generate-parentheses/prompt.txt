@@ -2,4 +2,9 @@ Generate Parentheses (#22)
 
 Produce every well-formed arrangement of n pairs of parentheses once.
 
+Example 1
+Input: n = 2
+Output: ["(())", "()()"]
+There are two valid ways to arrange two pairs. A prefix may never close more pairs than it has opened.
+
 https://leetcode.com/problems/generate-parentheses/

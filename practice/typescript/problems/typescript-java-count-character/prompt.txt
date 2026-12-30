@@ -3,3 +3,8 @@ Count one character
 Return the count of occurrences of target in text. Treat uppercase and lowercase separately. An empty string has zero matches.
 
 countCharacter("banana", "a") returns 3.
+
+Example 1
+Input: text = "Balloon", target = "l"
+Output: 2
+The lowercase letter l appears twice.

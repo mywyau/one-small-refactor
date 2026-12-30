@@ -4,4 +4,9 @@ Build a set that supports inserting an integer, removing an integer, and returni
 
 Aim for average O(1) time for each operation. For example, inserting 7 twice returns true and then false. If 7 is the only member, a random draw returns 7.
 
+Example 1
+Input: insert(8), insert(8), insert(3), remove(8), getRandom()
+Output: true, false, true, true, 3
+The second insertion of 8 changes nothing. After removing 8, every random draw must return 3.
+
 https://leetcode.com/problems/insert-delete-getrandom-o1/

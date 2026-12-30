@@ -2,4 +2,9 @@ Sqrt(x) (#69)
 
 Return the nonnegative integer square root of x rounded down. x is a nonnegative 32-bit signed integer. Avoid built-in square-root and exponentiation functions.
 
+Example 1
+Input: x = 15
+Output: 3
+3 squared is 9 and 4 squared is 16. Return the largest whole number whose square does not exceed 15.
+
 https://leetcode.com/problems/sqrtx/

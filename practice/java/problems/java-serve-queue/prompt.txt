@@ -7,3 +7,8 @@ Return the names of the customers who were served, in order.
 
 serve(["Jo", "Li", "serve", "Sam", "serve"]) returns ["Jo", "Li"]. Sam is
 still waiting.
+
+Example 1
+Input: events = ["serve", "Jo", "Li", "serve", "serve"]
+Output: ["Jo", "Li"]
+Ignore a serve while nobody is waiting. After that, serve customers in arrival order.

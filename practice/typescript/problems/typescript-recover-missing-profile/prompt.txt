@@ -3,3 +3,8 @@ Recover from a missing profile
 Implement displayName(store, userId). Ask the supplied ProfileStore for the user’s display name exactly once and return it unchanged if the lookup succeeds.
 
 A missing profile throws ProfileNotFoundError. Return "Guest" in that case. Let the caller receive any other failure as the original thrown value.
+
+Example 1
+Input: userId = "u42", and the store reports that profile as missing
+Output: "Guest"
+Return the fallback for a missing profile. An unrelated store failure should reach the caller.

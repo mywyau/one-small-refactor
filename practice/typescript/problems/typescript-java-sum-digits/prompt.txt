@@ -3,3 +3,8 @@ Use a while loop
 Return the sum of the decimal digits of a nonnegative integer. Use a while loop and return zero for an input of zero.
 
 sumDigits(4027) returns 13.
+
+Example 1
+Input: number = 907
+Output: 16
+The digits are 9, 0, and 7. Include zero as a digit with contribution 0.

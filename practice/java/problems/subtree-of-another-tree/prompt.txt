@@ -3,4 +3,9 @@ Subtree of Another Tree (#572)
 Decide whether a node of root heads a subtree identical to the nonempty
 subRoot.
 
+Example 1
+Input: root = [8, 4, 9, 2, 6], subRoot = [4, 2, 6]
+Output: true
+The subtree rooted at 4 has the same values and left/right structure as subRoot.
+
 https://leetcode.com/problems/subtree-of-another-tree/

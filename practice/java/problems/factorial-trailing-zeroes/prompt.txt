@@ -2,4 +2,9 @@ Factorial Trailing Zeroes (#172)
 
 Return the number of zeros at the end of n factorial in decimal. n is nonnegative. Find the count without computing the factorial.
 
+Example 1
+Input: n = 10
+Output: 2
+The factors 5 and 10 supply two factors of 5. The factorial has enough factors of 2 to pair with both.
+
 https://leetcode.com/problems/factorial-trailing-zeroes/

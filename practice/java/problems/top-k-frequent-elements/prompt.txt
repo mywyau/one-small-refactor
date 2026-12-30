@@ -3,4 +3,9 @@ Top K Frequent Elements (#347)
 Return the k distinct values with highest frequencies in any order. The
 winning set is unique.
 
+Example 1
+Input: nums = [7, 7, 4, 3, 4, 7], k = 2
+Output: [7, 4]
+The counts are 3 for 7, 2 for 4, and 1 for 3. Either order of the two most frequent values is valid.
+
 https://leetcode.com/problems/top-k-frequent-elements/

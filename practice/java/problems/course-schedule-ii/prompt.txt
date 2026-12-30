@@ -3,4 +3,9 @@ Course Schedule II (#210)
 Return any ordering of all courses satisfying pairs [course, prerequisite], or
 an empty array if impossible.
 
+Example 1
+Input: numCourses = 3, prerequisites = [[1, 0], [2, 1]]
+Output: [0, 1, 2]
+Take 0 before 1 and 1 before 2. Return a full ordering of the courses.
+
 https://leetcode.com/problems/course-schedule-ii/

@@ -2,4 +2,9 @@ Basic Calculator (#224)
 
 Evaluate a valid expression containing nonnegative integer literals, plus and minus signs, parentheses, and spaces. A minus can also be unary, as in -(2 + 3). Process the expression directly without a built-in evaluator.
 
+Example 1
+Input: s = "-(2 + 3) + 9"
+Output: 4
+Evaluate the parentheses to get 5, negate that value, and then add 9.
+
 https://leetcode.com/problems/basic-calculator/

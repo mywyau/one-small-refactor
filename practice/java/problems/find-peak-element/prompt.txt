@@ -2,4 +2,9 @@ Find Peak Element (#162)
 
 Return the index of any element that is greater than its neighbours. Each end has an imaginary neighbour smaller than any real element. The array is nonempty and adjacent values differ. Aim for logarithmic time.
 
+Example 1
+Input: nums = [1, 4, 2, 5, 3]
+Output: 1 or 3
+The values 4 and 5 each exceed both their neighbours. Either peak index is valid.
+
 https://leetcode.com/problems/find-peak-element/

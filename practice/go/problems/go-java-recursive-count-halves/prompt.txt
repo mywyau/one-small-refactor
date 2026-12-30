@@ -1,3 +1,8 @@
 Count matches by splitting a slice
 
 Implement count(numbers, target) using divide-and-conquer recursion. Split any range of at least two values in half. Count the matches in each half and add the results. An empty range has zero matches.
+
+Example 1
+Input: numbers = [9, 2, 2, 4, 2, 7], target = 2
+Output: 3
+The first half has two matches and the second half has one. Add those counts.

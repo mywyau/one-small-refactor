@@ -2,4 +2,9 @@ Contains Duplicate II (#219)
 
 Return whether two equal values in nums occur at distinct indices no more than k positions apart.
 
+Example 1
+Input: nums = [4, 2, 3, 4], k = 2
+Output: false
+The two copies of 4 are three positions apart, which exceeds k.
+
 https://leetcode.com/problems/contains-duplicate-ii/

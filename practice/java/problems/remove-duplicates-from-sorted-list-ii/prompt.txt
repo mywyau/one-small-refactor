@@ -2,4 +2,9 @@ Remove Duplicates from Sorted List II (#82)
 
 Given a sorted linked list, remove every value that occurs more than once. Return the head of the list of values that originally appeared exactly once.
 
+Example 1
+Input: list = 1 → 1 → 2 → 3 → 3 → 4
+Output: 2 → 4
+Remove both copies of 1 and both copies of 3. Keep only values that occurred once.
+
 https://leetcode.com/problems/remove-duplicates-from-sorted-list-ii/

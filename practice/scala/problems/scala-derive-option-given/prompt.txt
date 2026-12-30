@@ -3,3 +3,8 @@ Derive a given instance for Option
 Complete the given Label[Option[A]]. When it receives Some(value), delegate to the Label[A] in scope. When it receives None, return "(missing)".
 
 The same rule should work for different element types and for nested Options.
+
+Example 1
+Input: Label[Int] renders 7 as "id=7"; values = Some(7), None
+Output: "id=7", "(missing)"
+For Some, reuse the element label. None has its own fixed text.

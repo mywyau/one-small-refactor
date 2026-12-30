@@ -2,4 +2,9 @@ Sum Root to Leaf Numbers (#129)
 
 Each binary tree node contains a digit. A path from root to leaf represents the number formed by those digits in order. Return the sum of all such numbers.
 
+Example 1
+Input: root = [1, 2, 3]
+Output: 25
+The two root-to-leaf paths form 12 and 13. Their sum is 25.
+
 https://leetcode.com/problems/sum-root-to-leaf-numbers/

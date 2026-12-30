@@ -5,3 +5,8 @@ You have a supply of blocks. The first row of a staircase uses one block, the se
 Use a while loop. In Go, use a for loop with only a condition. You have between 0 and 10,000 blocks.
 
 With 8 blocks you can complete 3 rows. They use 1, 2, and 3 blocks. The 2 remaining blocks are too few for row 4.
+
+Example 1
+Input: blocks = 9
+Output: 3
+The first three rows use six blocks. Only three blocks remain, and row four needs four.

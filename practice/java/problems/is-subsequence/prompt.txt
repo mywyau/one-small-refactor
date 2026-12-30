@@ -2,4 +2,9 @@ Is Subsequence (#392)
 
 Decide whether you can obtain s from t by deleting characters while leaving the remaining characters in order. The empty string is a subsequence of any string.
 
+Example 1
+Input: s = "ace", t = "abcde"
+Output: true
+Delete b and d, leaving a, c, and e in their original order.
+
 https://leetcode.com/problems/is-subsequence/

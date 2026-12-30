@@ -3,3 +3,8 @@ Copy a sequence of integers
 Implement to_array(numbers). Build and return a new list with the same integers in the same order. Keep duplicates and leave the input intact. Return an empty list for an empty input.
 
 For [4, -2, 4], return [4, -2, 4]. Practise copying with an indexed loop.
+
+Example 1
+Input: numbers = [8, -1, 8]
+Output: [8, -1, 8]
+The result is a new array with the same entries. Leave the input list intact.

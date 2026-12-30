@@ -3,3 +3,8 @@ Count one character
 Implement countCharacter(text, target). Count occurrences of the target ASCII byte in text. Uppercase and lowercase are distinct.
 
 countCharacter("banana", 'a') returns 3.
+
+Example 1
+Input: text = "Balloon", target = "l"
+Output: 2
+The lowercase letter l appears twice.

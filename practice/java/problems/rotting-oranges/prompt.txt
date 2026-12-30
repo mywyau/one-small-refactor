@@ -3,4 +3,9 @@ Rotting Oranges (#994)
 Each minute rotten oranges (2) rot adjacent fresh oranges (1). Empty cells are
 0. Return minutes until no fresh orange remains, or -1 if impossible.
 
+Example 1
+Input: grid = [[2, 1, 1], [0, 0, 1]]
+Output: 3
+The rot spreads through the top row in two minutes, then down to the last orange in minute 3.
+
 https://leetcode.com/problems/rotting-oranges/

@@ -8,3 +8,8 @@ are zero or one stations. Candidate cables may share endpoints, and
 the minimum total fits in a signed integer.
 
 For 3 stations and cables [[0, 1, 4], [1, 2, 2], [0, 2, 9]], return 6.
+
+Example 1
+Input: stationCount = 3, cables = [[0, 1, 5], [1, 2, 2], [0, 2, 4]]
+Output: 6
+Pick the cables costing 2 and 4. Together they connect all three stations.

@@ -5,3 +5,8 @@ Liskov Substitution. A caller using ReadingProgress should be able to use Chapte
 Bookmark.open calls goToPage. Accept any page from 1 through the page count. Throw RangeError for a page outside that range and leave the current page unchanged.
 
 Fix ChapterProgress so a bookmark on page 16 opens in a 30-page book with chapter starts [1, 11, 21]. Keep goToChapter working, with one-based chapter numbers, and leave Bookmark.open unchanged.
+
+Example 1
+Input: 30-page book, chapter starts [1, 11, 21], open bookmark at page 16 using ChapterProgress
+Output: current page = 16
+Page 16 is valid even though it is in the middle of a chapter.

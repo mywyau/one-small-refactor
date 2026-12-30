@@ -3,4 +3,14 @@ Encode and Decode Strings (#271)
 Encode a list of strings as one string and recover the exact list. Strings can
 be empty or contain delimiters.
 
+Example 1
+Input: strings = ["", "a:b", "hi"]
+Output: decoded list = ["", "a:b", "hi"]
+Your encoded string can use any reversible format. The round trip must preserve the empty string and the colon.
+
+Example 2
+Input: strings = []
+Output: decoded list = []
+Keep an empty list distinct from a list containing one empty string.
+
 https://leetcode.com/problems/encode-and-decode-strings/

@@ -3,4 +3,9 @@ Maximum Depth of Binary Tree (#104)
 Return the longest root-to-leaf path measured in nodes. An empty tree has
 depth zero.
 
+Example 1
+Input: root = [8, 4, 9, null, 5]
+Output: 3
+The longest root-to-leaf path is 8 → 4 → 5. Count its three nodes.
+
 https://leetcode.com/problems/maximum-depth-of-binary-tree/

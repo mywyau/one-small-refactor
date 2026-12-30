@@ -1,5 +1,10 @@
 Balanced Binary Tree (#110)
 
-Check that subtree heights differ by at most one at every node.
+Return true if every node's left and right subtree heights differ by at most one. A subtree's height is the number of nodes on its longest path toward a leaf. An empty subtree has height zero.
+
+Example 1
+Input: root = [1, 2, null, 3]
+Output: false
+The root has a left subtree of height 2 and an empty right subtree.
 
 https://leetcode.com/problems/balanced-binary-tree/

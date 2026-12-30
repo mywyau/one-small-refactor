@@ -3,4 +3,9 @@ Decode Ways (#91)
 Count ways to decode digits using codes 1 through 26. A code cannot start with
 zero.
 
+Example 1
+Input: s = "2101"
+Output: 1
+The split 2, 10, 1 is valid. Splits that leave 0 on its own or start a code with 0 are invalid.
+
 https://leetcode.com/problems/decode-ways/

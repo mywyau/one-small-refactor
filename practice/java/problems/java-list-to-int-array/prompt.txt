@@ -8,3 +8,8 @@ toArray([4, -2, 4]) returns [4, -2, 4].
 
 Use an indexed loop and leave the list intact. Practise using size() and
 get(i) on the input list and length and [i] on the output array.
+
+Example 1
+Input: numbers = [8, -1, 8]
+Output: [8, -1, 8]
+The result is a new array with the same entries. Leave the input list intact.

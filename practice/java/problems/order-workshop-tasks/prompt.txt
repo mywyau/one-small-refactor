@@ -7,3 +7,8 @@ an empty array if a cycle prevents a complete schedule.
 
 For 4 tasks and pairs [[0, 1], [1, 3]], return [2, 3, 1, 0]. At the
 start only tasks 2 and 3 are ready.
+
+Example 1
+Input: tasks = 4, prerequisites = [[3, 1], [0, 2]]
+Output: [1, 2, 0, 3]
+Tasks 1 and 2 are initially ready. Taking 2 unlocks task 0, which is then chosen before task 3.

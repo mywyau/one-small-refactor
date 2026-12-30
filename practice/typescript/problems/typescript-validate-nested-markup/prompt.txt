@@ -5,3 +5,8 @@ Implement hasValidNesting(tokens). Each token is an opening tag such as "<note>"
 Valid: ["<note>", "<title>", "</title>", "</note>"]
 
 Invalid: ["<note>", "<title>", "</note>", "</title>"]
+
+Example 1
+Input: tokens = ["<note>", "<title>", "</note>", "</title>"]
+Output: false
+When </note> appears, title is still the innermost open tag.

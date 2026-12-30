@@ -3,3 +3,13 @@ Validate a withdrawal
 Implement withdraw(balance, amount). The balance is a nonnegative number of cents. Return the remaining balance and a nil error when the withdrawal succeeds.
 
 Return an error if the amount is zero, negative, or greater than the balance. For an invalid amount, the returned balance is ignored.
+
+Example 1
+Input: balance = 750 cents, amount = 750 cents
+Output: (0, nil)
+Withdrawing the full balance succeeds. The remaining balance is zero and there is no error.
+
+Example 2
+Input: balance = 750 cents, amount = 800 cents
+Output: a non-nil error
+The amount exceeds the available balance. The balance returned along with the error is ignored.

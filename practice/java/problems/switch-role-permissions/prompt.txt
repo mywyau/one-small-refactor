@@ -7,3 +7,8 @@ Return an empty string for any unrecognised role.
 Use fallthrough in a switch. Add each role's own permission, then continue
 into the next case to add its inherited permissions. Return permissions
 in the order shown, with no spaces or trailing comma.
+
+Example 1
+Input: role = "editor"
+Output: "write,read"
+The editor keeps its own write permission and inherits read from viewer.

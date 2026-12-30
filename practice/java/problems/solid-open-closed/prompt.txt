@@ -16,3 +16,8 @@ of 150 cents, LoyaltyDiscount leaves a total of 0.
 
 The checks also supply a discount type you have never seen. If the shop
 adds a weekend discount tomorrow, where would you put the new rule?
+
+Example 1
+Input: subtotal = 150 cents, discount = LoyaltyDiscount
+Output: 0 cents
+The loyalty deduction is capped at the subtotal, so the result cannot fall below zero.

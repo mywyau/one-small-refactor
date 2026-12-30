@@ -2,4 +2,9 @@ Construct Binary Tree from Inorder and Postorder Traversal (#106)
 
 Rebuild a binary tree from its inorder and postorder traversals. Values are distinct, both traversals describe the same tree, and you should return its root.
 
+Example 1
+Input: inorder = [1, 2, 4, 6], postorder = [1, 2, 6, 4]
+Output: [4, 2, 6, 1]
+The output shows the tree in level order. The last postorder value is the root, and inorder places 1 and 2 to its left and 6 to its right.
+
 https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/

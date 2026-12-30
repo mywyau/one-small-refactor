@@ -5,3 +5,8 @@ Implement firstRepeat(readings). Scan the integer readings from left to right an
 Example: [8, 3, 3, 8] → 3 because the second 3 appears before the second 8.
 
 Can you solve it in one pass?
+
+Example 1
+Input: readings = [4, 2, 2, 4]
+Output: 2
+The second 2 is encountered before the second 4, even though 4 appears first.

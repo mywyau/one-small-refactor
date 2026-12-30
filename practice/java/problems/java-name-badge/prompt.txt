@@ -7,3 +7,8 @@ followed by the stored name.
 NameBadge badge = new NameBadge("Jo");
 badge.greeting() returns "Hi, I'm Jo".
 Creating a second badge for Li should leave Jo's greeting unchanged.
+
+Example 1
+Input: create badges for "Jo" and "Li", then read both greetings
+Output: "Hi, I'm Jo", "Hi, I'm Li"
+Each badge reads the name stored on its own instance.

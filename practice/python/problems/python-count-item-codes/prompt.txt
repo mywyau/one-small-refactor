@@ -3,3 +3,8 @@ Count occurrences of item codes
 Implement count_codes(codes). Return a dictionary mapping each distinct item code to its number of occurrences. Codes are case-sensitive. Return an empty dictionary for an empty list.
 
 Example: ["pen", "pad", "pen"] → {"pen": 2, "pad": 1}
+
+Example 1
+Input: codes = ["A7", "A7", "a7"]
+Output: {"A7": 2, "a7": 1}
+Different case produces a different key.

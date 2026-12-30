@@ -1,5 +1,10 @@
 Binary Tree Level Order Traversal (#102)
 
-Return node values by depth, left to right within each level.
+Return a list of levels from the root downward. Each level contains its node values from left to right. An empty tree has no levels.
+
+Example 1
+Input: root = [5, 2, 8, null, 3]
+Output: [[5], [2, 8], [3]]
+Each array holds a single level, ordered from left to right.
 
 https://leetcode.com/problems/binary-tree-level-order-traversal/

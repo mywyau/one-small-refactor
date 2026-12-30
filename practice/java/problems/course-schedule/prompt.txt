@@ -3,4 +3,14 @@ Course Schedule (#207)
 Each pair [a,b] requires course b before course a. Decide whether all numbered
 courses can be completed.
 
+Example 1
+Input: numCourses = 2, prerequisites = [[0, 1], [1, 0]]
+Output: false
+Each course requires the other to be completed first, so neither can be taken.
+
+Example 2
+Input: numCourses = 3, prerequisites = [[2, 1], [1, 0]]
+Output: true
+Courses 0, 1, and 2 can be taken in that order.
+
 https://leetcode.com/problems/course-schedule/

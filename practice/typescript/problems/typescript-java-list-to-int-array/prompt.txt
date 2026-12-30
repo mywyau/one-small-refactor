@@ -1,3 +1,8 @@
 Copy a sequence of integers
 
 Implement toArray(numbers). Return a new array with the same numbers, order, and duplicates. Leave the input unchanged. An empty input produces an empty result.
+
+Example 1
+Input: numbers = [8, -1, 8]
+Output: [8, -1, 8]
+The result is a new array with the same entries. Leave the input list intact.

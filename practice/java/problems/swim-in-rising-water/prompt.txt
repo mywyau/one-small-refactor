@@ -1,6 +1,10 @@
 Swim In Rising Water (#778)
 
-Enter cells of height at most the current water level using four-direction
-moves. Find the lowest level connecting opposite corners of the square grid.
+Start at the top-left cell and reach the bottom-right cell. At a given water level, enter only cells whose heights are at most that level, including the start and finish. Move up, down, left, or right. Return the minimum water level that allows a route.
+
+Example 1
+Input: grid = [[0, 3], [1, 2]]
+Output: 2
+Travel down and then right through heights 0, 1, and 2. Level 2 is needed to enter the destination.
 
 https://leetcode.com/problems/swim-in-rising-water/

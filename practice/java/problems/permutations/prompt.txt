@@ -2,4 +2,9 @@ Permutations (#46)
 
 List all orderings of distinct integers.
 
+Example 1
+Input: nums = [4, 9]
+Output: [[4, 9], [9, 4]]
+Each ordering contains both values exactly once.
+
 https://leetcode.com/problems/permutations/

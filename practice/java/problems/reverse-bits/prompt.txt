@@ -2,4 +2,9 @@ Reverse Bits (#190)
 
 Reverse all 32 bits of n and return the resulting int bit pattern.
 
+Example 1
+Input: n = 2 (32-bit pattern 0x00000002)
+Output: 0x40000000
+The set bit moves from the second-lowest position to the second-highest. The bit pattern represents 1073741824.
+
 https://leetcode.com/problems/reverse-bits/

@@ -3,4 +3,9 @@ Longest Increasing Path In a Matrix (#329)
 Find the longest strictly increasing path using edge-adjacent cells. Measure
 length in cells.
 
+Example 1
+Input: matrix = [[1, 4], [2, 3]]
+Output: 4
+Walk down, then right, then up to visit 1 → 2 → 3 → 4.
+
 https://leetcode.com/problems/longest-increasing-path-in-a-matrix/

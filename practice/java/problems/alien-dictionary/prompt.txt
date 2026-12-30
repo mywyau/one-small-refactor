@@ -4,4 +4,9 @@ Infer any valid character order from words sorted in an unknown alphabet.
 Include each appearing letter once. Return empty if their order is
 inconsistent.
 
+Example 1
+Input: words = ["za", "zb", "ca", "cb"]
+Output: "abzc" is one valid order
+The first differing characters imply a before b and z before c. Any ordering that satisfies both is accepted.
+
 https://leetcode.com/problems/alien-dictionary/

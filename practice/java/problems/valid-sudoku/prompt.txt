@@ -3,4 +3,9 @@ Valid Sudoku (#36)
 Check a partially filled 9 by 9 Sudoku board for repeated digits in a row,
 column, or 3 by 3 box. Dots are empty.
 
+Example 1
+Input: board = ["1.1......", ".........", ".........", ".........", ".........", ".........", ".........", ".........", "........."]
+Output: false
+Each string displays one row of characters. The digit 1 is repeated in the first row.
+
 https://leetcode.com/problems/valid-sudoku/

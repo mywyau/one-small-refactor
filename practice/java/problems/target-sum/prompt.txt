@@ -3,4 +3,9 @@ Target Sum (#494)
 Assign either + or - to each nonnegative entry. Count assignments whose sum is
 target.
 
+Example 1
+Input: nums = [1, 1, 2], target = 2
+Output: 2
+Both +1-1+2 and -1+1+2 work. The two copies of 1 occupy different positions.
+
 https://leetcode.com/problems/target-sum/

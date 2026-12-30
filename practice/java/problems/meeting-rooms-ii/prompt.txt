@@ -1,6 +1,10 @@
 Meeting Rooms II (#253)
 
-Return the fewest rooms that accommodate all meetings. A room is free at its
-meeting's end time.
+Each interval lists the start and end of a meeting. Return the smallest number of rooms needed to hold all meetings at their given times. The room can be reused as soon as its meeting ends.
+
+Example 1
+Input: intervals = [[1, 5], [2, 4], [4, 7]]
+Output: 2
+The second meeting frees its room at time 4, so the third meeting can reuse it while the first is still running.
 
 https://leetcode.com/problems/meeting-rooms-ii/

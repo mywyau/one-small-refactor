@@ -2,4 +2,9 @@ Ransom Note (#383)
 
 Decide whether the letters in magazine can supply all the letters in ransomNote. Each magazine position may be used once. Both strings contain lowercase English letters.
 
+Example 1
+Input: ransomNote = "aab", magazine = "abcc"
+Output: false
+The note needs two copies of a, but the magazine has only one.
+
 https://leetcode.com/problems/ransom-note/

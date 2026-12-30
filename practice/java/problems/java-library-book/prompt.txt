@@ -8,3 +8,8 @@ the book available again, even if it was already available.
 LibraryBook book = new LibraryBook();
 The first book.borrow() returns true. The second returns false.
 After book.giveBack(), book.isAvailable() returns true.
+
+Example 1
+Input: new book, borrow(), borrow(), giveBack(), isAvailable()
+Output: true, false, true
+Only the first borrow succeeds. Returning the book makes it available again.

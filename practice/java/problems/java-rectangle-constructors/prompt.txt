@@ -7,3 +7,8 @@ times height. Dimensions are positive integers from 1 to 100.
 
 new Rectangle(3, 4).area() returns 12.
 new Rectangle(5).area() returns 25.
+
+Example 1
+Input: create a square with side 4 and a rectangle with sides 2 and 5
+Output: areas = 16 and 10
+The square constructor uses the same dimension for both sides.

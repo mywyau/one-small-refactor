@@ -4,4 +4,14 @@ Create an iterator over a binary search tree. Construct it with the root. Each c
 
 Keep at most O(h) extra nodes at a time, where h is the height of the tree. Aim for amortized O(1) time per call to next. The supplied TreeNode holds a value and optional left and right children.
 
+Example 1
+Input: root = [5, 2, 8], hasNext(), next(), next(), next(), hasNext()
+Output: true, 2, 5, 8, false
+Iteration visits the nodes in ascending order. Checking hasNext does not consume a value.
+
+Example 2
+Input: root = [7], next(), hasNext()
+Output: 7, false
+After reading the only value, the iterator is exhausted.
+
 https://leetcode.com/problems/binary-search-tree-iterator/

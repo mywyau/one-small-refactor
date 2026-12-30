@@ -3,4 +3,9 @@ Redundant Connection (#684)
 A tree on labels 1 through n gained one extra undirected edge. Return the last
 input edge whose removal restores a tree.
 
+Example 1
+Input: edges = [[1, 2], [2, 3], [1, 3]]
+Output: [1, 3]
+All three edges create a cycle. Removing the last edge leaves a tree.
+
 https://leetcode.com/problems/redundant-connection/

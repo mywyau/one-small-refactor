@@ -5,3 +5,8 @@ Implement Pair with two independent type parameters. Store the two values suppli
 Use swap to return a new pair with both values and their types in reverse order. Keep the original pair as it was. In Go, use NewPair and the supplied Left, Right, and Swap methods.
 
 A pair containing "platform" and 7 has text on the left and a number on the right. After swapping, the new pair has 7 on the left and "platform" on the right.
+
+Example 1
+Input: pair = ("ticket", 4), then swap()
+Output: (4, "ticket")
+Both positions and their types switch. The original still has the string on the left.

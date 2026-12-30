@@ -1208,8 +1208,14 @@ a.home-topic:hover { border-color: var(--focus); background: var(--panel-heading
   color: var(--body-text);
 }
 
-.prompt-text p + p, .hint-content p + p { margin-top: 13px; }
+.prompt-text > * + *, .hint-content p + p { margin-top: 13px; }
 
+.prompt-example { padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; }
+.prompt-example h3 { color: var(--ink); font-size: 13px; font-weight: 700; }
+.prompt-example dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 3px 10px; margin: 7px 0; }
+.prompt-example dt { font-weight: 650; }
+.prompt-example dd { margin: 0; }
+.prompt-example code { font-family: var(--mono); }
 
 .hint-area { margin-top: 18px; border-top: 1px solid var(--border); padding-top: 13px; }
 

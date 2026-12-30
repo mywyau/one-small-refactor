@@ -3,3 +3,8 @@ Count serve events
 Count how many times the word "serve" appears in events. Each element is a name or "serve". Count every serve event, even when nobody is waiting. Return zero for an empty list.
 
 count_serves(["Jo", "serve", "serve", "Li"]) returns 2.
+
+Example 1
+Input: events = ["serve", "serve", "Jo"]
+Output: 2
+Count both serve events, even though they came before a customer arrived.

@@ -3,4 +3,9 @@ Koko Eating Bananas (#875)
 Find the smallest whole-number eating speed that finishes all piles within h
 hours. Each hour is spent on just one pile.
 
+Example 1
+Input: piles = [3, 6, 7], h = 5
+Output: 4
+At speed 4 the piles take 1, 2, and 2 hours. At speed 3 they take 1, 2, and 3 hours.
+
 https://leetcode.com/problems/koko-eating-bananas/

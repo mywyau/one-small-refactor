@@ -6,3 +6,8 @@ distinct. Practise using a HashMap, an enhanced for loop, and merge.
 
 frequencies("aabA") returns {'a'=2, 'b'=1, 'A'=1}. An empty string returns an
 empty map.
+
+Example 1
+Input: text = "LoL"
+Output: {'L': 2, 'o': 1}
+Count the two uppercase L characters together. The keys are characters from the input.

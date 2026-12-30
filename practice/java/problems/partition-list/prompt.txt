@@ -2,4 +2,9 @@ Partition List (#86)
 
 Rearrange a linked list so all nodes below x come before all nodes at least x. Within each of those two partitions, keep the original order. Return the new head.
 
+Example 1
+Input: list = 3 → 1 → 4 → 2 → 3, x = 3
+Output: 1 → 2 → 3 → 4 → 3
+Move 1 and 2 before the other nodes while keeping the order in both groups.
+
 https://leetcode.com/problems/partition-list/

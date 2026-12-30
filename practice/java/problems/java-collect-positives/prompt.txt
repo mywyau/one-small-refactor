@@ -4,3 +4,8 @@ Build and return an ArrayList containing just the positive integers from
 values. Preserve their input order and keep repeats. Zero is not positive.
 
 positives([3, 0, -2, 3, 1]) returns [3, 3, 1].
+
+Example 1
+Input: values = [-2, 0, 6, 2, 6]
+Output: [6, 2, 6]
+Skip zero and negative values. Keep the positives in their input order.

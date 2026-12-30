@@ -1,5 +1,10 @@
 Number of 1 Bits (#191)
 
-Count set bits in the binary representation of the input integer.
+Return the number of 1 bits in the integer's binary representation.
+
+Example 1
+Input: n = 13
+Output: 3
+The binary representation of 13 is 1101, which has three 1 bits.
 
 https://leetcode.com/problems/number-of-1-bits/

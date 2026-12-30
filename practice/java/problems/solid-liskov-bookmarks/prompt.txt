@@ -19,3 +19,8 @@ the failure, then fix ChapterProgress so a bookmark can open on any valid
 page. Keep goToChapter working and keep Bookmark.open as it is.
 
 Which valid input does the starter reject when you swap in ChapterProgress?
+
+Example 1
+Input: 30-page book, chapter starts [1, 11, 21], open bookmark at page 16 using ChapterProgress
+Output: current page = 16
+Page 16 is valid even though it is in the middle of a chapter.

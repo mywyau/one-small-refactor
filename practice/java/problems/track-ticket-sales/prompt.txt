@@ -8,3 +8,8 @@ Every queried sum fits in a signed integer.
 
 For size = 3 and operations [[0, 0, 4], [0, 2, 3], [1, 0, 2]],
 return [7]. Aim for logarithmic time per operation using a Fenwick tree.
+
+Example 1
+Input: size = 3, operations = [[0, 1, 5], [1, 0, 2], [0, 1, -2], [1, 1, 1]]
+Output: [5, 3]
+Only range queries produce an answer. The first sees five sales and the second sees the updated total of three.

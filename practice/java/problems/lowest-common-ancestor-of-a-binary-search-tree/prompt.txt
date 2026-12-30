@@ -3,4 +3,9 @@ Lowest Common Ancestor of a Binary Search Tree (#235)
 In a binary search tree with distinct values, return the lowest node that is
 an ancestor of both given nodes. A node is its own ancestor.
 
+Example 1
+Input: root = [6, 2, 8, 1, 4], p = 2, q = 4
+Output: node 2
+Node 2 is an ancestor of 4 and counts as an ancestor of itself.
+
 https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/

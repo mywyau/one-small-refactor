@@ -2,4 +2,9 @@ Single Number II (#137)
 
 All integers in nums occur exactly three times except one that occurs once. Return the single value in linear time with constant extra space. Values may be negative.
 
+Example 1
+Input: nums = [4, -7, 4, 4]
+Output: -7
+The value 4 appears three times. The single occurrence is the negative value -7.
+
 https://leetcode.com/problems/single-number-ii/

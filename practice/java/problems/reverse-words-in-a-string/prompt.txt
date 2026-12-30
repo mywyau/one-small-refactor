@@ -2,4 +2,9 @@ Reverse Words in a String (#151)
 
 Reverse the order of the words in s. Words are runs of non-space characters. Produce a single space between words and leave no leading or trailing spaces.
 
+Example 1
+Input: s = "  red   green blue  "
+Output: "blue green red"
+Reverse the words, trim the outer spaces, and use one space between words.
+
 https://leetcode.com/problems/reverse-words-in-a-string/

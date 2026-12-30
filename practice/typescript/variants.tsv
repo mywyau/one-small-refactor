@@ -209,6 +209,11 @@ typescript-validate-withdrawal	validate-withdrawal
 typescript-parse-port-with-fallback	parse-port-with-fallback
 typescript-recover-missing-profile	recover-missing-profile
 typescript-close-report-after-reading	close-report-after-reading
+typescript-insertion-sort	insertion-sort
+typescript-selection-sort	selection-sort
+typescript-bubble-sort	bubble-sort
+typescript-quick-sort	quick-sort
+typescript-heap-sort	heap-sort
 typescript-kth-quickest-delivery	kth-quickest-delivery
 typescript-apply-range-updates	apply-range-updates
 typescript-next-bus-with-more-seats	next-bus-with-more-seats

@@ -1,5 +1,10 @@
 Graph Valid Tree (#261)
 
-Decide whether an undirected graph on n labeled vertices forms a tree.
+Return true if all n vertices are connected by the given undirected edges and the graph has no cycle. Check the whole graph, including any isolated vertices.
+
+Example 1
+Input: n = 4, edges = [[0, 1], [1, 2], [2, 0]]
+Output: false
+Nodes 0, 1, and 2 form a cycle, and node 3 is disconnected. A tree must be connected and acyclic.
 
 https://leetcode.com/problems/graph-valid-tree/

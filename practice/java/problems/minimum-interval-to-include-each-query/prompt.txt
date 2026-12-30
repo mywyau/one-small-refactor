@@ -3,4 +3,9 @@ Minimum Interval to Include Each Query (#1851)
 For each query find the smallest closed interval containing it. Return its
 inclusive length or -1, preserving query order.
 
+Example 1
+Input: intervals = [[1, 5], [3, 4]], queries = [4, 1, 7]
+Output: [2, 5, -1]
+The smallest interval covering 4 is [3, 4], with inclusive length 2. No interval covers 7.
+
 https://leetcode.com/problems/minimum-interval-to-include-each-query/

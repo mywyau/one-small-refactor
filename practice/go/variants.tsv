@@ -212,6 +212,11 @@ go-close-report-after-reading	close-report-after-reading
 Go Concurrency	Easy	go-return-result-from-goroutine	Return a result from a goroutine
 Go Concurrency	Medium	go-merge-channels	Merge two channels
 Go Concurrency	Medium	go-cancel-channel-publisher	Cancel a channel publisher
+go-insertion-sort	insertion-sort
+go-selection-sort	selection-sort
+go-bubble-sort	bubble-sort
+go-quick-sort	quick-sort
+go-heap-sort	heap-sort
 go-kth-quickest-delivery	kth-quickest-delivery
 go-apply-range-updates	apply-range-updates
 go-next-bus-with-more-seats	next-bus-with-more-seats

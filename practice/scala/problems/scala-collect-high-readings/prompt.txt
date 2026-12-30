@@ -3,3 +3,8 @@ Extract high readings with collect
 Implement highReadings(events, limit). Return the device names from Measurement events with values at or above limit. Ignore Status events and measurements below the limit. Keep names in input order and keep duplicates.
 
 Use collect with a partial function that matches the relevant measurements.
+
+Example 1
+Input: events = [Measurement("A", 6), Status("B", true), Measurement("B", 4), Measurement("A", 5)], limit = 5
+Output: List("A", "A")
+Ignore the status and the below-limit measurement. A value equal to the limit qualifies.

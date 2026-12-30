@@ -4,3 +4,8 @@ Use a backwards for loop to collect names from last to first in a new list.
 Keep every occurrence, including repeated names.
 
 reverseNames(["Jo", "Li", "Sam"]) returns ["Sam", "Li", "Jo"].
+
+Example 1
+Input: names = ["Jo", "Li", "Jo", "Sam"]
+Output: ["Sam", "Jo", "Li", "Jo"]
+Read from the final index back to zero and keep every occurrence.

@@ -3,4 +3,9 @@ LRU Cache (#146)
 Maintain a fixed-capacity cache with expected constant-time get and put. Evict
 the least recently used key and return -1 for a miss.
 
+Example 1
+Input: capacity = 2, put(1, 10), put(2, 20), get(1), put(3, 30), get(2)
+Output: get(1) = 10, get(2) = -1
+Reading key 1 makes it recent. Adding key 3 therefore evicts key 2.
+
 https://leetcode.com/problems/lru-cache/

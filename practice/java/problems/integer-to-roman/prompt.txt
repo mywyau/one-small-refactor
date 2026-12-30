@@ -2,4 +2,9 @@ Integer to Roman (#12)
 
 Express an integer from 1 to 3999 as a Roman numeral. Use the conventional subtraction pairs IV, IX, XL, XC, CD and CM where needed.
 
+Example 1
+Input: num = 94
+Output: "XCIV"
+Use XC for 90 and IV for 4, in that order.
+
 https://leetcode.com/problems/integer-to-roman/

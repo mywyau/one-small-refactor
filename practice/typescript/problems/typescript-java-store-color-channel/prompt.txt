@@ -3,3 +3,8 @@ Encode a colour channel as a signed byte
 Implement encodeChannel(channel) and decodeChannel(encoded). A channel ranges from 0 through 255. Convert it to a signed eight-bit value in -128 through 127, and decode that signed value back to its original channel.
 
 Encoding 100 gives 100. Encoding 255 gives -1. Decoding -1 gives 255.
+
+Example 1
+Input: channel = 200, then decode the encoded byte
+Output: encoded = -56, decoded = 200
+The byte keeps the original 8 bits. Reading them as a signed byte gives -56.

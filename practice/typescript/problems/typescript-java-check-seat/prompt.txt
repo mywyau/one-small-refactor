@@ -3,3 +3,8 @@ Check whether a seat is open
 Implement isAvailable(seats, row, column). Each row is an array of "O" (open) and "X" (taken). Return true for an open seat and false if it is taken or the position is outside the chart.
 
 Rows may be empty or have different lengths. With [["O", "X"], ["O"]], (1, 0) is open, (0, 1) is taken, and (1, 1) is outside the chart.
+
+Example 1
+Input: seats = [["O", "X"], ["O"]], row = 1, column = 1
+Output: false
+Row 1 exists, but it has only one seat at column 0.

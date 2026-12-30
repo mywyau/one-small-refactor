@@ -5,3 +5,8 @@ in the form "Label for <id>" for each order ID. Keep the input order and
 include repeated IDs. An empty input should produce an empty array.
 
 Example: [7, 2, 7] → ["Label for 7", "Label for 2", "Label for 7"]
+
+Example 1
+Input: orderIds = [12, 3, 12]
+Output: ["Label for 12", "Label for 3", "Label for 12"]
+Keep all three positions, including the repeated ID.

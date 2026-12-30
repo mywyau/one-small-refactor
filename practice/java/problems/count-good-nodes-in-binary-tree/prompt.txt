@@ -3,4 +3,9 @@ Count Good Nodes In Binary Tree (#1448)
 Count nodes whose value is at least every value on the path from the root to
 that node.
 
+Example 1
+Input: root = [3, 1, 4, 3, null, 2, 5]
+Output: 4
+The root 3, its left grandchild 3, node 4, and node 5 meet the path rule. The repeated 3 is allowed.
+
 https://leetcode.com/problems/count-good-nodes-in-binary-tree/

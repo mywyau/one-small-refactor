@@ -5,3 +5,8 @@ Liskov Substitution. Bookmark.Open expects a PageNavigator. ReadingProgress and 
 Any page from 1 through the page count is valid. For an invalid page, return an error and leave the current page unchanged. ChapterProgress also supports GoToChapter with chapter numbers starting at 1. A bookmark at page 16 should open in a 30-page book with chapters starting at 1, 11, and 21.
 
 Fix ChapterProgress without changing Bookmark.Open or breaking chapter navigation.
+
+Example 1
+Input: 30-page book, chapter starts [1, 11, 21], open bookmark at page 16 using ChapterProgress
+Output: current page = 16
+Page 16 is valid even though it is in the middle of a chapter.

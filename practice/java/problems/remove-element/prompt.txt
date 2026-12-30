@@ -2,4 +2,14 @@ Remove Element (#27)
 
 Keep every integer in nums except val. Move the retained values into the first k positions of nums and return k. The prefix may be in any order. Values after the prefix can be left as they are.
 
+Example 1
+Input: nums = [2, 7, 2, 8, 0], val = 2
+Output: k = 3, retained prefix = [7, 8, 0]
+Both copies of 2 are removed from the logical result. The retained values may appear in any order within the first three positions.
+
+Example 2
+Input: nums = [5, 5], val = 5
+Output: k = 0, retained prefix = []
+The entire array consists of the removed value, so there is no retained prefix.
+
 https://leetcode.com/problems/remove-element/

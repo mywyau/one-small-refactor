@@ -3,4 +3,9 @@ Climbing Stairs (#70)
 Count ways to climb exactly n stairs using steps of size one or two. Different
 step orders count separately.
 
+Example 1
+Input: n = 4
+Output: 5
+The five step sequences are [1, 1, 1, 1], [1, 1, 2], [1, 2, 1], [2, 1, 1], and [2, 2].
+
 https://leetcode.com/problems/climbing-stairs/

@@ -4,3 +4,8 @@ Given an integer score from 0 through 100, return "pass" for 70 or higher,
 "retry" for 50 through 69, and "review" below 50. Use if, else if, and else.
 
 band(69) returns "retry". band(70) returns "pass".
+
+Example 1
+Input: score = 50
+Output: "retry"
+The retry range includes 50. A score of 49 would fall in the review range.

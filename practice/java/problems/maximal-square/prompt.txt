@@ -2,4 +2,9 @@ Maximal Square (#221)
 
 Find the area of the largest square of 1s in a rectangular character matrix. Return 0 when there is no 1.
 
+Example 1
+Input: matrix = [["1", "1", "0"], ["1", "1", "1"]]
+Output: 4
+The largest square is the 2-by-2 block in the upper left. Its area is 2 × 2 = 4.
+
 https://leetcode.com/problems/maximal-square/

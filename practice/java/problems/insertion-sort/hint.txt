@@ -1,0 +1,3 @@
+At index i, positions 0 through i - 1 are already sorted. Save nums[i]
+before shifting anything. Stop shifting when you reach the front or find
+a value less than or equal to the saved value.

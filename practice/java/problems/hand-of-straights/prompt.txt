@@ -3,4 +3,9 @@ Hand of Straights (#846)
 Can all cards be split into groups of groupSize consecutive values? Each card
 must be used once.
 
+Example 1
+Input: hand = [1, 2, 2, 3, 3, 4], groupSize = 3
+Output: true
+The groups [1, 2, 3] and [2, 3, 4] use all six cards.
+
 https://leetcode.com/problems/hand-of-straights/

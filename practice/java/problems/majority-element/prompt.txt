@@ -1,5 +1,24 @@
 Majority Element (#169)
 
-Return the value that occurs more than half the time in nums. The array is nonempty and such a value always exists. Try using constant auxiliary space.
+Given a nonempty array nums, return its majority element. A value is the
+majority if it appears strictly more than half of the time. For example, in
+an array of 7 elements it must appear at least 4 times. Every input has a majority.
+
+Example 1
+Input: nums = [5, 8, 5, 6, 5, 5, 9]
+Output: 5
+The value 5 appears 4 times out of 7. Return the value 5.
+
+Example 2
+Input: nums = [4, 4, 1, 1, 4]
+Output: 4
+The value 4 appears 3 times out of 5. Its copies can be separated by other values.
+
+Example 3
+Input: nums = [-3]
+Output: -3
+The only value appears once out of 1, which is more than half.
+
+As a follow-up, try solving it in one pass with constant extra space.
 
 https://leetcode.com/problems/majority-element/

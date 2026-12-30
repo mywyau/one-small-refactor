@@ -16,3 +16,8 @@ amounts for purchases and valid refunds and returns confirmation strings.
 
 Why should RefundDesk be able to trust its parameter type without having
 to check the specific payment class?
+
+Example 1
+Input: purchase of 600 cents by gift card; refund of 400 cents by card
+Output: ["Gift card paid 600 cents", "Card refunded 400 cents"]
+The gift card fulfils the purchase contract and the card fulfils the refund contract.

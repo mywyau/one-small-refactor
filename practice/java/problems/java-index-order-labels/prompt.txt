@@ -8,3 +8,8 @@ empty map.
 
 indexLabels([42, 17, 42], ["Draft", "Ready", "Packed"]) maps 17 to
 "Ready" and 42 to "Packed".
+
+Example 1
+Input: orderIds = [7, 2, 7], labels = ["Open", "Ready", "Done"]
+Output: {7: "Done", 2: "Ready"}
+ID 7 appears twice. Its second label replaces the first.

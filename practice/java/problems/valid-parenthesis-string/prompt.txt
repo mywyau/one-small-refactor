@@ -3,4 +3,9 @@ Valid Parenthesis String (#678)
 Decide whether parentheses can balance if each star can mean an opening
 bracket, closing bracket, or empty text.
 
+Example 1
+Input: s = "(*))"
+Output: true
+Treat the star as an opening parenthesis, yielding "(())".
+
 https://leetcode.com/problems/valid-parenthesis-string/

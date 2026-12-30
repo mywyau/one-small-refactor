@@ -5,3 +5,8 @@ a null head. Traverse the list without changing any links. The runner supplies
 ListNode with int val and ListNode next.
 
 For 4 -> 7 -> 4 -> null, return [4, 7, 4].
+
+Example 1
+Input: head = 7 → 2 → 7 → null
+Output: [7, 2, 7]
+Visit every node from head to tail, including the repeated value.

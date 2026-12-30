@@ -6,3 +6,8 @@ value. Two counters must keep independent totals.
 
 After Counter counter = new Counter(4) and counter.add(-2), counter.value()
 returns 2.
+
+Example 1
+Input: counter A starts at 4, counter B starts at 12, add 3 to A
+Output: A = 7, B = 12
+Only A changes. B retains its own starting value.

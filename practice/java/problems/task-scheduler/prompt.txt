@@ -3,4 +3,9 @@ Task Scheduler (#621)
 Schedule unit tasks with at least n other time slots between identical
 letters. Return the minimum elapsed slots, including idle time.
 
+Example 1
+Input: tasks = ["A", "A", "A", "B"], n = 2
+Output: 7
+One schedule is A, B, idle, A, idle, idle, A. There are two slots between each pair of A executions.
+
 https://leetcode.com/problems/task-scheduler/

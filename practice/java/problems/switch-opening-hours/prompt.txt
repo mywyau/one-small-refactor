@@ -5,3 +5,8 @@ Return the opening hour for a given day. The shop opens at 9 on "mon", "tue",
 input. Use grouped switch cases so days that share an opening hour share a branch.
 
 openingHour("fri") returns 9. openingHour("sun") returns 10.
+
+Example 1
+Input: day = "sat"
+Output: 10
+The shop opens at 10 on both weekend days.

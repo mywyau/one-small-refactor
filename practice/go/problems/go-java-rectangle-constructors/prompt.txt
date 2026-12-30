@@ -3,3 +3,8 @@ Create a rectangle two ways
 Implement NewRectangle(width, height) and NewSquare(side). Each dimension is an integer from 1 through 100. Area() returns width times height.
 
 NewRectangle(3, 4).Area() returns 12. NewSquare(5).Area() returns 25.
+
+Example 1
+Input: create a square with side 4 and a rectangle with sides 2 and 5
+Output: areas = 16 and 10
+The square constructor uses the same dimension for both sides.

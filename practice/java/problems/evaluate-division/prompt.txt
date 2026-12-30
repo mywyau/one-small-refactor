@@ -2,4 +2,9 @@ Evaluate Division (#399)
 
 Each equation is a pair of variables and a positive quotient. For each query, infer the quotient of its two variables from those equations. Return -1.0 for an unknown variable or a quotient the equations do not connect. The given equations are consistent.
 
+Example 1
+Input: equations = [["a", "b"], ["b", "c"]], values = [2.0, 3.0], queries = [["a", "c"], ["c", "b"], ["x", "x"]]
+Output: [6.0, 0.3333333333…, -1.0]
+Multiply quotients along a chain and take the reciprocal for a reverse query. The unknown x has no defined quotient.
+
 https://leetcode.com/problems/evaluate-division/

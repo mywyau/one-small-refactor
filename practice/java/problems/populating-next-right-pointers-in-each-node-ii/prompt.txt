@@ -2,4 +2,9 @@ Populating Next Right Pointers in Each Node II (#117)
 
 Set each binary tree node's next pointer to its immediate neighbour on the same level, or null if it is the last node in that level. The tree need not be complete. Return the original root. The provided NextTreeNode has val, left, right and next fields.
 
+Example 1
+Input: root = [1, 2, 3, null, 5, null, 7]
+Output: next chains = [1 → null, 2 → 3 → null, 5 → 7 → null]
+The missing child positions do not break a level's next chain. Keep the original tree links.
+
 https://leetcode.com/problems/populating-next-right-pointers-in-each-node-ii/

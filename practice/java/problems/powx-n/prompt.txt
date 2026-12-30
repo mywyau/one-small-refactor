@@ -3,4 +3,9 @@ Pow(x, n) (#50)
 Compute x raised to any signed 32-bit exponent in logarithmic time. Negative
 exponents use the reciprocal.
 
+Example 1
+Input: x = 2.0, n = -3
+Output: 0.125
+A negative exponent takes the reciprocal of the positive power. Here that is 1 ÷ 8.
+
 https://leetcode.com/problems/powx-n/

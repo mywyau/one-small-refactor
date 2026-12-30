@@ -1,1 +1,2 @@
-Pairs of different values can cancel one another without removing the majority.
+Start by counting how often each value appears and look for a count greater than half the array length.
+For the constant-space follow-up, try cancelling pairs of different values. The majority has enough copies to survive.

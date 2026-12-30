@@ -1,0 +1,26 @@
+Heapsort
+
+Sort nums in ascending order in place using heapsort.
+
+First turn nums into a max-heap, where each parent is at least as
+large as its children. In the zero-based heap, the children of index
+i are at 2i + 1 and 2i + 2 when those positions exist.
+
+Swap the largest value at index 0 to the last position in the heap,
+shrink the active heap by one, and restore it by sifting the new root
+down. Repeat until the array is sorted.
+
+Implement the heap operations yourself. Aim for O(n log n) time and
+constant extra space. The input may be empty and can contain negative
+values and duplicates.
+
+Example 1
+Input: nums = [4, 2, 5, 1]
+Output: nums after the call = [1, 2, 4, 5]
+Build a heap with 5 at its root. Move 5 to the last position, restore
+the heap over the first three slots, and repeat with 4 and 2.
+
+Example 2
+Input: nums = [3, -1, 3, 0, -1]
+Output: nums after the call = [-1, -1, 0, 3, 3]
+Keep every occurrence of a value while rearranging the same input.

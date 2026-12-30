@@ -2,4 +2,9 @@ Triangle (#120)
 
 Find the cheapest route from the top to the bottom of a triangle of integers. From column j in a row you may move to column j or j + 1 in the next row. Add the values of all visited entries.
 
+Example 1
+Input: triangle = [[2], [3, 4], [6, 1, 7]]
+Output: 6
+Follow 2 → 3 → 1. Each move keeps the column or advances one column.
+
 https://leetcode.com/problems/triangle/

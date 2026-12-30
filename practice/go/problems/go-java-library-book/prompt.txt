@@ -1,3 +1,8 @@
 Borrow and return a library book
 
 Each NewLibraryBook starts available. IsAvailable reports its current state. Borrow returns true and marks an available book borrowed. A second Borrow returns false until GiveBack makes the book available again. A GiveBack call on an available book leaves it available.
+
+Example 1
+Input: new book, borrow(), borrow(), giveBack(), isAvailable()
+Output: true, false, true
+Only the first borrow succeeds. Returning the book makes it available again.

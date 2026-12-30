@@ -3,4 +3,9 @@ Last Stone Weight (#1046)
 Repeatedly smash the two heaviest stones, returning their positive weight
 difference to the pile. Return the final weight or zero.
 
+Example 1
+Input: stones = [7, 4, 3]
+Output: 0
+Smashing 7 and 4 leaves a stone of weight 3. The two stones of weight 3 then destroy each other.
+
 https://leetcode.com/problems/last-stone-weight/

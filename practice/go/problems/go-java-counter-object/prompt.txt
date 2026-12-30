@@ -3,3 +3,8 @@ Build a counter object
 Implement NewCounter(start) to create a Counter with the starting value, Add(change) to update it, and Value() to report its current value. Each counter keeps its own total.
 
 After NewCounter(4) followed by Add(-2), Value() returns 2.
+
+Example 1
+Input: counter A starts at 4, counter B starts at 12, add 3 to A
+Output: A = 7, B = 12
+Only A changes. B retains its own starting value.

@@ -3,3 +3,8 @@ Find common permissions with Set
 Implement commonPermissions(requested, granted). Return the permissions that appear in both sets. Entries are case-sensitive.
 
 For Set("read", "write", "share") and Set("read", "share", "delete"), return Set("read", "share").
+
+Example 1
+Input: requested = Set("read", "Print"), granted = Set("read", "print")
+Output: Set("read")
+Case-sensitive comparison treats Print and print as different permissions.

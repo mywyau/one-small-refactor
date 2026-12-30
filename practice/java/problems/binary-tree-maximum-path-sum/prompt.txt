@@ -3,4 +3,9 @@ Binary Tree Maximum Path Sum (#124)
 Find the largest sum on a nonempty path through adjacent nodes, without
 revisiting any node. The path may start anywhere.
 
+Example 1
+Input: root = [-8, 2, 5, null, null, 3, 4]
+Output: 12
+The best path is 3 → 5 → 4. A path may leave out the root.
+
 https://leetcode.com/problems/binary-tree-maximum-path-sum/

@@ -3,4 +3,9 @@ Combination Sum II (#40)
 Find unique combinations summing to target using each input position at most
 once. Candidates are positive and may repeat.
 
+Example 1
+Input: candidates = [1, 1, 2, 3], target = 3
+Output: [[1, 2], [3]]
+Either copy of 1 can be paired with 2. Return that combination only once.
+
 https://leetcode.com/problems/combination-sum-ii/

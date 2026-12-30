@@ -3,3 +3,8 @@ Reuse behaviour through traits
 Implement the concrete methods on ReceiptText and ReceiptReference. receiptText returns "Total: " followed by amountCents and " cents". reference returns "Receipt #" followed by receiptId.
 
 The traits supply behaviour to anything that implements their abstract members. Receipt mixes in both traits. The checks also use each trait independently.
+
+Example 1
+Input: Receipt("A42", 1250)
+Output: receiptText = "Total: 1250 cents", reference = "Receipt #A42"
+Each trait derives its text from an abstract member provided by Receipt.

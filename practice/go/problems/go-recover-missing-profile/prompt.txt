@@ -3,3 +3,8 @@ Recover from a missing profile
 Implement displayName(store, userID). Call Lookup once with userID and return the name unchanged on success.
 
 If the error is ErrProfileNotFound or wraps it, return "Guest" and nil. For any other failure, return the original error to the caller.
+
+Example 1
+Input: userID = "u42", and the store returns ErrProfileNotFound
+Output: ("Guest", nil)
+A known missing-profile error gives the fallback name and no error.

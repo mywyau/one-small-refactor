@@ -3,4 +3,9 @@ Happy Number (#202)
 Repeatedly replace a positive integer with the sum of squares of its digits.
 Determine whether it reaches one.
 
+Example 1
+Input: n = 19
+Output: true
+The sequence is 19 → 82 → 68 → 100 → 1.
+
 https://leetcode.com/problems/happy-number/

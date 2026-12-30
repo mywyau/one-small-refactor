@@ -3,4 +3,9 @@ Word Search (#79)
 Decide whether a word can follow adjacent horizontal or vertical cells without
 revisiting a cell.
 
+Example 1
+Input: board = [["A", "B"], ["C", "D"]], word = "ABD"
+Output: true
+Move right from A to B and then down to D. Each cell is used just once.
+
 https://leetcode.com/problems/word-search/

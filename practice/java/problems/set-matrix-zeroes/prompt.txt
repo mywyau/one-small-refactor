@@ -1,5 +1,10 @@
 Set Matrix Zeroes (#73)
 
-For each cell originally zero, set its entire row and column to zero in place.
+Find every zero in the original matrix and set the corresponding rows and columns to zero in place. Use the original positions of the zeroes to decide which rows and columns to clear.
+
+Example 1
+Input: matrix = [[1, 0, 3], [4, 5, 6]]
+Output: matrix after the call = [[0, 0, 0], [4, 0, 6]]
+The original zero clears the first row and the second column. New zeroes do not trigger further changes.
 
 https://leetcode.com/problems/set-matrix-zeroes/

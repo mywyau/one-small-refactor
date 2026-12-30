@@ -3,3 +3,8 @@ Average temperature readings
 Implement average(readings). Return the arithmetic mean of the finite readings. They may be negative. Return 0 for an empty array.
 
 For [18.25, 19.5, 20.0], return 19.25.
+
+Example 1
+Input: readings = [-3.5, 0.5, 3.0]
+Output: 0.0
+The readings sum to zero. Negative readings count in both the sum and the number of readings.

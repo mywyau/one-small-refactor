@@ -1,1 +1,2 @@
-At each selling day, which earlier price would you want to remember?
+Pick a day to sell. The best price to buy at is the lowest price on an earlier day.
+As you scan left to right, keep track of that lowest price and the best profit so far.

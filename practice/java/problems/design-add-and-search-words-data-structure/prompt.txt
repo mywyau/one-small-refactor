@@ -2,4 +2,9 @@ Design Add And Search Words Data Structure (#211)
 
 Store lowercase words. In a query, each dot can match any one letter.
 
+Example 1
+Input: addWord("bat"), addWord("bit"), search("b.t"), search("bt")
+Output: true, false
+The dot matches exactly one letter, so "b.t" can match either stored word. The query "bt" has no wildcard.
+
 https://leetcode.com/problems/design-add-and-search-words-data-structure/

@@ -1,0 +1,5 @@
+export class Solution {
+  quickSort(nums: number[]): void {
+    throw new Error("Write your solution here");
+  }
+}

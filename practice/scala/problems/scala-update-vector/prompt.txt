@@ -3,3 +3,8 @@ Replace a slot in a Vector
 Implement replaceSlot(slots, index, label). Return Some of a new Vector with the value at the zero-based index replaced. Return None for an index outside the Vector. Other entries keep their values and positions.
 
 For Vector("A", "B", "C"), replacing index 1 with "X" returns Some(Vector("A", "X", "C")).
+
+Example 1
+Input: slots = Vector("A", "B"), index = 2, label = "X"
+Output: None
+The available zero-based indices are 0 and 1.

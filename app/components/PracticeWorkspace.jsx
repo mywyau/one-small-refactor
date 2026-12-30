@@ -48,6 +48,22 @@ function PromptText({ text }) {
     if (/^https:\/\/leetcode\.com\/problems\/[a-z0-9-]+\/?$/i.test(block)) {
       return null;
     }
+    const example = block.match(/^(Example \d+)\r?\nInput: (.+)\r?\nOutput: (.+)\r?\n([\s\S]+)$/);
+    if (example) {
+      const [, title, input, output, explanation] = example;
+      return (
+        <section className="prompt-example" key={index}>
+          <h3>{title}</h3>
+          <dl>
+            <dt>Input</dt>
+            <dd><code>{input}</code></dd>
+            <dt>Output</dt>
+            <dd><code>{output}</code></dd>
+          </dl>
+          <p>{explanation.replace(/\s*\n[ \t]*/g, " ")}</p>
+        </section>
+      );
+    }
     const preserveLines = /^(?:[ \t]{2,}|[-*] )/m.test(block);
     return <p key={index}>{preserveLines ? block : block.replace(/\s*\n[ \t]*/g, " ")}</p>;
   });
@@ -215,7 +231,11 @@ export default function PracticeWorkspace({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(hostedCheck ? { code } : {
           action, code, version: exercise.version, attempt, runId: run?.id,
-          ...(debugging && { driver: useExerciseExample ? null : driver, showResult: true }),
+          ...(debugging && {
+            driver: useExerciseExample ? null : driver,
+            preferProgram: savedDriver === undefined,
+            showResult: true,
+          }),
         }),
         signal: run?.controller.signal,
       }, { hostedCheck });
@@ -348,7 +368,7 @@ export default function PracticeWorkspace({
   const shownResult = showingCodeOutput ? debugResult : result;
   const outputRunning = pending === (showingCodeOutput ? "debug" : "run");
   let outputState = "Ready";
-  let outputText = showingCodeOutput ? "Run code to see the returned value." : "Submit your solution to see the check results.";
+  let outputText = showingCodeOutput ? "Run code to see the program output or returned value." : "Submit your solution to see the check results.";
   const hostedCheckTime = !localRunner && result?.passed ? formatDuration(result.durationMs) : null;
   if (outputRunning) {
     outputState = cancelling ? "Cancelling" : "Running";
@@ -528,8 +548,8 @@ export default function PracticeWorkspace({
                     <details className="debug-inputs" key={exerciseId}>
                       <summary>Debug inputs</summary>
                       <label>
-                        <span>{useExerciseExample
-                          ? "Run code uses an exercise example. Edit this driver to try your own inputs."
+                        <span>{savedDriver === undefined
+                          ? "Run code uses your program entry point when present. Edit this driver to call your solution with custom inputs."
                           : "Call your solution with your inputs and return the value you want to see."}</span>
                         <textarea
                           aria-label="Debug driver"
@@ -545,7 +565,7 @@ export default function PracticeWorkspace({
                       {savedDriver !== undefined && (
                         <button type="button" className="quiet-button" disabled={busy} onClick={() =>
                           setDrivers((current) => ({ ...current, [exerciseId]: undefined }))
-                        }>Use exercise example</button>
+                        }>Reset debug inputs</button>
                       )}
                     </details>
                   )}

@@ -202,6 +202,11 @@ python-validate-withdrawal	validate-withdrawal
 python-parse-port-with-fallback	parse-port-with-fallback
 python-recover-missing-profile	recover-missing-profile
 python-close-report-after-reading	close-report-after-reading
+python-insertion-sort	insertion-sort
+python-selection-sort	selection-sort
+python-bubble-sort	bubble-sort
+python-quick-sort	quick-sort
+python-heap-sort	heap-sort
 python-kth-quickest-delivery	kth-quickest-delivery
 python-apply-range-updates	apply-range-updates
 python-next-bus-with-more-seats	next-bus-with-more-seats

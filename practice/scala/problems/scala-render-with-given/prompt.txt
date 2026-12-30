@@ -3,3 +3,8 @@ Render a list with a contextual argument
 Implement renderAll(items). Use the contextual Label[A] to turn each item into a string, then join the labels with ", ". An empty list returns an empty string.
 
 In Scala 3, callers can put a Label implementation in scope with given. The using parameter makes it available inside renderAll.
+
+Example 1
+Input: items = List(7, -1, 7), Label[Int] adds a leading "#"
+Output: "#7, #-1, #7"
+Use the supplied Label for every entry, then join the results in order.

@@ -6,3 +6,8 @@ and k is at most its length. You may rearrange the input.
 
 For [8, 3, 5, 3, 9] and k = 3, return 5. Sorting solves the problem.
 Then try quickselect, which only visits the partition containing the answer.
+
+Example 1
+Input: times = [4, 1, 1, 7], k = 2
+Output: 1
+Sorted order starts [1, 1, 4, 7]. The second position still contains 1.

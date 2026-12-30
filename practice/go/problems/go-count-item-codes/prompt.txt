@@ -3,3 +3,8 @@ Count occurrences of item codes
 Implement countCodes(codes). Return a map from each distinct item code to its count. Treat uppercase and lowercase as distinct and return an empty map for an empty input.
 
 For ["pen", "pad", "pen"], the map contains "pen" → 2 and "pad" → 1.
+
+Example 1
+Input: codes = ["A7", "A7", "a7"]
+Output: {"A7": 2, "a7": 1}
+Different case produces a different key.

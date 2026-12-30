@@ -2,4 +2,9 @@ Summary Ranges (#228)
 
 Summarize a sorted array of distinct integers using the fewest consecutive ranges. Write each range as start->end, or as the value alone when it has one entry. Keep the ranges in ascending order.
 
+Example 1
+Input: nums = [-2, -1, 0, 3, 5, 6]
+Output: ["-2->0", "3", "5->6"]
+Group consecutive values together. Write isolated 3 without an arrow.
+
 https://leetcode.com/problems/summary-ranges/

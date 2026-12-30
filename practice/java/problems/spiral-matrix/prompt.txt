@@ -2,4 +2,9 @@ Spiral Matrix (#54)
 
 Return matrix entries in clockwise spiral order starting from the top left.
 
+Example 1
+Input: matrix = [[1, 2, 3], [4, 5, 6]]
+Output: [1, 2, 3, 6, 5, 4]
+Cross the top row, go down the right edge, and traverse the bottom row right to left.
+
 https://leetcode.com/problems/spiral-matrix/

@@ -1,3 +1,8 @@
 Copy List With Random Pointer
 
 Copy the entire linked list without sharing nodes with the original. Each supplied RandomNode has Val, Next, and Random fields. Random can point to any node in the list or be nil.
+
+Example 1
+Input: values = [7, 9], next = 7 → 9, random targets = [9, 7]
+Output: new nodes with the same next and random links
+The copied 7 node must point to the copied 9 node. None of the copied links may lead back into the original list.

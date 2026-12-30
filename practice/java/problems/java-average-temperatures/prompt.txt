@@ -8,3 +8,8 @@ average([18.25f, 19.5f, 20.0f]) returns 19.25.
 
 Use a loop and keep the sum in a double. In Java, the f suffix makes a
 decimal literal a float.
+
+Example 1
+Input: readings = [-3.5, 0.5, 3.0]
+Output: 0.0
+The readings sum to zero. Negative readings count in both the sum and the number of readings.

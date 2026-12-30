@@ -2,4 +2,9 @@ Reverse Linked List II (#92)
 
 Reverse the nodes from position left through position right in a singly linked list. Positions start at 1 and are valid. Preserve every node outside that range and return the resulting head.
 
+Example 1
+Input: list = 1 → 2 → 3 → 4 → 5, left = 2, right = 4
+Output: 1 → 4 → 3 → 2 → 5
+Reverse exactly positions 2 through 4. The first and last nodes retain their positions.
+
 https://leetcode.com/problems/reverse-linked-list-ii/

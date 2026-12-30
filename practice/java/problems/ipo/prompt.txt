@@ -2,4 +2,9 @@ IPO (#502)
 
 Start with w capital and choose up to k distinct projects. A project can start only when current capital meets its requirement. Completing it adds its nonnegative profit to capital. Return the largest possible final capital.
 
+Example 1
+Input: k = 2, w = 0, profits = [1, 4, 2], capital = [0, 1, 0]
+Output: 6
+Start with the zero-cost project that earns 2. The capital of 2 then unlocks the project that earns 4.
+
 https://leetcode.com/problems/ipo/

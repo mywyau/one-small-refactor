@@ -2,4 +2,9 @@ Longest Palindromic Substring (#5)
 
 Return any longest contiguous palindromic substring of a nonempty string.
 
+Example 1
+Input: s = "bbaac"
+Output: "bb" or "aa"
+Both are contiguous palindromes of length 2. There is no longer palindromic substring.
+
 https://leetcode.com/problems/longest-palindromic-substring/

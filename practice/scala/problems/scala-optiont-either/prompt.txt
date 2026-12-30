@@ -3,3 +3,8 @@ Implement OptionT over Either
 Complete map and flatMap on this specialised OptionT. It wraps Either[E, Option[A]], so Left(e) is a failure, Right(None) is an absent value, and Right(Some(a)) is a present value.
 
 map transforms a present value and keeps its existing context. flatMap applies a step that returns another OptionT and uses that result directly. Both methods pass an existing failure or absence through without calling the supplied function.
+
+Example 1
+Input: underlying value = Right(Some(4)), map adds 3
+Output: Right(Some(7))
+Transform the present value and keep it inside both the Either and the Option.

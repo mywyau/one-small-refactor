@@ -3,4 +3,9 @@ Number of Connected Components In An Undirected Graph (#323)
 Count connected components in an undirected graph on nodes 0 through n-1,
 including isolated nodes.
 
+Example 1
+Input: n = 5, edges = [[0, 1], [1, 2], [3, 4]]
+Output: 2
+The components are {0, 1, 2} and {3, 4}.
+
 https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/

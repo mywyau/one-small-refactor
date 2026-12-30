@@ -3,4 +3,9 @@ Min Cost Climbing Stairs (#746)
 Pay cost[i] to step off stair i and climb one or two places. Start on stair 0
 or 1 and reach the position past the final stair as cheaply as possible.
 
+Example 1
+Input: cost = [10, 5, 12]
+Output: 5
+Start at index 1, pay 5, and climb two places to the top beyond the array.
+
 https://leetcode.com/problems/min-cost-climbing-stairs/

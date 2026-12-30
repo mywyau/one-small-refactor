@@ -2,4 +2,9 @@ Minimum Number of Arrows to Burst Balloons (#452)
 
 Each balloon covers a closed interval on a line. One arrow placed at a point bursts every balloon whose interval contains that point. Return the minimum number of arrows needed.
 
+Example 1
+Input: points = [[1, 3], [3, 5], [6, 8]]
+Output: 2
+One arrow at 3 bursts the first two closed intervals. The third needs a separate arrow.
+
 https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/

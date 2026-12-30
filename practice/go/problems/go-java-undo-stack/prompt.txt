@@ -3,3 +3,8 @@ Undo edits with a stack
 Implement applyEdits(commands). A lowercase letter appends that letter. The command "undo" removes the most recent letter still present and does nothing when the stack is empty. Return the surviving letters in their original order.
 
 For ["a", "b", "undo", "c"], return "ac".
+
+Example 1
+Input: commands = ["undo", "a", "b", "undo", "c"]
+Output: "ac"
+Ignore the initial undo on an empty stack. The next undo removes b, leaving a followed by c.

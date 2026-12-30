@@ -3,3 +3,13 @@ Validate a withdrawal
 Implement withdraw(balance, amount). The balance is a nonnegative number of cents. Return the remaining balance after withdrawing amount cents.
 
 Throw RangeError if the amount is zero, negative, or greater than the balance. With a balance of 750, withdrawing 250 returns 500 and withdrawing all 750 returns 0.
+
+Example 1
+Input: balance = 750 cents, amount = 750 cents
+Output: 0 cents
+Withdrawing exactly the available balance is valid. A withdrawal larger than 750 is invalid.
+
+Example 2
+Input: balance = 750 cents, amount = 800 cents
+Output: throws RangeError
+The amount exceeds the available balance.

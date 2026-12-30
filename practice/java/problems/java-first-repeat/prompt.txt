@@ -5,3 +5,8 @@ encounter for a second time. Return the empty string if all words are
 distinct. Use a HashSet and compare words case-sensitively.
 
 firstRepeat(["red", "blue", "blue", "red"]) returns "blue".
+
+Example 1
+Input: words = ["blue", "Blue", "red", "Blue"]
+Output: "Blue"
+Case matters. The first repeated word is the capitalised one.

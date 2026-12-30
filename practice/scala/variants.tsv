@@ -230,6 +230,11 @@ Scala Futures	Medium	scala-combine-shipping-futures	Combine two asynchronous loo
 Scala Futures	Medium	scala-recover-profile-future	Recover from a specific Future failure
 Scala Monad Transformers	Hard	scala-optiont-either	Implement OptionT over Either
 Scala Monad Transformers	Hard	scala-eithert-future	Implement EitherT over Future
+scala-insertion-sort	insertion-sort
+scala-selection-sort	selection-sort
+scala-bubble-sort	bubble-sort
+scala-quick-sort	quick-sort
+scala-heap-sort	heap-sort
 scala-kth-quickest-delivery	kth-quickest-delivery
 scala-apply-range-updates	apply-range-updates
 scala-next-bus-with-more-seats	next-bus-with-more-seats

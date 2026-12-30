@@ -5,3 +5,8 @@ Implement Solution.normalizeTags(tags). Trim surrounding whitespace from each ta
 For example, List("  Scala ", "", " GO", " scala ") returns List("scala", "go", "scala").
 
 Practise composing collection operations on an immutable List.
+
+Example 1
+Input: tags = List(" Go ", " ", "go", "Scala")
+Output: List("go", "go", "scala")
+Trim and lowercase the tags, discard the blank one, and leave both copies of go.

@@ -3,4 +3,9 @@ Detect Squares (#2013)
 Store points with multiplicity. For a query point count choices of three
 stored points completing a positive-area axis-aligned square.
 
+Example 1
+Input: add([0, 0]), add([0, 0]), add([1, 0]), add([0, 1]), count([1, 1])
+Output: 2
+The stored points complete a unit square. There are two ways to choose the [0, 0] corner.
+
 https://leetcode.com/problems/detect-squares/

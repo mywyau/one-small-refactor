@@ -2,4 +2,9 @@ Lowest Common Ancestor of a Binary Tree (#236)
 
 Find the lowest node in a binary tree whose subtree contains both p and q. The two nodes exist in the tree and their values are distinct. A node counts as a descendant of itself.
 
+Example 1
+Input: root = [1, 2, 3, 4, 5], p = 4, q = 5
+Output: node 2
+Node 2 is the first common ancestor of 4 and 5 when moving upward.
+
 https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/

@@ -3,4 +3,9 @@ Longest Common Subsequence (#1143)
 Return the longest common subsequence length of two strings. Matched
 characters keep their order but need not be adjacent.
 
+Example 1
+Input: text1 = "abcd", text2 = "acbd"
+Output: 3
+Both "abd" and "acd" are common subsequences of length 3, using characters in their original order.
+
 https://leetcode.com/problems/longest-common-subsequence/

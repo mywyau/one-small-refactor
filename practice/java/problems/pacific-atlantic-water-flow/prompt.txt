@@ -4,4 +4,9 @@ Return coordinates from which water can reach both ocean boundaries. Top and
 left border the Pacific, bottom and right border the Atlantic. Flow uses edge
 neighbors of equal or lower height.
 
+Example 1
+Input: heights = [[1, 3], [2, 4]]
+Output: [[0, 1], [1, 0], [1, 1]]
+Coordinates are [row, column] from zero. The top-left cell cannot move uphill toward the Atlantic.
+
 https://leetcode.com/problems/pacific-atlantic-water-flow/

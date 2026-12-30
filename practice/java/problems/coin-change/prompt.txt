@@ -3,4 +3,14 @@ Coin Change (#322)
 Return the fewest coins totaling amount using unlimited copies of each
 positive denomination, or -1 if impossible.
 
+Example 1
+Input: coins = [1, 3, 4], amount = 6
+Output: 2
+Two coins of value 3 reach the target. A total beginning with 4 needs two more coins of value 1.
+
+Example 2
+Input: coins = [4, 6], amount = 5
+Output: -1
+No combination of these coins adds up to 5.
+
 https://leetcode.com/problems/coin-change/

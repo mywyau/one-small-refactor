@@ -3,4 +3,14 @@ Remove Nth Node From End of List (#19)
 Remove the nth node counted from the end and return the resulting head. n is
 valid.
 
+Example 1
+Input: list = 1 → 2 → 3 → 4, n = 2
+Output: 1 → 2 → 4
+Counting backward from 4, the second node is 3.
+
+Example 2
+Input: list = 7, n = 1
+Output: empty list
+The only node is also the last node. Removing it leaves an empty head.
+
 https://leetcode.com/problems/remove-nth-node-from-end-of-list/

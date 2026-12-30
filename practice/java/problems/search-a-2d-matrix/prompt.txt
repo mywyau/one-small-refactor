@@ -1,6 +1,10 @@
 Search a 2D Matrix (#74)
 
-Search a rectangular matrix whose rows together form one strictly increasing
-sequence, in logarithmic time.
+Return true if target appears in the rectangular matrix. Each row is sorted, and the first value of each row is greater than the last value of the preceding row. Use logarithmic time.
+
+Example 1
+Input: matrix = [[1, 4, 7], [10, 12, 15]], target = 12
+Output: true
+The value 12 is in the second row. Reading both rows left to right gives one increasing sequence.
 
 https://leetcode.com/problems/search-a-2d-matrix/

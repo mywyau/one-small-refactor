@@ -3,3 +3,8 @@ Parse a port with a fallback
 Implement parsePort(text, fallback). After removing surrounding ASCII whitespace, accept only ASCII digits. Return the parsed port if it is between 1 and 65535 inclusive. Return fallback for any other input. The fallback is already a valid port.
 
 For example, "  8080 " returns 8080, "00443" returns 443, and "oops" returns the fallback.
+
+Example 1
+Input: text = " 00443 ", fallback = 80
+Output: 443
+Trim the surrounding spaces and parse the remaining digits. Leading zeroes are allowed.

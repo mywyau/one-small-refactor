@@ -2,4 +2,9 @@ Sum of Two Integers (#371)
 
 Add two integers without using the addition or subtraction operators.
 
+Example 1
+Input: a = -3, b = 8
+Output: 5
+Return the ordinary signed sum using the allowed operators.
+
 https://leetcode.com/problems/sum-of-two-integers/

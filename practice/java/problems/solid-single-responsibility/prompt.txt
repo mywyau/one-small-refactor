@@ -15,3 +15,8 @@ Assume the total fits in an int.
 
 Run the checks before and after editing. Which code would you edit for
 each of the two future changes?
+
+Example 1
+Input: complete(1050), with a supplied receipt writer
+Output: "Total: 1155 cents" sent to the writer
+The calculation adds 105 cents of tax. Keep the formatting and line-ending behavior described above.

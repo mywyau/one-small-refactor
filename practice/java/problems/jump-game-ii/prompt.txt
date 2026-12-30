@@ -3,4 +3,9 @@ Jump Game II (#45)
 Find the fewest forward jumps to reach the last index. Each value is a maximum
 jump distance and the last index is reachable.
 
+Example 1
+Input: nums = [2, 3, 0, 1, 4]
+Output: 2
+Jump from index 0 to 1, then directly to the last index.
+
 https://leetcode.com/problems/jump-game-ii/

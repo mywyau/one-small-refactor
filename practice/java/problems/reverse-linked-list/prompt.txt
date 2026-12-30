@@ -2,4 +2,9 @@ Reverse Linked List (#206)
 
 Reverse a singly linked list and return its new head.
 
+Example 1
+Input: list = 4 → 1 → 7
+Output: 7 → 1 → 4
+Return the node containing 7 as the head, with the links pointing in the reverse direction.
+
 https://leetcode.com/problems/reverse-linked-list/

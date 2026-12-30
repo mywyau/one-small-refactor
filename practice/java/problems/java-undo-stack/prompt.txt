@@ -6,3 +6,8 @@ recently appended letter that is still present. Ignore undo on an empty stack.
 Return the surviving letters in the order they were appended.
 
 applyEdits(["a", "b", "undo", "c"]) returns "ac".
+
+Example 1
+Input: commands = ["undo", "a", "b", "undo", "c"]
+Output: "ac"
+Ignore the initial undo on an empty stack. The next undo removes b, leaving a followed by c.

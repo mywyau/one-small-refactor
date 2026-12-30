@@ -1,6 +1,10 @@
 3Sum (#15)
 
-Return each distinct triplet of values summing to zero, using three different
-indices.
+Return all triplets of values that add to zero. Use three distinct input indices for each triplet and include each combination of values only once. The triplets can be returned in any order.
+
+Example 1
+Input: nums = [-2, 0, 0, 1, 1, 2]
+Output: [[-2, 0, 2], [-2, 1, 1]]
+Each triplet uses three different indices. Choosing a different copy of the same value still gives the same triplet.
 
 https://leetcode.com/problems/3sum/

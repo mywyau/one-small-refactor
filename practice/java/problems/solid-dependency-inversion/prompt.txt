@@ -14,3 +14,8 @@ for declined. CardGateway is a local simulation that accepts positive
 amounts. The checks also use a fake gateway that can decline a payment.
 
 Where should the application create the CardGateway when it sets up Checkout?
+
+Example 1
+Input: pay(500) using an injected gateway that declines the charge
+Output: false
+Call the supplied gateway once with 500 cents and return its decision.

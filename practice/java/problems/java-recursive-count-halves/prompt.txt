@@ -7,3 +7,8 @@ count matches in both halves, and add the two results.
 count([2, 7, 2, 2, 4], 2) returns 3. An empty array returns 0.
 
 Pass index bounds to your helper and leave the original array intact.
+
+Example 1
+Input: numbers = [9, 2, 2, 4, 2, 7], target = 2
+Output: 3
+The first half has two matches and the second half has one. Add those counts.

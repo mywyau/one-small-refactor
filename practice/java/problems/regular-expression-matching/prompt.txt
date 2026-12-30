@@ -3,4 +3,9 @@ Regular Expression Matching (#10)
 Match the entire string against a valid pattern. Dot matches any one character
 and star repeats the preceding atom zero or more times.
 
+Example 1
+Input: s = "aab", pattern = "a*b"
+Output: true
+Use two repetitions of a and then match the final b. The whole string is consumed.
+
 https://leetcode.com/problems/regular-expression-matching/

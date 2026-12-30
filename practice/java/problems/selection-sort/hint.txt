@@ -1,0 +1,3 @@
+Keep an index for the minimum found so far. Scan the full unsorted
+suffix before swapping. After the swap, the prefix through that
+position is finished.

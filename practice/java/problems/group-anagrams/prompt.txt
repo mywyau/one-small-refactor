@@ -1,6 +1,11 @@
 Group Anagrams (#49)
 
-Group words that can be rearranged into each other. Return all groups in any
+Group words by the letters they contain. Two words belong in the same group when their letters can be rearranged to match exactly. Return all groups in any
 order, preserving duplicate words.
+
+Example 1
+Input: words = ["tea", "bat", "eat", "tea"]
+Output: [["tea", "eat", "tea"], ["bat"]]
+Reordering the letters of tea gives eat. Keep both copies of tea.
 
 https://leetcode.com/problems/group-anagrams/

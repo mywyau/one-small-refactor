@@ -2,4 +2,9 @@ Construct Quad Tree (#427)
 
 Compress a square binary grid into a quad tree. A uniform region becomes a leaf whose val is the region's bit. Split other regions into four equally sized quadrants. The provided QuadNode has val, isLeaf, topLeft, topRight, bottomLeft and bottomRight. A branch's val is arbitrary. The side length is a positive power of two.
 
+Example 1
+Input: grid = [[1, 1], [0, 0]]
+Output: branch with leaf values [1, 1, 0, 0]
+The full grid is mixed, so split it into four 1-by-1 leaves in top-left, top-right, bottom-left, bottom-right order.
+
 https://leetcode.com/problems/construct-quad-tree/

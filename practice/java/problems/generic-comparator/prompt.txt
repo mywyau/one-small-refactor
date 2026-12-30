@@ -5,3 +5,8 @@ Implement the generic higher operation. It receives two values of the same type 
 Return the higher-ranked value in its original type. Return the first value on ties. Use the supplied comparison function for the ordering.
 
 For "owl" and "lemur", a comparison by length picks "lemur". For "dog" and "cat", the same comparison picks "dog" because their lengths are equal.
+
+Example 1
+Input: first = "sun", second = "map", comparison = by length
+Output: "sun"
+The two strings have equal length. A comparison result of zero keeps the first value.

@@ -3,3 +3,8 @@ Combine partial functions with orElse
 Implement actions(events, primary, fallback). Apply the primary rule to each event when it is defined. Otherwise, use the fallback rule when it is defined. Skip events accepted by neither rule. Keep the resulting actions in input order.
 
 An empty string returned by a defined rule is an action and must be kept.
+
+Example 1
+Input: events = ["open", "close", "skip"], primary handles "open" with "", fallback handles "open" with "backup" and "close" with "done"
+Output: List("", "done")
+A defined primary rule wins even when it returns an empty string. Skip events with neither rule.

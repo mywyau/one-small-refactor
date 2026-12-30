@@ -2,4 +2,14 @@ N-Queens II (#52)
 
 Count the ways to place n queens on an n by n board so no pair shares a row, column, or diagonal. Return the count without constructing the boards.
 
+Example 1
+Input: n = 4
+Output: 2
+Two board layouts meet all row, column, and diagonal rules. Return their count.
+
+Example 2
+Input: n = 2
+Output: 0
+Any two queens on a 2-by-2 board share a row, column, or diagonal.
+
 https://leetcode.com/problems/n-queens-ii/

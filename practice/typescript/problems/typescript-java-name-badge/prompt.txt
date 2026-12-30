@@ -1,3 +1,8 @@
 Introduce yourself with a name badge
 
 Implement NameBadge so each object stores its name. greeting() returns "Hi, I'm " followed by the stored name. Creating another badge leaves the first one unchanged.
+
+Example 1
+Input: create badges for "Jo" and "Li", then read both greetings
+Output: "Hi, I'm Jo", "Hi, I'm Li"
+Each badge reads the name stored on its own instance.

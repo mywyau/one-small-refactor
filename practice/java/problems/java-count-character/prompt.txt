@@ -5,3 +5,8 @@ target. Count uppercase and lowercase separately. An empty string has zero
 matches.
 
 countCharacter("banana", 'a') returns 3. countCharacter("Aa", 'A') returns 1.
+
+Example 1
+Input: text = "Balloon", target = "l"
+Output: 2
+The lowercase letter l appears twice.

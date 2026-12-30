@@ -3,4 +3,9 @@ N Queens (#51)
 Return all n by n boards with n queens such that no queens attack. Use Q for
 queens and dots for empty squares.
 
+Example 1
+Input: n = 4
+Output: [[".Q..", "...Q", "Q...", "..Q."], ["..Q.", "Q...", "...Q", ".Q.."]]
+Each answer has one queen per row and column, with no two queens sharing a diagonal.
+
 https://leetcode.com/problems/n-queens/

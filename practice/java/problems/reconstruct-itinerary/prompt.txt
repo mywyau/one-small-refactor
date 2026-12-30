@@ -3,4 +3,9 @@ Reconstruct Itinerary (#332)
 Use every ticket exactly once starting at JFK. Among all valid itineraries
 return the lexicographically smallest. A route exists.
 
+Example 1
+Input: tickets = [["JFK", "BOS"], ["JFK", "ATL"], ["ATL", "JFK"]]
+Output: ["JFK", "ATL", "JFK", "BOS"]
+Leaving for BOS first would strand you with unused tickets. The shown route uses every ticket exactly once.
+
 https://leetcode.com/problems/reconstruct-itinerary/

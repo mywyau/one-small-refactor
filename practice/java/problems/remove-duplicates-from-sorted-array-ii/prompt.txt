@@ -2,4 +2,9 @@ Remove Duplicates from Sorted Array II (#80)
 
 Compact a sorted integer array in place, keeping at most two copies of each distinct value. Return the length of the resulting prefix, whose values stay sorted.
 
+Example 1
+Input: nums = [1, 1, 1, 2, 2, 3]
+Output: k = 5, nums starts with [1, 1, 2, 2, 3]
+Keep two copies of 1 and 2 and the single copy of 3. The suffix beyond the first five positions is ignored.
+
 https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/

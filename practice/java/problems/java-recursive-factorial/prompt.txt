@@ -7,3 +7,8 @@ factorial(4) returns 24 because 4! = 4 × 3 × 2 × 1.
 
 Use a recursive call on a smaller n. Trace factorial(3) down to the base
 case, then write down the value each call returns.
+
+Example 1
+Input: n = 0
+Output: 1
+Zero factorial is the base case, so it returns directly.

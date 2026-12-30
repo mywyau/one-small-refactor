@@ -3,3 +3,8 @@ Build a counter object
 Implement Counter(start), add(change), and value(). Each counter starts at the value passed in and keeps its own total. Each call to add changes that object's stored value.
 
 If you create counter = Counter(4) and call counter.add(-2), counter.value() returns 2.
+
+Example 1
+Input: counter A starts at 4, counter B starts at 12, add 3 to A
+Output: A = 7, B = 12
+Only A changes. B retains its own starting value.

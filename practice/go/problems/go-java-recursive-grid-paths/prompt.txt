@@ -1,3 +1,8 @@
 Count paths through a grid recursively
 
 Implement countPaths(rows, columns) using recursion. Count routes from the top-left corner to the bottom-right corner using only one-square moves down or right. Dimensions are between 1 and 10 inclusive. A 2-by-2 grid has two routes and a 1-by-1 grid has one.
+
+Example 1
+Input: rows = 2, columns = 3
+Output: 3
+Each path has two right moves and one down move. There are three positions for the down move.

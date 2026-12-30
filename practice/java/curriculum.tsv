@@ -209,6 +209,11 @@ SOLID	Easy	solid-liskov-substitution	Use gift cards at checkout and refundable p
 SOLID	Easy	solid-liskov-bookmarks	Open bookmarks anywhere in a book
 SOLID	Easy	solid-interface-segregation	Separate printing from scanning
 SOLID	Easy	solid-dependency-inversion	Supply checkout with a payment gateway
+Sorting and quickselect	Easy	insertion-sort	Insertion Sort
+Sorting and quickselect	Easy	selection-sort	Selection Sort
+Sorting and quickselect	Easy	bubble-sort	Bubble Sort
+Sorting and quickselect	Medium	quick-sort	Quicksort
+Sorting and quickselect	Medium	heap-sort	Heapsort
 Sorting and quickselect	Medium	kth-quickest-delivery	Find the k-th quickest delivery
 Prefix sums and difference arrays	Medium	apply-range-updates	Apply inclusive range updates
 Monotonic stacks and queues	Medium	next-bus-with-more-seats	Find the next bus with more seats

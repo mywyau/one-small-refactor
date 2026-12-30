@@ -3,4 +3,14 @@ Cheapest Flights Within K Stops (#787)
 Find the minimum cost from src to dst using at most k intermediate stops, or
 -1. Edges give origin, destination, and price.
 
+Example 1
+Input: n = 3, flights = [[0, 1, 40], [1, 2, 50], [0, 2, 120]], src = 0, dst = 2, k = 1
+Output: 90
+The route through city 1 uses one intermediate stop and costs 40 + 50.
+
+Example 2
+Input: n = 3, flights = [[0, 1, 40], [1, 2, 50], [0, 2, 120]], src = 0, dst = 2, k = 0
+Output: 120
+Zero intermediate stops allows only a direct flight.
+
 https://leetcode.com/problems/cheapest-flights-within-k-stops/

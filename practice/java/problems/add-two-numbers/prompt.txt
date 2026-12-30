@@ -3,4 +3,9 @@ Add Two Numbers (#2)
 Add two nonnegative integers stored as linked lists of decimal digits, least
 significant first. Return digits in the same order.
 
+Example 1
+Input: list1 = 9 → 9, list2 = 2
+Output: 1 → 0 → 1
+The inputs represent 99 and 2. Their sum is 101, including the final carry.
+
 https://leetcode.com/problems/add-two-numbers/

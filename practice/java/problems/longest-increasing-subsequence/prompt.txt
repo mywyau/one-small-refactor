@@ -3,4 +3,9 @@ Longest Increasing Subsequence (#300)
 Find the length of a longest strictly increasing subsequence. Entries may be
 skipped.
 
+Example 1
+Input: nums = [5, 1, 4, 2, 2, 3]
+Output: 3
+One increasing subsequence is [1, 2, 3]. The two equal copies of 2 cannot both appear in a strictly increasing subsequence.
+
 https://leetcode.com/problems/longest-increasing-subsequence/

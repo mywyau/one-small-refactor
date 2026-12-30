@@ -2,4 +2,9 @@ Substring with Concatenation of All Words (#30)
 
 Find every start index where a substring of s consists of all the given words joined with no gaps, in any order. The words are nonempty and have equal length. Each repeated word must be used as many times as it appears in the input. Return indices in any order.
 
+Example 1
+Input: s = "redcatcatred", words = ["cat", "red"]
+Output: [0, 6]
+"redcat" starts at 0 and "catred" starts at 6. The two copies of cat in the middle do not use both words.
+
 https://leetcode.com/problems/substring-with-concatenation-of-all-words/

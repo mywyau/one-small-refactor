@@ -3,3 +3,13 @@ Cancel a channel publisher
 Implement publish(ctx, values, out). Send the values to the supplied channel in order. The caller starts publish in a goroutine and gives publish sole ownership of closing out.
 
 Close out and return nil after all values have been sent. If ctx is cancelled while a send is blocked, stop sending, close out, and return ctx.Err(). A receiver may deliberately stop reading before the slice is exhausted.
+
+Example 1
+Input: values = [2, 4, 6], receiver reads 2 and cancels before receiving another value
+Output: return ctx.Err() after sending 2 and closing the channel
+When the next send is blocked, cancellation lets the publisher stop and close the output.
+
+Example 2
+Input: values = [2, 4], receiver consumes both values without cancelling
+Output: return nil after sending 2 then 4 and closing the channel
+A successful publication sends all values in order and closes the channel.
